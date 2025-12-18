@@ -1,0 +1,44 @@
+CREATE TABLE `business_lot_turn_history` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `business_lot_turn_id`  int(11) DEFAULT NULL,
+  `bu_id` int(11) DEFAULT NULL,
+  `date_from` date DEFAULT NULL,
+  `date_to` date DEFAULT NULL,
+  `lot_turn` int(11) DEFAULT NULL,
+  `lot_turn_eur` varchar(200) DEFAULT NULL,
+  `note` text DEFAULT NULL,
+  `status` int(11) NOT NULL DEFAULT 0 COMMENT '"0"=>"active","1"=>"inactive","2"=>"deleted","3"=>"suggested"',
+  `import_log_id` int(11) DEFAULT NULL,
+  `deleted_by_import_id` int(11) DEFAULT NULL,
+  `prev_status` int(11) DEFAULT NULL,
+  `created_by` int(11) DEFAULT NULL,
+  `modified_by` int(11) DEFAULT NULL,
+  `created` datetime DEFAULT NULL,
+  `modified` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) 
+
+
+CREATE TABLE `business_euv_tool_history` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `business_euv_tool_id` int(11) NOT NULL,
+  `bu_id` int(11) DEFAULT NULL,
+  `date_from` datetime DEFAULT NULL,
+  `date_to` datetime DEFAULT NULL,
+  `euv_tool_time_hours` varchar(200) DEFAULT NULL,
+  `euv_tool_time_cost` varchar(200) NOT NULL,
+  `note` text DEFAULT NULL,
+  `status` int(11) DEFAULT NULL COMMENT '"0"=>"active","1"=>"inactive","2"=>"deleted","3"=>"suggested"',
+  `import_log_id` int(11) DEFAULT NULL,
+  `deleted_by_import_id` int(11) DEFAULT NULL,
+  `prev_status` int(11) DEFAULT NULL,
+  `created_by` int(11) NOT NULL,
+  `modified_by` int(11) NOT NULL,
+  `created` datetime DEFAULT current_timestamp(),
+  `modified` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`)
+) 
+
+ALTER TABLE `business_euv_tools` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `business_euv_tool_history` CHANGE `modified_by` `modified_by` INT(11) NULL DEFAULT NULL;
+

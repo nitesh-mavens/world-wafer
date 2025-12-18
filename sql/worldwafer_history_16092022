@@ -1,0 +1,1 @@
+ALTER TABLE `order_history` ADD `process_view_show` TINYINT(2) NOT NULL DEFAULT '0' AFTER `rollback_comments`;

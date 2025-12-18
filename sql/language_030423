@@ -1,0 +1,6 @@
+UPDATE `language_settings` SET `lang_eng` = 'Tool Hex ID' WHERE `language_settings`.`language_variable` = 'RECIPE_FIELD_TOOL_HEX_ID';
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'RECIPE_FIELD_TOOL_EUV_TIME', '0', 'EUV Time', 'EUV時間', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-30 17:13:46', NULL);
+UPDATE `language_settings` SET `lang_jap` = 'ツールの 16 進 ID' WHERE  `language_settings`.`language_variable` = 'RECIPE_FIELD_TOOL_HEX_ID';
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'TOOL_FIELD_COST_OPERATION', '0', 'Operation Cost', '運用コスト', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-30 17:13:46', NULL);
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'TOOL_FIELD_LT_COUNT', '0', 'LT Count', 'LTカウント', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-30 17:13:46', NULL);

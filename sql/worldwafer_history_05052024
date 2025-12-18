@@ -1,0 +1,1 @@
+ALTER TABLE `order_history` ADD `imec_process_duration_wafer` FLOAT NULL AFTER `euv_time`;

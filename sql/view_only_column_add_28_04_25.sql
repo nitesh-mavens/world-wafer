@@ -1,0 +1,1 @@
+ALTER TABLE `sites` ADD `view_only` ENUM('1','2') NOT NULL DEFAULT '1' COMMENT '1=>Inactive, 2 =>Active' AFTER `status`;

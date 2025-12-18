@@ -1,0 +1,2 @@
+ALTER TABLE `order_detail_history` ADD `imec_euv_time` VARCHAR(255) NULL DEFAULT NULL AFTER `tool_cost`;
+ALTER TABLE `order_detail_history` ADD `imec_process_duration_wafer` FLOAT NULL DEFAULT NULL AFTER `imec_euv_time`;

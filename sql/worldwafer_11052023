@@ -1,0 +1,2 @@
+ALTER TABLE `messages` ADD `updated_on` DATETIME on update CURRENT_TIMESTAMP NULL DEFAULT NULL AFTER `created_on`;
+

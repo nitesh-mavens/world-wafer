@@ -1,0 +1,1 @@
+UPDATE `language_settings` SET  `lang_eng` = 'File Name' , `lang_jap` = 'ファイル名' WHERE language_variable = 'SHEET_NAME';

@@ -1,0 +1,1 @@
+ALTER TABLE `order_history` ADD `proxy_req_check` TINYINT(4) NOT NULL DEFAULT '0' COMMENT '\"0\" => No, \"1\" => Yes' AFTER `bonding_wafer_id`, ADD `proxy_requestor` INT(11) NULL AFTER `proxy_req_check`; 

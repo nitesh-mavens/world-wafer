@@ -1,0 +1,16 @@
+
+
+DROP TRIGGER IF EXISTS `ordertagInsert`;
+DELIMITER ;;
+CREATE TRIGGER `ordertagInsert` AFTER INSERT ON `imec_settings` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.imec_setting_history (imec_setting_id,site_id,cost_per_lot_turn,wafer_count_value, created_by,modified_by,modified_at) VALUES (NEW.id,NEW.site_id,NEW.cost_per_lot_turn,NEW.wafer_count_value, NEW.created_by,New.modified_by,NEW.modified_at);
+END;;
+DELIMITER ;
+
+
+DROP TRIGGER IF EXISTS `ordertagUpdate`;
+DELIMITER ;;
+CREATE TRIGGER `ordertagUpdate` AFTER UPDATE ON `imec_settings` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.imec_setting_history (imec_setting_id,site_id,cost_per_lot_turn,wafer_count_value, created_by,modified_by,modified_at) VALUES (NEW.id,NEW.site_id,NEW.cost_per_lot_turn,NEW.wafer_count_value, NEW.created_by,NEW.modified_by,New.modified_at);
+END;;
+DELIMITER ;
+
+UPDATE `language_settings` SET `lang_eng` = 'Cost For One Wafer', `lang_jap` = '1枚のウエハーのコスト' WHERE `language_settings`.`language_variable` = 'WAFER_COUNT_VALUE_LABEL';

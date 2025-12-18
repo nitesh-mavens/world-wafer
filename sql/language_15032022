@@ -1,0 +1,29 @@
+
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('HOME_MENU_SAMPLE_WAFER', '0', 'Sample Wafer', 'サンプルウェーハ', '', '');
+
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('HOME_MENU_PRODUCTION_CONTROL', '0', 'Production Control', '生産管理', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('HOME_MENU_PLACE_ORDER', '0', 'Place Order', '注文する', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('HOME_MENU_BACKSIDE_CONTAMINATION_SPECS', '0', 'Backside Contamination Specs', '裏面汚染仕様', '', '');
+
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('HOME_MENU_GWS_MANUAL', '0', 'GWS Manual', 'GWSマニュアル', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('HOME_MENU_CONTACTS', '0', 'Contacts', '連絡先', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('HOME_MENU_PROCESS_CAPABILITY', '0', 'Process Capability', 'プロセス能力', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('HOME_MENU_NEWS_ANNOUNCEMENTS', '0', 'News/Announcements', 'ニュース/お知らせ', '', '');
+
+

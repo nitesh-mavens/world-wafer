@@ -1,0 +1,1 @@
+ALTER TABLE `process_type` ADD `cost` INT NULL DEFAULT NULL AFTER `process_type`;

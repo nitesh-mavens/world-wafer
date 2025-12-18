@@ -1,0 +1,1 @@
+ALTER TABLE `orders` ADD `shipping_download_flag` VARCHAR(255) NOT NULL DEFAULT 'level_0_0' AFTER `lot_route_id`;

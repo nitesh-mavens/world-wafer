@@ -1,0 +1,3 @@
+ALTER TABLE `synonym_history` ADD `import_log_id` INT(11) NULL DEFAULT NULL AFTER `modified`; 
+
+ALTER TABLE `synonym_value_history` ADD `import_log_id` INT(11) NULL DEFAULT NULL AFTER  `parameter_values_id`;

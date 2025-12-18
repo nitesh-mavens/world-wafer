@@ -1,0 +1,1 @@
+ALTER TABLE `order_detail_history` ADD `opennr` INT NULL AFTER `imec_process_duration_wafer`;

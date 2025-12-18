@@ -1,0 +1,2 @@
+ALTER TABLE `synonyms` CHANGE `modiefied_by` `modiefied_by` INT(11) NULL;
+ALTER TABLE `synonyms` CHANGE `modified` `modified` TIMESTAMP on update CURRENT_TIMESTAMP NULL DEFAULT '0000-00-00 00:00:00';

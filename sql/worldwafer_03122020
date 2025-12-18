@@ -1,0 +1,13 @@
+
+
+ALTER TABLE `order_details`
+ADD `order_site_id` int(11) NULL AFTER `recipe_id`,
+ADD FOREIGN KEY (`order_site_id`) REFERENCES `sites` (`id`) ON DELETE NO ACTION;
+
+ALTER TABLE `order_details`
+ADD `order_site_status` tinyint NULL AFTER `order_site_id`;
+
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`)
+VALUES ('TRANSPORT_TO_SITE', 1, 'Transport to site', 'サイトへの輸送', '', '');
+

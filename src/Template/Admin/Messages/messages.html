@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>INSPINIA | Chat view</title>
+
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="font-awesome/css/font-awesome.css" rel="stylesheet">
+
+    <link href="css/animate.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+	<link href="css/custom.css" rel="stylesheet">
+
+    <link href="css/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="wrapper">
+
+    <nav class="navbar-default navbar-static-side" role="navigation">
+        <div class="sidebar-collapse">
+		
+		<a class="navbar-brand admin-logo" href="#"> <img width="81" src="img/admin-logo.png"> </a>
+		
+		
+            <ul class="nav metismenu" id="side-menu">
+                <li class="nav-header">
+                    <div class="dropdown profile-element"> <span>
+                            <img alt="image" class="img-circle" src="img/profile_small.jpg" />
+                             </span>
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                            <span class="clear"> <span class="block m-t-xs"> <strong class="font-bold">David Williams</strong>
+                             </span> <span class="text-muted text-xs block">Art Director <b class="caret"></b></span> </span> </a>
+                        <ul class="dropdown-menu animated fadeInRight m-t-xs">
+                            <li><a href="#">Profile</a></li>
+                            <li><a href="#">Contacts</a></li>
+                            <li><a href="#">Mailbox</a></li>
+                            <li class="divider"></li>
+                            <li><a href="#">Logout</a></li>
+                        </ul>
+                    </div>
+                
+                </li>
+                <li>
+                    <a href="dashboard_2.html"><i class="fa fa-th-large"></i> <span class="nav-label">Dashboard</span> </a>
+                  
+                </li>
+             
+                <li>
+                    <a href="#"><i class="fa fa-file-text-o"></i> <span class="nav-label">Order</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level collapse">
+                        <li><a href="#">Create Order</a></li>
+                        <li><a href="#">Manage Order</a></li>
+                    </ul>
+                </li>
+				
+				 <li class="active">
+                    <a href="messages.html"><i class="fa fa-envelope-o"></i> <span class="nav-label">Messages</span> </a>
+                  
+                </li>
+				
+                <li>
+                    <a href="#"><i class="fa fa-ge"></i> <span class="nav-label">Tools </span> <span class="fa arrow"></span> </a>
+                    <ul class="nav nav-second-level collapse">
+                        <li><a href="#">Add A New Tool </a></li>
+                        <li><a href="#">Manage Tools</a></li>
+                       
+                    </ul>
+                </li>
+				 <li>
+                    <a href="#"><i class="fa fa-tencent-weibo"></i> <span class="nav-label">Recipes </span> <span class="fa arrow"></span> </a>
+                    <ul class="nav nav-second-level collapse">
+                        <li><a href="#">Add A New Recipe </a></li>
+                        <li><a href="#">Manage Recipe</a></li>
+                       
+                    </ul>
+                </li>
+				
+				 <li>
+                    <a href="#"><i class="fa fa-files-o"></i> <span class="nav-label">Document Library </span> <span class="fa arrow"></span> </a>
+                    <ul class="nav nav-second-level collapse">
+                        <li><a href="#">Add A New Document  </a></li>
+                        <li><a href="#">Manage Document</a></li>
+                       
+                    </ul>
+                </li>
+				
+				 <li>
+                    <a href="#"><i class="fa fa-random"></i> <span class="nav-label">MTA   </a>
+                  
+                </li>
+				
+					 <li>
+                    <a href="#"><i class="fa fa-user-o"></i> <span class="nav-label">User Management </span> <span class="fa arrow"></span> </a>
+                    <ul class="nav nav-second-level collapse">
+                        <li><a href="#">Add A New User</a></li>
+                        <li><a href="#">Manage User</a></li>
+                       
+                    </ul>
+                </li>
+				
+			
+                <li>
+                    <a href="#"><i class="fa fa-cogs"></i> <span class="nav-label">Settings </span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level collapse">
+                        <li>
+                            <a href="#">Process Types <span class="fa arrow"></span></a>
+                            <ul class="nav nav-third-level">
+                                <li>
+                                    <a href="#">Add A New Process Types</a>
+                                </li>
+                                <li>
+                                    <a href="#">Manage Process Types</a>
+                                </li>
+                              
+
+                            </ul>
+                        </li>
+                            <li>
+                            <a href="#">Process Parameters <span class="fa arrow"></span></a>
+                            <ul class="nav nav-third-level">
+                                <li>
+                                    <a href="#">Add A New Process Parameters</a>
+                                </li>
+                                <li>
+                                    <a href="#">Manage Process Parameters</a>
+                                </li>
+                              
+
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">Language Settings</a></li>
+                        <li>
+                            <a href="#">Time Estimation Settings</a></li>
+							
+						<li>
+                            <a href="#">Organizations Settings <span class="fa arrow"></span></a>
+							
+							 <ul class="nav nav-third-level">
+                                <li>
+                                    <a href="#">Customer Organizations <span class="fa arrow"></span> </a>
+						    <ul class="nav nav-third-level">
+                                <li>
+                                    <a href="#">Add A New Customer Organizations  </a>
+                                </li>
+                                <li>
+                                    <a href="#">Manage Customer Organizations </a>
+                                </li>
+                            </ul>
+									
+                                </li>
+                                <li>
+                                    <a href="#">Provider Organizations <span class="fa arrow"></span> </a>
+									
+									 <ul class="nav nav-third-level">
+                                <li>
+                                    <a href="#">Add A New Provider Organizations  </a>
+                                </li>
+                                <li>
+                                    <a href="#">Manage Provider Organizations </a>
+                                </li>
+                            </ul>
+							
+							
+                                </li>
+                            </ul>
+							
+							</li>
+                    </ul>
+                </li>
+         
+            </ul>
+
+        </div>
+    </nav>
+
+<div id="page-wrapper" class="gray-bg">
+<div class="row">
+    <nav class="navbar navbar-static-top blue-bg" role="navigation" style="margin-bottom: 0">
+        <div class="navbar-header">
+            <a class="navbar-minimalize minimalize-styl-2 btn btn-primary " href="#"><i class="fa fa-bars"></i> </a>
+            <!---<form role="search" class="navbar-form-custom" action="search_results.html">
+                <div class="form-group">
+                    <input type="text" placeholder="Search for something..." class="form-control" name="top-search" id="top-search">
+                </div>
+            </form>--->
+        </div>
+        <ul class="nav navbar-top-links navbar-right">
+            <li>
+                <span class="m-r-sm text-muted welcome-message">Welcome to INSPINIA+ Admin Theme.</span>
+            </li>
+            <li class="dropdown">
+                <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
+                    <i class="fa fa-envelope"></i>  <span class="label label-warning">16</span>
+                </a>
+                <ul class="dropdown-menu dropdown-messages">
+                    <li>
+                        <div class="dropdown-messages-box">
+                            <a href="#" class="pull-left">
+                                <img alt="image" class="img-circle" src="img/a7.jpg">
+                            </a>
+                            <div class="media-body">
+                                <small class="pull-right">46h ago</small>
+                                <strong>Mike Loreipsum</strong> started following <strong>Monica Smith</strong>. <br>
+                                <small class="text-muted">3 days ago at 7:58 pm - 10.06.2014</small>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="divider"></li>
+                    <li>
+                        <div class="dropdown-messages-box">
+                            <a href="#" class="pull-left">
+                                <img alt="image" class="img-circle" src="img/a4.jpg">
+                            </a>
+                            <div class="media-body ">
+                                <small class="pull-right text-navy">5h ago</small>
+                                <strong>Chris Johnatan Overtunk</strong> started following <strong>Monica Smith</strong>. <br>
+                                <small class="text-muted">Yesterday 1:21 pm - 11.06.2014</small>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="divider"></li>
+                    <li>
+                        <div class="dropdown-messages-box">
+                            <a href="#" class="pull-left">
+                                <img alt="image" class="img-circle" src="img/profile.jpg">
+                            </a>
+                            <div class="media-body ">
+                                <small class="pull-right">23h ago</small>
+                                <strong>Monica Smith</strong> love <strong>Kim Smith</strong>. <br>
+                                <small class="text-muted">2 days ago at 2:30 am - 11.06.2014</small>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="divider"></li>
+                    <li>
+                        <div class="text-center link-block">
+                            <a href="#">
+                                <i class="fa fa-envelope"></i> <strong>Read All Messages</strong>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#">
+                    <i class="fa fa-bell"></i>  <span class="label label-primary">8</span>
+                </a>
+                <ul class="dropdown-menu dropdown-alerts">
+                    <li>
+                        <a href="#">
+                            <div>
+                                <i class="fa fa-envelope fa-fw"></i> You have 16 messages
+                                <span class="pull-right text-muted small">4 minutes ago</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="divider"></li>
+                    <li>
+                        <a href="#">
+                            <div>
+                                <i class="fa fa-twitter fa-fw"></i> 3 New Followers
+                                <span class="pull-right text-muted small">12 minutes ago</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="divider"></li>
+                    <li>
+                        <a href="#">
+                            <div>
+                                <i class="fa fa-upload fa-fw"></i> Server Rebooted
+                                <span class="pull-right text-muted small">4 minutes ago</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="divider"></li>
+                    <li>
+                        <div class="text-center link-block">
+                            <a href="#">
+                                <strong>See All Alerts</strong>
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+
+
+            <li>
+                <a href="login.html">
+                    <i class="fa fa-sign-out"></i> Log out
+                </a>
+            </li>
+        </ul>
+
+    </nav>
+</div>
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>Messages view</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+         
+            <li class="active">
+                <strong>Messages</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-lg-2">
+
+    </div>
+</div>
+
+
+<div class="wrapper-content-inner animated fadeInRight">
+
+    <div class="row">
+        <div class="col-lg-12">
+
+                <div class="ibox chat-view">
+
+                    <div class="ibox-title">
+                        <small class="pull-right text-muted">Last message:  Mon Jan 26 2015 - 18:39:23</small>
+                        Message Threads
+                    </div>
+
+
+                    <div class="ibox-content">
+                        <div class="row">
+
+                            <div class="col-md-3 row-space-right">
+							
+ <div class="form-group chat-search">
+        <div class="inner-addon left-addon">
+          <i class="glyphicon glyphicon-search"></i>
+          <input type="text" class="form-control" placeholder="Search" />
+        </div>
+      </div>
+							
+                                <div class="chat-users chat-user-list scroll_content">
+
+
+                                    <div class="users-list">
+                                        <div class="chat-user">
+									
+                                           <span class="chat-user-img"> <img class="chat-avatar" src="img/a1.jpg" alt="" >  <span class="badge badge-primary user-online"></span> </span>
+                                            <div class="chat-user-name">
+                                                <a href="#">Karl Jordan</a>
+                                            </div>
+                                        </div>
+                                        <div class="chat-user">
+                                             <span class="chat-user-img"> <img class="chat-avatar" src="img/a2.jpg" alt="" >  <span class="badge badge-primary user-offline"></span> </span>
+                                            <div class="chat-user-name">
+                                                <a href="#">Monica Smith</a>
+                                            </div>
+                                        </div>
+                                        <div class="chat-user active">
+                                          <span class="chat-user-img"> <img class="chat-avatar" src="img/a3.jpg" alt="" >  <span class="badge badge-primary user-online"></span> </span>
+                                            
+                                            <div class="chat-user-name">
+                                                <a href="#">Michael Smith</a>
+                                            </div>
+                                        </div>
+                                        <div class="chat-user">
+                                           
+                                            <span class="chat-user-img"> <img class="chat-avatar" src="img/a4.jpg" alt="" >  <span class="badge badge-primary user-online"></span> </span>
+                                            <div class="chat-user-name">
+                                                <a href="#">Janet Smith</a>
+                                            </div>
+                                        </div>
+                                        <div class="chat-user">
+                                             <span class="chat-user-img"> <img class="chat-avatar" src="img/a5.jpg" alt="" >  <span class="badge badge-primary user-offline"></span> </span>
+                                            <div class="chat-user-name">
+                                                <a href="#">Alice Smith</a>
+                                            </div>
+                                        </div>
+                                        <div class="chat-user">
+                                             <span class="chat-user-img"> <img class="chat-avatar" src="img/a6.jpg" alt="" >  <span class="badge badge-primary user-online"></span> </span>
+                                            <div class="chat-user-name">
+                                                <a href="#">Monica Cale</a>
+                                            </div>
+                                        </div>
+                                        <div class="chat-user">
+                                             <span class="chat-user-img"> <img class="chat-avatar" src="img/a1.jpg" alt="" >  <span class="badge badge-primary user-offline"></span> </span>
+                                            <div class="chat-user-name">
+                                                <a href="#">Mark Jordan</a>
+                                            </div>
+                                        </div>
+                                        <div class="chat-user">
+                                          
+                                            <span class="chat-user-img"> <img class="chat-avatar" src="img/a2.jpg" alt="" >  <span class="badge badge-primary user-offline"></span> </span>
+                                            <div class="chat-user-name">
+                                                <a href="#">Janet Smith</a>
+                                            </div>
+                                        </div>
+										         <div class="chat-user">
+                                             <span class="chat-user-img"> <img class="chat-avatar" src="img/a3.jpg" alt="" >  <span class="badge badge-primary user-online"></span> </span>
+                                            <div class="chat-user-name">
+                                                <a href="#">Monica Cale</a>
+                                            </div>
+                                        </div>
+                                        <div class="chat-user">
+                                             <span class="chat-user-img"> <img class="chat-avatar" src="img/a4.jpg" alt="" >  <span class="badge badge-primary user-offline"></span> </span>
+                                            <div class="chat-user-name">
+                                                <a href="#">Mark Jordan</a>
+                                            </div>
+                                        </div>
+                                        <div class="chat-user">
+                                      
+                                              <span class="chat-user-img"> <img class="chat-avatar" src="img/a5.jpg" alt="" >  <span class="badge badge-primary user-online"></span> </span>
+                                            <div class="chat-user-name">
+                                                <a href="#">Janet Smith</a>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+                            </div>
+							
+							
+							
+							                            <div class="col-md-9 row-space-left">
+                                <div class="chat-discussion scroll_content2 chat-room">
+
+                                    <div class="chat-message left">
+                                        <img class="message-avatar" src="img/a1.jpg" alt="" >
+                                        <div class="message">
+                                            <a class="message-author" href="#"> Michael Smith </a>
+											<span class="message-date"> Mon Jan 26 2015 - 18:39:23 </span>
+                                            <span class="message-content">
+											Hello Michael,  <br>
+
+											Lorem ipsum dolor sit amet, consectetuer adipiscing elit,  <br> dolore magna aliquam erat volutpat.
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="chat-message left">
+                                        <img class="message-avatar" src="img/a4.jpg" alt="" >
+                                        <div class="message">
+                                            <a class="message-author" href="#"> Karl Jordan </a>
+                                            <span class="message-date">  Fri Jan 25 2015 - 11:12:36 </span>
+                                            <span class="message-content">
+											Hi Jordan,  <br>
+											Web page editors now use Lorem Ipsum as their default model text,<br>  and a search for 'lorem ipsum' will uncover.
+                                            </span>
+                                        </div>
+                                    </div>
+                                
+								  <div class="chat-message left">
+                                        <img class="message-avatar" src="img/a1.jpg" alt="" >
+                                        <div class="message">
+                                            <a class="message-author" href="#"> Michael Smith </a>
+											<span class="message-date"> Mon Jan 26 2015 - 18:39:23 </span>
+                                            <span class="message-content">
+											Hello Michael,  <br>
+
+											Lorem ipsum dolor sit amet, consectetuer adipiscing elit,  <br> dolore magna aliquam erat volutpat.
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="chat-message left">
+                                        <img class="message-avatar" src="img/a4.jpg" alt="" >
+                                        <div class="message">
+                                            <a class="message-author" href="#"> Karl Jordan </a>
+                                            <span class="message-date">  Fri Jan 25 2015 - 11:12:36 </span>
+                                            <span class="message-content">
+											Hi Jordan,  <br>
+											Web page editors now use Lorem Ipsum as their default model text,<br>  and a search for 'lorem ipsum' will uncover.
+                                            </span>
+                                        </div>
+                                    </div>
+									
+									
+									  <div class="chat-message left">
+                                        <img class="message-avatar" src="img/a1.jpg" alt="" >
+                                        <div class="message">
+                                            <a class="message-author" href="#"> Michael Smith </a>
+											<span class="message-date"> Mon Jan 26 2015 - 18:39:23 </span>
+                                            <span class="message-content">
+											Hello Michael,  <br>
+
+											Lorem ipsum dolor sit amet, consectetuer adipiscing elit,  <br> dolore magna aliquam erat volutpat.
+                                            </span>
+                                        </div>
+                                    </div>
+                                
+
+                                </div>
+
+
+                            </div>
+							
+
+                        </div>
+                       
+
+					   
+					   
+					   
+					   
+					   								
+			 <div class="row">
+                            <div class="col-lg-12">
+                                <div class="chat-message-form send-wrap">
+								
+								
+								    <div class="row">
+
+                            <div class="col-md-10 col-sm-10">  <textarea class="form-control message-input" name="message" placeholder="Enter message text">   </textarea>   
+
+<label class="fileContainer">
+<i class="fa fa-paperclip"></i>
+    <input type="file"/>
+</label>
+
+							</div>  
+ <div class="col-md-2 col-sm-2"> <button class="btn btn-primary send-btn" type="button">Send </button>  </div>  
+ 
+								  </div>
+								
+								
+                           
+                                       
+		
+<div class="add-chat-user"> 
+<div class="row">
+
+<div class="col-md-1 col-sm-3"> 
+<label class="control-label">Followers</label>
+</div>
+
+<div class="col-md-10 col-sm-9"> 
+<div class="project-people chat-user-add">
+<a href="">&nbsp; &nbsp; </a>
+                                            <a href=""><img src="img/a3.jpg" class="img-circle" alt="image"></a>
+                                            <a href=""><img src="img/a1.jpg" class="img-circle" alt="image"></a>
+                                            <a href=""><img src="img/a2.jpg" class="img-circle" alt="image"></a>
+                                            <a href=""><img src="img/a4.jpg" class="img-circle" alt="image"></a>
+                                            <a href=""><button type="button" class="btn btn-primary btn-circle"><i class="fa fa-plus"></i>
+                            </button></a>
+                                        </div>
+</div>
+
+</div>       
+</div>
+		
+		
+		
+                          
+									
+									
+									
+									
+									
+									
+                                </div>
+                            </div>
+                        </div>
+					   
+					   
+					   
+					   
+					   
+					   
+					   
+
+                    </div>
+
+                </div>
+        </div>
+
+    </div>
+
+
+</div>
+<div class="footer" >
+    <div class="pull-right">
+       
+    </div>
+    <div>
+        <strong></strong> © 1996-2017. Copyright Tokyo Electron Limited. All Rights Reserved.
+    </div>
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- Mainly scripts -->
+<script src="js/jquery-3.1.1.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/plugins/metisMenu/jquery.metisMenu.js"></script>
+<script src="js/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+
+<!-- Custom and plugin javascript -->
+<script src="js/inspinia.js"></script>
+<script src="js/plugins/pace/pace.min.js"></script>
+
+<script src="js/plugins/bootstrap-tagsinput/bootstrap-tagsinput.js"></script>
+
+<script>
+
+    $(document).ready(function () {
+
+        // Add slimscroll to element
+        $('.scroll_content').slimscroll({
+            height: '396px'
+        })
+
+    });
+
+</script>
+
+<script>
+
+    $(document).ready(function () {
+
+        // Add slimscroll to element
+        $('.scroll_content2').slimscroll({
+            height: '500px'
+        })
+
+    });
+
+</script>
+
+
+
+
+<script>
+
+    $(document).ready(function () {
+
+    $('.tagsinput').tagsinput({
+                tagClass: 'label label-primary'
+            })
+
+    });
+
+</script>
+
+
+
+
+</body>
+
+</html>

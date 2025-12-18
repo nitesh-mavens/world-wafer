@@ -1,0 +1,10 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Main PD ID' , `lang_jap` = 'メインPDID' WHERE language_variable = 'RECIPE_FIELD_ROUTE_ID';
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('USER_FIELD_DEFAULT_USER_ROLE', '0', 'Default User Role', 'デフォルトのユーザーロール', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('ORDER_FIELD_PRIORITY_ORDERS', '0', 'Priority Orders', '優先注文', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('RECIPE_FIELD_PD_ID', '0', 'PD ID', 'PD ID', '', '');

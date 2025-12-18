@@ -1,0 +1,21 @@
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('ORDER_REDO_TITLE', '0', 'Redo', 'やり直し', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('ORDER_FIELD_REDO_REASON', '0', 'Redo Reason', 'やり直し理由', '', '');
+
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('ORDER_FIELD_REDO_REQUEST', '0', 'Redo Previous Request Id', '前の要求 ID をやり直す', '', '');
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'BUSINESS_SETTING_EVU_TOOL', '0', 'Business EUV Tools', 'ビジネス EUV ツール', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'ADD_BUSINESS_LOT_TURN', '0', 'Add Business New Lot Turn', 'ビジネスの新しいロットターンを追加', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-06 12:51:50', NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'BUSINESS_EVU_TOOL_TITLE_ADD', '0', 'Add Business Evu Tool', 'ビジネス評価ツールを追加', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-06 12:51:50', NULL);
+
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'BUSINESS_EVU_TOOLS_TITLE_EDIT', '0', 'Edit Business EVU Tool', 'ビジネス EVU ツールの編集', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-06 12:51:50', NULL);
+
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'LISTING_BUSINESS_EUV_TOOL', '0', 'Business EUV Tools Listing', 'ビジネスEUVツール一覧', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-06 12:51:50', NULL);
+

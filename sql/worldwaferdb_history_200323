@@ -1,0 +1,1 @@
+ALTER TABLE `business_unit_history` CHANGE `project_code_required` `project_code_required` ENUM('0','1') CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL DEFAULT '0' COMMENT '\"0\" => YES, \"1\" => NO';

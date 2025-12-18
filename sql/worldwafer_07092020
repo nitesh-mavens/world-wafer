@@ -1,0 +1,2 @@
+ALTER TABLE `department_merge` ADD `user_id` INT(11) NOT NULL AFTER `new_dept_id`; 
+ALTER TABLE `department_merge` ADD `identify_token` VARCHAR(100) NOT NULL AFTER `user_id`; 

@@ -1,0 +1,2 @@
+ALTER TABLE `tools_area_history` ADD `prev_status` INT(11) NULL DEFAULT NULL AFTER `status`, ADD `deleted_by_import_id` INT(11) NULL DEFAULT NULL AFTER `prev_status`, ADD `comments` VARCHAR(100) NULL DEFAULT NULL AFTER `deleted_by_import_id`
+

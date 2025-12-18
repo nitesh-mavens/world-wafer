@@ -1,0 +1,1 @@
+ALTER TABLE `order_history` ADD `sample_request_id` INT NULL DEFAULT NULL AFTER `site_id`;

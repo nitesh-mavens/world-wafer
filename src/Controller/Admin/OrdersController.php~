@@ -1,0 +1,2940 @@
+<?php
+
+namespace App\Controller\Admin;
+
+use Cake\Mailer\Email;
+use Cake\ORM\TableRegistry;
+use Cake\Routing\Router;
+use Cake\Core\Configure;
+use App\Controller\AppController;
+use Cake\Datasource\ConnectionManager;
+use Cake\Event\Event;
+use Cake\Controller\Component\AuthComponent;
+
+/**
+ * Orders Controller
+ *
+ * @property \App\Model\Table\OrdersTable $Orders
+ *
+ * @method \App\Model\Entity\Order[] paginate($object = null, array $settings = [])
+ */
+class OrdersController extends AppController {
+
+    /**
+     * Index method
+     *
+     * @return \Cake\Http\Response|void
+     */
+    public $components = array(
+        'Auth' => array(
+            'loginRedirect' => array(
+                'controller' => 'dashboard',
+                'action' => 'index'
+                ),
+            'logoutRedirect' => array(
+                'controller' => 'users',
+                'action' => 'login'
+                ),
+            'loginAction' => array(
+                'controller' => 'users',
+                'action' => 'login'
+                ),
+            'authenticate' => array(
+                'Form' => array(
+                    //'passwordHasher' => 'Blowfish',
+                    'fields' => array('username' => 'email',
+                        'password' => 'password'),
+                    'userModel' => 'Users'
+                    )
+                ),
+            'storage' => 'Session'
+            ),
+        'Cookie',
+        'Custom'
+        );
+
+    public function beforeFilter(Event $event) {
+        parent::beforeFilter($event);
+        $this->Auth->allow(['orderDeny','orderApprove','generateMta','calculateWaferCost' ]);
+    }
+    public function index() {
+        $pending_order = Configure::read('pending_order');
+        $user = $this->request->session()->read('Auth.User');
+        $condition = array();
+        $options = array();
+        $processing_order = Configure::read('processing_order');
+        $completed_order = Configure::read('completed_order');
+        $cancelled_order = Configure::read('cancelled_order');
+        $status = Configure::read('status');
+        $current_user = $this->Auth->user();
+        $this->loadModel('Users');
+        $this->loadModel('BusinessUnits');
+        $this->loadModel('Departments');
+        $this->loadModel('WaferTypes');
+        $getinternalpriority = array('0' => 'Normal', '1' => 'Medium', '2' => 'High');
+        $getexternalpriority = array('0' => 'Normal', '1' => 'Medium', '2' => 'High');
+        $getengineerincharge = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+            return $row['first_name'] . ' ' . $row['last_name'];
+        }])->where(['business_unit' => $current_user['business_unit'], 'id !=' => $current_user['id']])->hydrate(false)->toArray();
+
+
+
+        if (!in_array($user['user_role_id'], array(5))) {
+            //if ($user['user_role_id'] == 3) { // Internal Registrant
+            $options['Orders.created_by'] = $user['id'];
+            $options['Users.business_unit'] = $user['business_unit'];
+            $options['Users.department'] = $user['department'];
+            $options['Orders.engineer_in_charge'] = $user['id']; 
+            if ($user['business_unit'] == 1) {
+                //'business_unit','department','public','TEL','user','tel_strictly_confidential','tel_confidential','individual'
+                $options['Orders.confidential_level IN'] = array('TEL', 'public','tel_strictly_confidential','tel_confidential');
+            } else {
+                $options['Orders.confidential_level IN'] = array('public');
+            }
+
+            $organization = $this->BusinessUnits->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['id' => $user['business_unit'], 'status !=' => 2])->hydrate(false)->toArray();
+            $department = $this->Departments->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['business_unit_id' => $user['business_unit'], 'status !=' => 2])->hydrate(false)->toArray();
+            $requestor_array = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+                return $row['first_name'] . ' ' . $row['last_name'];
+            }])->where(['status' => 0, 'business_unit' => $current_user['business_unit']])->hydrate(false)->toArray();
+        } else {
+            $requestor_array = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+                return $row['first_name'] . ' ' . $row['last_name'];
+            }])->where(['status' => 0])->hydrate(false)->toArray();
+            $organization = $this->BusinessUnits->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['status !=' => 2])->hydrate(false)->toArray();
+            $department = $this->Departments->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['status !=' => 2])->hydrate(false)->toArray();
+        }
+
+
+        if ($this->request->query('search_program')) {
+            $search_program = $this->request->query('search_program');
+            $condition['Orders.program LIKE'] = '%' . trim($search_program) . '%';
+        }
+
+        if ($this->request->query('search_project')) {
+            $search_project = $this->request->query('search_project');
+            $condition['Orders.project LIKE'] = '%' . trim($search_project) . '%';
+        }
+
+        if (!empty($this->request->query('requestor'))) {
+            $requestor = $this->request->query('requestor');
+            $condition['Orders.created_by'] = trim($requestor);
+        } 
+        else if (array_key_exists("requestor",$this->request->query())){
+            $requestor = $this->request->query('requestor');
+        }
+        else
+        {
+         $condition['Orders.created_by'] = ($user['id']) ? $user['id'] : "";
+     }
+
+     if ($this->request->query('owner')) {
+        $owner = $this->request->query('owner');
+        $condition['Orders.created_by'] = trim($owner);
+    }
+
+    if ($this->request->query('search_requestdate')) {
+        $search_requestdate = $this->request->query('search_requestdate');
+        $condition['Orders.created LIKE'] = '%' . $search_requestdate . '%';
+    }
+
+    if ($this->request->query('search_orderid')) {
+        $search_orderid = $this->request->query('search_orderid');
+        $condition['Orders.request_id'] = trim($search_orderid);
+    }
+    if ($this->request->query('orderstatus')) {
+        $orderstatus = $this->request->query('orderstatus');
+        $condition['Orders.status'] = trim($orderstatus);
+    }
+
+    if ($this->request->query('search_organization')) {
+        $search_organization = $this->request->query('search_organization');
+        $condition['Users.business_unit'] = trim($search_organization);
+    }
+    else if (array_key_exists("search_organization",$this->request->query())){
+        $search_organization = $this->request->query('search_organization');
+    }
+    else
+    {
+     $condition['Users.business_unit'] = ($user['business_unit']) ? $user['business_unit'] : "";
+ }
+
+ if ($this->request->query('search_department')) {
+    $search_department = $this->request->query('search_department');
+    $condition['Users.department'] = trim($search_department);
+}
+else if (array_key_exists("search_department",$this->request->query())){
+    $search_department = $this->request->query('search_department');
+}
+else
+{
+ $condition['Users.department'] = ($user['department']) ? $user['department'] : "";
+}
+
+
+$pendingOrders = $this->Orders->find('all', [
+
+    'contain' => ['Users']
+    ])->where(['Orders.status IN' => $pending_order, 'is_deleted' => 0])->Where(array('AND' => $condition))->Where(array('OR' => $options))->order(['Orders.status', 'Orders.created' => 'desc'])->hydrate(false)->toArray();
+
+
+$processingOrders = $this->Orders->find('all', [
+    'contain' => ['Users']
+    ])->where(['Orders.status IN' => $processing_order, 'is_deleted' => 0])->Where(array('AND' => $condition))->Where(array('OR' => $options))->order(['Orders.status', 'Orders.created' => 'desc'])->hydrate(false)->toArray();
+
+$completedOrders = $this->Orders->find('all', ['limit' => 25,
+    'contain' => ['Users']
+    ])->where(['Orders.status IN' => $completed_order, 'is_deleted' => 0])->Where(array('AND' => $condition))->Where(array('OR' => $options))->order(['Orders.status', 'Orders.created' => 'desc'])->hydrate(false)->toArray();
+
+$cancelledOrders = $this->Orders->find('all', ['limit' => 25,
+    'contain' => ['Users']
+    ])->where(['Orders.status IN' => $cancelled_order, 'is_deleted' => 0])->Where(array('AND' => $condition))->Where(array('OR' => $options))->order(['Orders.status', 'Orders.created' => 'desc'])->hydrate(false)->toArray();
+
+
+
+
+        /* $this->paginate = [
+          'limit' => 10,
+          'contain' => ['Users'],
+          // 'conditions' => $condition
+          ];
+          $orders = $this->paginate($this->Orders); */
+
+          $this->set(compact('orderstatus', 'owner', 'search_requestdate', 'search_orderid', 'search_organization', 'search_department', 'organization', 'department', 'search_program', 'search_project', 'requestor', 'requestor_array', 'orders', 'getengineerincharge', 'getinternalpriority', 'getexternalpriority', 'searchinternalpriority', 'searchexternalpriority', 'searchengineerincharge', 'pendingOrders', 'processingOrders', 'completedOrders', 'cancelledOrders', 'status'));
+
+          $this->set('_serialize', ['orders']);
+      }
+
+
+      public function downloadExcel($id){
+        $this->autoRender = false;
+        $this->viewBuilder()->layout(false);
+        $this->loadModel('BusinessUnits');
+        $this->loadModel('Departments');
+        $this->loadModel('Users');
+        $orderdata = $this->Orders->get($id);
+        $wafertype = ($orderdata->wafer_type) ? $orderdata->wafer_type : 0;
+        if(!empty($orderdata->created_by)){
+            $user = $this->Users->get($orderdata->created_by);
+        }
+        if(!empty($user->business_unit)){
+            $organization = $this->BusinessUnits->get($user->business_unit);
+        }
+        if(!empty($user->department)){
+            $department = $this->Departments->get($user->department);
+        }
+        $wafercount = ($orderdata->wafer_count) ? $orderdata->wafer_count : 0;
+        $waferid = $wafer_type = 'null'; 
+        $cost = 0;
+        $totalcost = 0;
+        if($wafertype != 0 && !empty($wafertype))
+        {
+            $wafercostdetails = $this->calculateWaferCost($id,$wafertype);
+            $cost = ($wafercostdetails->cost) ? $wafercostdetails->cost : 0;
+            $wafer_type = ($wafercostdetails->wafer_type) ? $wafercostdetails->wafer_type : 'null';
+            $waferid = ($wafercostdetails->waferid) ? $wafercostdetails->waferid : 'null';
+            $totalcost = $cost * $wafercount;
+        }
+
+        $excel2 = \PHPExcel_IOFactory::createReader('Excel2007');
+        $excel2 = $excel2->load('SimpalSheet2013.xls'); 
+        $excel2->setActiveSheetIndex(0);
+        $name = ($user->first_name) ? $user->first_name." ".$user->last_name : "null" ;
+        $dept = ($department->name) ? $department->name : "null" ;
+        $organzn = ($organization->name) ? $organization->name : "null" ;
+        $project = ($orderdata->project) ? $orderdata->project : "null" ;
+        $date =  ($orderdata->created) ? $orderdata->created : "null" ;
+        
+        $excel2->getActiveSheet()->setCellValue('E5', $name)
+        ->setCellValue('E6', $dept)->setCellValue('E7', $organzn)->setCellValue('E8', $project)->setCellValue('E9', $date)
+        ->setCellValue('A28', $waferid)->setCellValue('B28', $wafer_type)->setCellValue('F28', $cost)->setCellValue('G28', $totalcost)->setCellValue('G37', $totalcost)->setCellValue('D28', $wafercount)->setCellValue('E28', $wafercount);
+        header('Content-Type: application/vnd.ms-excel');
+        header('Content-Disposition: attachment;filename="01.xls"');
+        header('Cache-Control: max-age=0');
+        $objWriter = \PHPExcel_IOFactory::createWriter($excel2, 'Excel2007');
+        $objWriter->save('php://output');
+        exit;
+    }
+    
+    public function downloadClassification($id)
+    {
+        $this->autoRender = false;
+        $this->viewBuilder()->layout(false);
+        $this->loadModel('Users');
+        $excel2 = \PHPExcel_IOFactory::createReader('Excel2007');
+        $excel2 = $excel2->load('Classification.xls'); 
+        $excel2->setActiveSheetIndex(0);
+        $orderdata = $this->Orders->get($id);
+        $requestid = ($orderdata->request_id) ? $orderdata->request_id : "NULL";
+        if(!empty($orderdata->created_by)){
+            $user = $this->Users->get($orderdata->created_by);
+        }
+        $name = ($user->first_name) ? $user->first_name." ".$user->last_name : "null" ;
+        $date =  ($orderdata->created) ? date('m/d/Y', strtotime($orderdata->created)) : "null" ;
+        $waferid = $wafer_type = 'null'; 
+        $currdate = "Rev. ".date("m/d/Y");
+        $wafertype = ($orderdata->wafer_type) ? $orderdata->wafer_type : 0;
+        if($wafertype != 0 && !empty($wafertype))
+        {
+            $wafercostdetails = $this->calculateWaferCost($id,$wafertype);
+            $wafer_type = ($wafercostdetails->wafer_type) ? $wafercostdetails->wafer_type : 'null';
+            $waferid = ($wafercostdetails->waferid) ? $wafercostdetails->waferid : 'null';
+        }
+        $excel2->getActiveSheet()->setCellValue('B7', $currdate)->setCellValue('B14', $waferid)->setCellValue('B16', $wafer_type)->setCellValue('B12', $name)->setCellValue('B10', $date)->setCellValue('B22', $requestid);
+        header('Content-Type: application/vnd.ms-excel');
+        header('Content-Disposition: attachment;filename="classification01.xls"');
+        header('Cache-Control: max-age=0');
+        $objWriter = \PHPExcel_IOFactory::createWriter($excel2, 'Excel2007');
+        $objWriter->save('php://output');
+        exit;
+    }
+    
+    public function calculateWaferCost($id,$wafertype)
+    {
+        $waferdata = 'null';
+        if(!empty($wafertype) && ($wafertype != 0))
+        {
+            $this->loadModel('WaferTypes');
+            $waferdata = $this->WaferTypes->get($wafertype);
+        }
+        return $waferdata;
+    }
+    public function changeorderstatus($id) {
+        $this->autoRender = false;
+        $this->viewBuilder()->layout(false);
+        $current_user = $this->Auth->user();
+        $this->loadModel('Users');
+        $userid = $current_user['id'];
+        
+        if ($this->request->is('post')) {
+            $order = $this->Orders->get($id);
+            $orderdetail = $order->request_id;
+            $status = $this->request->data('status');
+            $emails_arr = array();
+            if (!empty($order->stakeholders)) {
+                $emails_arr = explode(",", $order->stakeholders);
+            }
+            if (!empty($order->stakeholder_users)) {
+
+                $userids = json_decode($order->stakeholder_users);
+                foreach ($userids as $ids) {
+                    $user = $this->Users->get($ids);
+                    $emails_arr[] = $user->email;
+                }
+            }
+            if (!empty($order->created_by)) {
+                $user = $this->Users->get($order->created_by);
+                $emails_arr[] = $user->email;
+            }
+            $site_url = Configure::read('site_url');
+            $confirm_url = Router::url(['controller' => 'orders', 'action' => 'view'], TRUE) . '/' . $id;
+            $emails_arr = array_unique($emails_arr);
+            $mails = array();
+            if (!empty($emails_arr)) {
+                foreach ($emails_arr as $arrs) {
+                    if (filter_var($arrs, FILTER_VALIDATE_EMAIL)) {
+                        $mails[] = $arrs;
+                    }
+                }
+            }
+            if (!empty($mails)) {
+                $username = $user->email;
+                $email = new Email('default');
+                $email->from([ Configure::read('email.from_email') => Configure::read('email.from_title')])
+                ->template('order_update')
+                ->to($mails)
+                ->emailFormat('html')
+                ->viewVars(['orderdetail' => $orderdetail, 'confirm_url' => $confirm_url, 'order_status' => $status, 'site_url' => $site_url, 'orderid' => $id])
+                ->subject("Order Updated")
+                ->send();
+            }
+
+            $updatedData = array('status' => $status);
+            $orders = $this->Orders->patchEntity($order, $updatedData);
+            if ($this->Orders->save($orders)) {
+
+                /*                 * * Notification Added ** */
+                $this->loadModel('Notifications');
+                $notifications = $this->Notifications->newEntity();
+                $notifications_add = $this->Notifications->patchEntity($notifications, $this->request->getData());
+                $notifications_add->action = 'status_update';
+                $notifications_add->comments = $status;
+                $notifications_add->order_id = $id;
+                $notifications_add->created_by = $userid;
+                $this->Notifications->save($notifications_add);
+                /**                 * Notification Added ** */
+                if($status == 'generating_quotation')
+                {
+                    $this->loadModel('RequiredDocuments');
+                    $reqdoc = $this->RequiredDocuments->newEntity();
+                    $saveData['order_id'] = $id;
+                    $saveData['name'] = 'Quotation';
+                    $saveData['created_by'] = $userid;
+                    $docs = $this->RequiredDocuments->patchEntity($reqdoc, $saveData);
+                    $this->RequiredDocuments->save($docs);
+                }
+                echo 1;
+            } else {
+                echo 0;
+            }
+        }
+    }
+
+    public function uploaddocument() {
+
+        $current_user = $this->Auth->user();
+        $userid = $current_user['id'];
+        $this->loadModel('RequiredDocuments');
+        $reqdoc = $this->RequiredDocuments->newEntity();
+        $this->autoRender = false;
+        $this->viewBuilder()->layout(false);
+        //upload document
+
+        /*
+          $fileUploaded = 0;
+          $document_file = $this->request->data['file'];
+          $docname = $document_file['name'];
+          $allowed = array('png', 'pdf', 'jpg', 'jpeg', 'gif', 'doc', 'docx', 'txt', 'xls', 'xlsx', 'xlsx');
+          $ext = pathinfo($docname, PATHINFO_EXTENSION);
+          if (!empty($docname)) {
+          if (in_array($ext, $allowed)) {
+          if ($document_file['error'] == 0) {
+          if (!file_exists(WWW_ROOT . 'img/uploads/orders/')) {
+          mkdir('img/uploads/orders/', 0755, true);
+          }
+          if (move_uploaded_file($document_file['tmp_name'], WWW_ROOT . 'img/uploads/orders/' . $userid . "_" . time() . "_" . $docname)) {
+          $fileUploaded = 1;
+          }
+          $this->request->data['document'] = $userid . "_" . time() . '_' . $docname;
+          } else {
+          $this->request->data['document'] = '';
+          }//echo $this->request->data['document'];die;
+          } else {
+          $this->Flash->error(__('The Document Extension Is Not Valid.'));
+          }
+          }
+         */
+
+        //upload document
+        //echo 'qq'.$this->request->data['document'];
+        if ($this->request->is('post')) {//echo 'pp'.$this->request->data['document'];
+        $saveData['order_id'] = (int) $this->request->getData('orderidval');
+        $saveData['name'] = $this->request->getData('doc_name');
+            //$saveData['note'] = $this->request->getData('note');
+        $saveData['created_by'] = $userid;
+            //$saveData['modified_by'] = $userid;
+            //$saveData['uploaded_document'] = $this->request->data['document'];
+            //var_dump($saveData);
+
+        /* if ($saveData['uploaded_document'] != '') {//echo 'uu';die; */
+        $docs = $this->RequiredDocuments->patchEntity($reqdoc, $saveData);
+        if ($documentupdated = $this->RequiredDocuments->save($docs)) {
+
+            $this->loadModel('Notifications');
+
+
+            /*                 * * Notification Added ** */
+            $notifications = $this->Notifications->newEntity();
+            $notifications_add = $this->Notifications->patchEntity($notifications, $this->request->getData());
+            $notifications_add->action = "required_document";
+            $notifications_add->order_id = $saveData['order_id'];
+            $notifications_add->created_by = $userid;
+            $this->Notifications->save($notifications_add);
+            /*                 * * Notification Added ** */
+
+            $latest_id = $documentupdated->id;
+            $this->Flash->success(__('The Required Document has been added.'));
+        } else {
+            $this->Flash->error(__('The Required Document could not be added. Please, try again.'));
+        }
+        /* } */
+
+        $this->redirect(['controller' => 'orders', 'action' => 'view', $saveData['order_id']]);
+    }
+}
+
+public function docsupdate() {
+
+    $current_user = $this->Auth->user();
+    $userid = $current_user['id'];
+    $this->loadModel('RequiredDocuments');
+    $this->autoRender = false;
+    $this->viewBuilder()->layout(false);
+    if ($this->request->is(['patch', 'post', 'put'])) {
+        $docid = $this->request->getData('requiredocid');
+        $orderid = $this->request->getData('orderidval');
+
+        $requiredoc = $this->RequiredDocuments->get($docid, [
+            'contain' => []
+            ]);
+        $requiredoc = $this->RequiredDocuments->patchEntity($requiredoc, $this->request->getData());
+
+            //upload document
+
+
+        $fileUploaded = 0;
+        $document_file = $this->request->data['file'];
+        $docname = $document_file['name'];
+        $allowed = array('png', 'pdf', 'jpg', 'jpeg', 'gif', 'doc', 'docx', 'txt', 'xls', 'xlsx', 'xlsx');
+        $ext = pathinfo($docname, PATHINFO_EXTENSION);
+        if (!empty($docname)) {
+            if (in_array($ext, $allowed)) {
+                if ($document_file['error'] == 0) {
+                    if (!file_exists(WWW_ROOT . 'img/uploads/orders/')) {
+                        mkdir('img/uploads/orders/', 0755, true);
+                    }
+                    if (move_uploaded_file($document_file['tmp_name'], WWW_ROOT . 'img/uploads/orders/' . $userid . "_" . time() . "_" . $docname)) {
+                        $fileUploaded = 1;
+                    }
+                    $requiredoc->uploaded_document = $userid . "_" . time() . '_' . $docname;
+                } else {
+                    $requiredoc->uploaded_document = '';
+                    }//echo $this->request->data['document'];die;
+                    if($requiredoc->name == 'Quotation')
+                        { $requiredoc->status = 'approved'; 
+                } else { $requiredoc->status = 'received'; }
+
+                $requiredoc->modified_by = $userid;
+                    //$requiredoc->modified_by = $user['id'];
+                if ($this->RequiredDocuments->save($requiredoc)) {
+                    $action = '';
+                    if($requiredoc->name == 'Quotation'){
+                        $order = $this->Orders->get($orderid);
+                        $updatedData = array('status' => 'pending_po');
+                        $orders = $this->Orders->patchEntity($order, $updatedData);
+                        $this->Orders->save($orders);
+                        $action = 'pending_po';
+                        $this->loadModel('RequiredDocuments');
+                        $reqdoc = $this->RequiredDocuments->newEntity();
+                        $saveData['order_id'] = $orderid;
+                        $saveData['name'] = 'Pending PO';
+                        $saveData['created_by'] = $userid;
+                        $docs = $this->RequiredDocuments->patchEntity($reqdoc, $saveData);
+                        $this->RequiredDocuments->save($docs);
+                    }
+                    else if($requiredoc->name == 'Pending PO')
+                    {
+                        $order = $this->Orders->get($orderid);
+                        $updatedData = array('status' => 'purchase_order_sent');
+                        $orders = $this->Orders->patchEntity($order, $updatedData);
+                        $this->Orders->save($orders);
+                        $action = 'purchase_order_sent';
+                    }
+                    else
+                    {
+                       $action = 'document_update';   
+                   }
+                   /*** Notification Added ***/
+                   $this->loadModel('Notifications');
+                   $notifications = $this->Notifications->newEntity();
+                   $notifications_add = $this->Notifications->patchEntity($notifications, $this->request->getData());
+                   $notifications_add->action = 'status_update';
+                   $notifications_add->comments = $action;
+                   $notifications_add->order_id = $orderid;
+                   $notifications_add->created_by = $userid;
+                   $this->Notifications->save($notifications_add);
+                   /*                         * * Notification Added ** */
+
+                   $this->Flash->success(__('The Required Document has been saved.'));
+               }
+           } else {
+            $this->Flash->error(__('The Document Extension Is Not Valid. Please, try again.'));
+        }
+    } else {
+        $this->Flash->error(__('The Document Is Not Valid. Please, try again.'));
+    }
+    return $this->redirect(['controller' => 'orders', 'action' => 'view', $orderid]);
+}
+}
+
+public function docstatusupdate() {
+    $current_user = $this->Auth->user();
+    $userid = $current_user['id'];
+    $this->loadModel('RequiredDocuments');
+    $this->autoRender = false;
+    $this->viewBuilder()->layout(false);
+    if ($this->request->is(['patch', 'post', 'put'])) {
+        $docid = $this->request->getData('approvedocid');
+        $orderid = $this->request->getData('orderidval');
+        $requiredoc = $this->RequiredDocuments->get($docid, [
+            'contain' => []
+            ]);
+        $requiredoc = $this->RequiredDocuments->patchEntity($requiredoc, $this->request->getData());
+        $requiredoc->modified_by = $userid;
+
+            //$requiredoc->modified_by = $user['id'];
+        if ($this->RequiredDocuments->save($requiredoc)) {
+            $action = '';
+            if(($requiredoc->name == "Pending PO") && ($requiredoc->status == "approved")){
+                $order = $this->Orders->get($orderid);
+                $updatedData = array('status' => 'pending_start');
+                $orders = $this->Orders->patchEntity($order, $updatedData);
+                $this->Orders->save($orders);
+                $action = 'pending_start';
+            }
+            else
+            {
+                $action = 'document_update';
+            }
+            /*                 * * Notification Added ** */
+            $this->loadModel('Notifications');
+            $notifications = $this->Notifications->newEntity();
+            $notifications_add = $this->Notifications->patchEntity($notifications, $this->request->getData());
+            $notifications_add->action = 'status_update';
+            $notifications_add->comments = $action;
+            $notifications_add->order_id = $orderid;
+            $notifications_add->created_by = $userid;
+            $this->Notifications->save($notifications_add);
+            /*                 * * Notification Added ** */
+            $this->Flash->success(__('The Document Status has been changed.'));
+        } else {
+            $this->Flash->error(__('The Document Status has not been changed. Please, try again.'));
+        }
+        return $this->redirect(['controller' => 'orders', 'action' => 'view', $orderid]);
+    }
+}
+
+public function changeorderstatusold($id) {
+        //pr($this->request->data());die;
+    $fileUploaded = 0;
+    $document_file = $this->request->data['file'];
+    $docname = $document_file['name'];
+    $allowed = array('png', 'pdf', 'jpg', 'jpeg', 'gif', 'doc', 'docx', 'txt', 'xls', 'xlsx', 'xlsx');
+    $ext = pathinfo($docname, PATHINFO_EXTENSION);
+    if (!empty($docname)) {
+        if (in_array($ext, $allowed)) {
+            if ($document_file['error'] == 0) {
+                if (!file_exists(WWW_ROOT . 'img/uploads/orders/')) {
+                    mkdir('img/uploads/orders/', 0755, true);
+                }
+                if (move_uploaded_file($document_file['tmp_name'], WWW_ROOT . 'img/uploads/orders/' . $userid . "_" . time() . "_" . $docname)) {
+                    $fileUploaded = 1;
+                }
+                $this->request->data['document'] = $userid . "_" . time() . '_' . $docname;
+            } else {
+                $this->request->data['document'] = '';
+            }
+        } else {
+            $this->Flash->error(__('The Document Extension Is Not Valid.'));
+        }
+    }
+
+    /*         * ***** Upload File ******** */
+    $order = $this->Orders->get($id);
+    $status = $this->request->data('status');
+    $updatedData = array('status' => $status);
+    $orders = $this->Orders->patchEntity($order, $updatedData);
+    if ($this->Orders->save($orders)) {
+        $this->Flash->success(__('file uploaded successfully'));
+        $this->redirect(['controller' => 'orders', 'action' => 'index']);
+    } else {
+        $this->Flash->error(__('file not uploaded'));
+        $this->redirect(['controller' => 'orders', 'action' => 'index']);
+    }
+}
+
+    /**
+     * View method
+     *
+     * @param string|null $id Order id.
+     * @return \Cake\Http\Response|void
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function view($id = null) {
+        $order = $this->Orders->get($id, [
+            'contain' => ['OrderDetails', 'OrderLotDetails', 'WaferDetails', 'Users']
+            ]);
+
+        //pr($order);
+
+        $this->loadModel('OrderLotDetails');
+        $order_lots = $this->OrderLotDetails->find()->where(['order_id' => $id])->order(['id'])->hydrate(false)->toArray();
+        $lot_count = $order_lots;
+
+        $this->loadModel('WaferDetails');
+        $wafer_details = $this->WaferDetails->find()->where(['order_id' => $id])->order(['id'])->hydrate(false)->toArray();
+
+        $this->loadModel('OrderDetails');
+        $order_details = $this->OrderDetails->find('all', ['contain' => ['RecipesLeft']])->where(['order_id' => $id, 'dependent_id' => 0])->order(['OrderDetails.id'])->hydrate(false)->toArray();
+
+        $status = Configure::read('status');
+
+        $orderstatusval = $order->status;
+        $orderclass = $this->statusClass($orderstatusval);
+
+        $orderpriorityval = $order->priority_class;
+        $orderaccesslevel = $this->orderaccesslevel($orderpriorityval);
+
+        $externalpriorityval = $order->external_priority;
+        $externalpriority = $this->getpriority($externalpriorityval);
+
+        $internalpriorityval = $order->internal_priority;
+        $internalpriority = $this->getpriority($internalpriorityval);
+
+        $orderenggval = $order->engineer_in_charge;
+        if ($orderenggval != '') {
+            $enginner_name = $this->userDetailVal($orderenggval);
+        } else {
+            $enginner_name = '';
+        }
+
+        $wafer_type_id = $order->wafer_type;
+        if ($wafer_type_id != '') {
+            $this->loadModel('WaferTypes');
+            $waferTypeDetail = $this->WaferTypes->get($wafer_type_id);
+            $wafertypeval = $waferTypeDetail->wafer_type;
+        } else {
+            $wafertypeval = '';
+        }
+
+        $wafer_provided_by = $order->wafer_provided_by;
+        if ($wafer_provided_by != 0) {
+            $this->loadModel('BusinessUnits');
+            $BusinessUnitsDetail = $this->BusinessUnits->get($wafer_provided_by);
+            $waferprovidedval = $BusinessUnitsDetail->name;
+        } else {
+            $waferprovidedval = '';
+        }
+
+        $stakeholderusersval = json_decode($order->stakeholder_users);
+        //pr($stakeholderusersval);
+        if (!empty($stakeholderusersval)) {
+            foreach ($stakeholderusersval as $holder) {
+                $name[] = $this->userDetailVal($holder);
+            }
+            $stakeholders = implode($name, ',');
+        } else {
+            $stakeholders = '';
+        }
+
+
+        $this->loadModel('Users');
+        $userid = $this->Auth->user('id');
+        $this->set('userid', $userid);
+
+        $Users = $this->Users->find('all')->where(['status' => 0])->order(['Users.id' => 'desc'])->hydrate(false)->toArray();
+
+        $this->loadModel('Groups');
+
+        $GroupArray = $this->Groups->find('all')->where(['Groups.order_id =' => $id])->order(['Groups.id' => 'desc'])->hydrate(false)->toArray();
+
+        $defaultgp[] = array('id' => 0, 'name' => $order['request_id']);
+        $Groups = array_merge($defaultgp, $GroupArray);
+
+
+        $topgroup_id = $defaultgp[0]['id'];
+        $topgroupname = $defaultgp[0]['name'];
+
+
+        $conn = ConnectionManager::get('default');
+
+        /* $sql_postpone = 'SELECT m.*,concat(sender.first_name," ",sender.last_name) senderName ,concat(receiver.first_name," ",receiver.last_name) receiverName FROM (SELECT DISTINCT * FROM messages WHERE (messages.sender_id="'.$userid.'" OR messages.receiver_id="'.$userid.'") ORDER BY id DESC) as m  INNER join users sender ON m.sender_id=sender.id INNER join users receiver ON m.receiver_id=receiver.id 
+        GROUP BY m.sender_id'; */
+
+        $sql_postpone = 'SELECT m.id,m.sender_id,m.receiver_id,m.message,m.is_read,m.status,m.created_on,Concat(sender.first_name," ",sender.last_name) as senderName FROM messages m INNER JOIN users sender ON m.sender_id=sender.id WHERE m.group_id = "' . $topgroup_id . '" AND m.order_id = "' . $id . '"';
+
+
+        $stmt = $conn->execute($sql_postpone);
+        $Messages = $stmt->fetchAll('assoc');
+
+        $endrecord = end($Messages);
+        $lastmsgid = $endrecord['id'];
+        $sender_id = $userid;
+        $group_id = $topgroup_id;
+
+        $this->loadModel('RequiredDocuments');
+        $documents = $this->RequiredDocuments->find()->where(['order_id' => $id])->order(['id' => 'desc'])->hydrate(false)->toArray();
+
+        $splitByOrder = $this->getSplitOrderWise($id);
+        $splitByLot = $this->getSplitLotWise($id);
+        $recipe_list = $this->OrderDetails->find('list', ['keyField' => 'RecipesLeft.id', 'valueField' => 'RecipesLeft.recipe_name'])->select(['RecipesLeft.id', 'RecipesLeft.recipe_name'])->contain(['RecipesLeft'])->where(['order_id' => $id])->order(['OrderDetails.id'])->hydrate(false)->toArray();
+        if (is_array($recipe_list)) {
+            $recipe_list = array_unique($recipe_list);
+        }
+
+        $this->set('order', $order);
+        $this->set(compact('splitByOrder', 'splitByLot', 'recipe_list', 'documents', 'lot_count', 'wafer_details', 'order_details', 'status', 'orderclass', 'enginner_name', 'orderaccesslevel', 'externalpriority', 'internalpriority', 'stakeholders', 'waferprovidedval', 'wafertypeval', 'Users', 'Groups', 'topgroup_id', 'topgroupname', 'sender_id', 'group_id', 'Messages', 'lastmsgid'));
+        $this->set('_serialize', ['order']);
+    }
+
+
+    public function generateMta(){
+          // echo "FGfdg"; die;
+            /* $id = $this->request->query['orderidval']; 
+           $note = $this->request->query['mta_note']; 
+            if(isset($id)){
+   
+           // $this->autoRender = false;
+            $this->viewBuilder()->setLayout('generate_mta'); 
+            $orderdata = $this->Orders->get($id);
+            $this->loadModel("Users");
+            $this->loadModel("Departments");
+            $user = ($orderdata->created_by) ? $orderdata->created_by : "";
+            $created_date = ($orderdata->created) ? date('m/d/Y', strtotime($orderdata->created)) : "null" ;
+            $wafercount = ($orderdata->wafer_count) ? $orderdata->wafer_count : 0;
+            $emails = "";
+            $site_url = Configure::read('site_url');
+            $username = $employeeid = $depart = "null";
+            $cost = $totalcost = $departid = 0;
+            $waferid = $wafer_type = 'null'; 
+            $wafertype = ($orderdata->wafer_type) ? $orderdata->wafer_type : 0;
+            if($wafertype != 0 && !empty($wafertype))
+            {           
+                $wafercostdetails = $this->calculateWaferCost($id,$wafertype);
+                $cost = ($wafercostdetails->cost) ? $wafercostdetails->cost : 0;
+                $wafer_type = ($wafercostdetails->wafer_type) ? $wafercostdetails->wafer_type : 'null';
+                $waferid = ($wafercostdetails->waferid) ? $wafercostdetails->waferid : 'null';
+                $totalcost = $cost * $wafercount;
+            } 
+
+            if(!empty($user))
+            {
+               $userdata =  $this->Users->get($user);
+               $username  = ($userdata->first_name) ? $userdata->first_name." ".$userdata->last_name : "null" ;
+               $employeeid = ($userdata->employee_id) ? $userdata->employee_id : "NULL";
+               $departid = $userdata->department;
+            }
+            if($departid != 0 && !empty($departid)){
+                $department = $this->Departments->get($departid);
+                $depart = $department->abbreviated_name;
+            }
+            $this->set(compact('note','site_url','depart','username','created_date','employeeid','cost','totalcost','waferid','wafer_type','wafercount'));
+           */
+    // Split it into pieces, with the delimiter being a space. This creates an array.
+            // Get the last value in the array.
+            // count($split) returns the total amount of values.
+            // Use -1 to get the index.
+//           $url =  $this->request->here(true); 
+            $url = Router::url( $this->here, true ); 
+  
+            $filePath = WWW_ROOT."img/uploads/pdf/reports.pdf";
+
+           //echo $filePath;die;
+
+            /*$out = shell_exec(WWW_ROOT."js/phantomjs/bin/phantomjs ". WWW_ROOT."js/phantomjs/examples/rasterize.js ".$url." ".$filePath);
+            $this->redirect($filePath);
+            $this->set('pdfSource', $out);
+            $this->set('pdfSourcePath', $filePath);
+
+            header("Content-type:application/pdf");
+            header("Content-Disposition:attachment;filename=reports.pdf");
+            readfile($filePath); 
+            exit();*/
+
+            $out = shell_exec(WWW_ROOT."js/phantomjs/bin/phantomjs ". WWW_ROOT."js/phantomjs/examples/rasterize.js ".$url." ".$filePath);
+
+
+            header("Content-type:application/pdf");
+            header("Content-Disposition:attachment;filename=reports.pdf");
+            readfile($filePath); 
+            exit();
+          //  }
+    }
+
+    public function addgroup() {
+        $this->loadModel('Groups');
+        $this->loadModel('Users');
+        $this->autoRender = false;
+        $this->viewBuilder()->layout(false);
+        $group = $this->Groups->newEntity();
+        //pr($this->request->getData());die;
+        if ($this->request->is('post')) {
+            $saveData['order_id'] = $this->request->getData('grouporderid');
+            //$grpname = $this->request->getData('groupname');
+            $orderdata = $this->Orders->get($saveData['order_id']);
+            $reqid = ($orderdata->request_id) ? $orderdata->request_id : "";
+            $members = $this->request->getData('User');
+            if (!empty($members)) {
+                //$saveData['name'] = $grpname;
+                $users_first = array();
+                foreach($members as $member)
+                {
+                    $username = $this->Users->get($member);
+                    $users_first[] = $username->first_name;
+                }
+                $saveData['name'] = implode(", ",$users_first);
+                $saveData['members'] = json_encode($members);
+                $saveData['created_by'] = $this->request->getData('created_by');
+                $groups = $this->Groups->patchEntity($group, $saveData);
+                if ($grp = $this->Groups->save($groups)) {
+                    $latest_id = $grp->id;
+                    $this->Flash->success(__('The group has been saved.'));
+                } else {
+                    $this->Flash->error(__('The group could not be saved. Please, try again.'));
+                }
+            }
+
+            $this->redirect(['controller' => 'orders', 'action' => 'view', $saveData['order_id']]);
+        }
+    }
+
+    public function editGroup($id = null) {
+        $this->loadModel('Groups');
+        $this->loadModel('Users');
+        $this->autoRender = false;
+        $this->viewBuilder()->layout(false);
+        //$group = $this->Groups->newEntity();
+        //pr($this->request->getData());die;
+
+        $Users = $this->Users->find('all')->where(['status' => 0])->order(['Users.id' => 'desc'])->hydrate(false)->toArray();
+
+        $groupDetails = $this->Groups->find()->where(['id' => $id])->hydrate(false)->first();
+        $grpexistname = $groupDetails['name'];
+        $grpexistmember = $groupDetails['members'];
+        $grpexistmember = json_decode($grpexistmember);
+        $this->set(compact('grpexistname', 'grpexistmember', 'Users'));
+        $this->set('groupDetails', $groupDetails);
+        $this->viewBuilder()->layout(false);
+        $this->autoRender = false;
+        $this->render('/Element/Admin/Orders/editgroup');
+    }
+
+    public function groupedit() {
+        $this->loadModel('Groups');
+        $this->autoRender = false;
+        $this->viewBuilder()->layout(false);
+        $updatedData = array();
+        if ($this->request->is('post')) {
+            $data = $this->request->getData();
+            $id = $this->request->getData('group_id');
+            $order_id = $this->request->getData('order_id');
+            $group = $this->Groups->get($id);
+
+            $members = $this->request->getData('User');
+
+            $updatedData['members'] = json_encode($members);
+            $updatedData['name'] = $this->request->getData('groupname');
+
+            $groups = $this->Groups->patchEntity($group, $updatedData);
+            if ($this->Groups->save($groups)) {
+                $this->Flash->success(__('The group has been saved.'));
+            } else {
+                $this->Flash->error(__('The group could not be saved. Please, try again.'));
+            }
+            //pr($data);die;
+        }
+        $this->redirect(['controller' => 'orders', 'action' => 'view', $order_id]);
+    }
+
+    public function messagelisting($id = null) {
+        //echo $id;
+        $order_id = $this->request->getData('order_id');
+        //echo $order_id;die;
+        $this->loadModel('Messages');
+        $this->loadModel('Users');
+
+        $userid = $this->Auth->user('id');
+        //echo $userid.'and'.$id;die;
+        $this->loadModel('Users');
+        $conn = ConnectionManager::get('default');
+
+        /* $Messages = $this->Messages->find('m.*,Concat(sender.first_name," ",sender.last_name) as senderName', ['contain' => ['Users'] ])->where(['AND' => ['Messages.group_id' => $id,'Messages.order_id' => $order_id]])->order(['Messages.id' =>  'asc'])->hydrate(false)->toArray(); */
+        $sql_postpone = 'SELECT m.id,m.sender_id,m.receiver_id,m.message,m.is_read,m.status,m.created_on,Concat(sender.first_name," ",sender.last_name) as senderName FROM messages m INNER JOIN users sender ON m.sender_id=sender.id WHERE m.group_id = "' . $id . '" AND m.order_id = "' . $order_id . '"';
+        // die; 
+        //echo ($sql_postpone);
+        $stmt = $conn->execute($sql_postpone);
+        $Messages = $stmt->fetchAll('assoc');
+        $endrecord = end($Messages);
+        $lastmsgid = $endrecord['id'];
+
+        if ($this->request->getData()) {
+            $getresponse = $this->request->getData();
+
+
+            if ($getresponse['mid'] != '') {
+                $msgid = $getresponse['mid'];
+                $repeat = $getresponse['repeat'];
+                $msgDetail = $this->Messages->find('all')->where(['Messages.id' => $msgid])->first();
+                $receivergroupmsgid = $msgDetail['group_id'];
+
+                $sendermsgid = $msgDetail['sender_id'];
+                //echo 'id'.$id;
+                //echo 'receivermsgid'.$receivermsgid;
+                //echo 'sendermsgid'.$sendermsgid;
+                //echo 'userid'.$userid;
+
+                if ($repeat == 'repeat' && ($id == $receivergroupmsgid)) {
+
+                    $this->Messages->updateAll(array('is_read' => 1), array('id' => $msgid));
+                } elseif ($repeat == 'norepeat' && ($sendermsgid != $userid)) {
+                    //$this->Messages->updateAll(array('is_read' => 1), array('id' => $msgid));
+                    //echo 'receivermsgid'.$receivermsgid;
+                    //echo 'sendermsgid'.$sendermsgid;
+                    $this->Messages->updateAll(array('is_read' => 1), array('group_id' => $receivergroupmsgid, 'order_id' => $order_id, 'sender_id' => $sendermsgid, 'is_read' => 0));
+                }
+            }
+        }
+        $this->set(compact('lastmsgid'));
+        $this->set('Messages', $Messages);
+        $this->viewBuilder()->layout(false);
+        $this->autoRender = false;
+        $this->render('/Element/Admin/Orders/messsagelisting');
+    }
+
+    public function groupmembers($id = null) {
+        $this->loadModel('Groups');
+        $this->loadModel('Users');
+        $grpDetail = $this->Groups->find('all')->where(['id' => $id])->first();
+        $grpMembers = json_decode($grpDetail['members']);
+        $Members = array();
+        if ($grpMembers) {
+            foreach ($grpMembers as $member) {
+                $UserDeatil = $this->Users->find('all')->where(['id' => $member])->first();
+                $Members[] = $UserDeatil['first_name'] . ' ' . $UserDeatil['last_name'];
+            }
+        }
+        $this->set('Members', $Members);
+        $this->viewBuilder()->layout(false);
+        $this->autoRender = false;
+        $this->render('/Element/Admin/Orders/memberslisting');
+
+        //pr($Members);die;
+        //echo json_encode(array('member' => $Members));
+        //die;
+    }
+
+    public function send() {
+        $this->loadModel('Messages');
+        $this->autoRender = false;
+        $this->viewBuilder()->layout(false);
+        $message = $this->Messages->newEntity();
+        // pr($this->request->getData('order_id'));die;
+        if ($this->request->is('post')) {
+            $message = $this->Messages->patchEntity($message, $this->request->getData());
+            $message->order_id = $this->request->getData('order_id');
+            $message->group_id = $this->request->getData('group_id');
+            if ($msg = $this->Messages->save($message)) {
+                $latest_id = $msg->id;
+                $msgDetail = $this->Messages->find('all', ['contain' => ['Users']])->where(['Messages.id' => $latest_id])->first();
+                $result = $this->latestMessageAppend($msgDetail);
+                echo json_encode(array('mid' => $latest_id, 'status' => 1, 'result' => $result));
+
+                die;
+            }
+            $this->Flash->error(__('The message could not be saved. Please, try again.'));
+        }
+    }
+
+    public function latestMessageAppend($msgDetail) {
+        $LoginUser = $this->Auth->User();
+        $sendername = $LoginUser['first_name'] . ' ' . $LoginUser['last_name'];
+        $created_on = date("D M d Y H:i:s", strtotime($msgDetail['created_on']));
+        $message = $msgDetail['message'];
+        $messagehtml = '<div class="chat-message left">';
+        //$messagehtml .=  '<img class="message-avatar" src="img/a1.jpg" alt="" >';
+        $messagehtml.='<div class="message">';
+        $messagehtml .= '<a class="message-author" href="#">' . $sendername . '</a>
+        <span class="message-date">' . $created_on . '</span>';
+        $messagehtml .= '<span class="message-content">' . $message . '</span>';
+        $messagehtml .= '</div>';
+        $messagehtml .='</div>';
+        return $messagehtml;
+
+        //pr($messagehtml);die;
+    }
+
+    public function searchGroup() {
+        $this->loadModel('Groups');
+        $search = $this->request->getData();
+        $searchtext = $search['searchtext'];
+        $order_id = $search['order_id'];
+
+
+        $searchDetailArray = $this->Groups->find('all')->where(['order_id' => $order_id, 'name like' => '%' . $searchtext . '%'])->order(['Groups.id' => 'desc'])->hydrate(false)->toArray();
+
+        $defaultOrderArray = $this->Orders->find('all')->where(['id' => $order_id])->hydrate(false)->first();
+
+        $defaultgp[] = array('id' => 0, 'name' => $defaultOrderArray['request_id']);
+        $searchDetail = array_merge($defaultgp, $searchDetailArray);
+
+
+        $searchuserhtml = '';
+        //pr($searchDetail);die;
+        foreach ($searchDetail as $Detail) {
+            $groupId = $Detail['id'];
+            $groupname = $Detail['name'];
+            $searchuserhtml .= '<div class="chat-user chatstatus">';
+            //$searchuserhtml .= '<span class="chat-user-img"> <img class="chat-avatar" src="img/a1.jpg" alt="" ><span class="badge badge-primary user-online"></span> </span>';
+
+            $searchuserhtml .= '<div class="chat-user-name">
+            <a href="javascript:void(0);" class = "chatlist" data-name="' . $groupname . '" data-attr=' . $groupId . '>' . $groupname . '</a>
+        </div>';
+
+        $searchuserhtml .= '</div>';
+    }
+    echo $searchuserhtml;
+    die;
+}
+
+public function userDetailVal($orderenggval) {
+    $this->loadModel('Users');
+    $UserDetail = $this->Users->get($orderenggval);
+    $name = $UserDetail->first_name . ' ' . $UserDetail->last_name;
+    return $name;
+}
+
+public function statusClass($status) { 
+    $class = '';
+    $pendingStatus = Configure::read('pending_order');
+    $processingStatus = Configure::read('processing_order');
+    $completedStatus = Configure::read('completed_order');
+    $cancelledStatus = Configure::read('cancelled_order');
+    if (in_array($status, $pendingStatus)) {
+        $class = 'label-pending';
+    } elseif (in_array($status, $processingStatus)) {
+        $class = 'label-processing';
+    } elseif (in_array($status, $completedStatus)) {
+        $class = 'label-processing';
+    } elseif (in_array($status, $processingStatus)) {
+        $class = 'label-primary';
+    } elseif (in_array($status, $cancelledStatus)) {
+        $class = 'label-cancelled';
+    }
+    return $class;
+}
+
+public function orderaccesslevel($val) {
+    $accessLevel = '';
+    if ($val == '1') {
+        $accessLevel = 'Individual Level';
+    } elseif ($val == '2') {
+        $accessLevel = 'Department Level';
+    } elseif ($val == '3') {
+        $accessLevel = 'Business Unit Level';
+    } elseif ($val == '4') {
+        $accessLevel = 'TEL Level';
+    } elseif ($val == '5') {
+        $accessLevel = 'External Level';
+    }
+
+    return $accessLevel;
+}
+
+public function getpriority($val) {
+    $priority = "";
+    if ($val == '0') {
+        $priority = 'Normal';
+    } elseif ($val == '1') {
+        $priority = 'Medium';
+    } elseif ($val == '2') {
+        $priority = 'High';
+    }
+    return $priority;
+}
+
+public function completedorders() {
+    $completed_order = Configure::read('completed_order');
+    $user = $this->request->session()->read('Auth.User');
+    $status = Configure::read('status');
+    $this->loadModel('Users');
+    $this->loadModel('BusinessUnits');
+    $this->loadModel('Departments');
+    $condition = array();
+    $options = array();
+
+    if (!in_array($user['user_role_id'], array(5))) {
+            //if ($user['user_role_id'] == 3) { // Internal Registrant
+        $options['Orders.created_by'] = $user['id'];
+        $options['Users.business_unit'] = $user['business_unit'];
+        $options['Users.department'] = $user['department'];
+        $options['Orders.engineer_in_charge'] = $user['id']; 
+        if ($user['business_unit'] == 1) {
+                //'business_unit','department','public','TEL','user','tel_strictly_confidential','tel_confidential','individual'
+            $options['Orders.confidential_level IN'] = array('TEL', 'public','tel_strictly_confidential','tel_confidential');
+        } else {
+            $options['Orders.confidential_level IN'] = array('public');
+        }
+        $organization = $this->BusinessUnits->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['id' => $user['business_unit'], 'status !=' => 2])->hydrate(false)->toArray();
+        $department = $this->Departments->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['business_unit_id' => $user['business_unit'], 'status !=' => 2])->hydrate(false)->toArray();
+        $requestor_array = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+            return $row['first_name'] . ' ' . $row['last_name'];
+        }])->where(['status' => 0, 'business_unit' => $user['business_unit']])->hydrate(false)->toArray();
+    } else {
+        $requestor_array = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+            return $row['first_name'] . ' ' . $row['last_name'];
+        }])->where(['status' => 0])->hydrate(false)->toArray();
+        $organization = $this->BusinessUnits->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['status !=' => 2])->hydrate(false)->toArray();
+        $department = $this->Departments->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['status !=' => 2])->hydrate(false)->toArray();
+    }
+
+
+    if ($this->request->query('search_program')) {
+        $search_program = $this->request->query('search_program');
+        $condition['Orders.program LIKE'] = '%' . trim($search_program) . '%';
+    }
+
+    if ($this->request->query('search_project')) {
+        $search_project = $this->request->query('search_project');
+        $condition['Orders.project LIKE'] = '%' . trim($search_project) . '%';
+    }
+
+    if (!empty($this->request->query('requestor'))) {
+        $requestor = $this->request->query('requestor');
+        $condition['Orders.created_by'] = trim($requestor);
+    } 
+    else if (array_key_exists("requestor",$this->request->query())){
+        $requestor = $this->request->query('requestor');
+    }
+    else
+    {
+     $condition['Orders.created_by'] = ($user['id']) ? $user['id'] : "";
+ }
+
+ if ($this->request->query('owner')) {
+    $owner = $this->request->query('owner');
+    $condition['Orders.created_by'] = trim($owner);
+}
+
+if ($this->request->query('search_requestdate')) {
+    $search_requestdate = $this->request->query('search_requestdate');
+    $condition['Orders.created LIKE'] = '%' . $search_requestdate . '%';
+}
+
+if ($this->request->query('search_orderid')) {
+    $search_orderid = $this->request->query('search_orderid');
+    $condition['Orders.request_id'] = trim($search_orderid);
+}
+
+if ($this->request->query('search_organization')) {
+    $search_organization = $this->request->query('search_organization');
+    $condition['Users.business_unit'] = trim($search_organization);
+}
+else if (array_key_exists("search_organization",$this->request->query())){
+    $search_organization = $this->request->query('search_organization');
+}
+else
+{
+ $condition['Users.business_unit'] = ($user['business_unit']) ? $user['business_unit'] : "";
+}
+
+if ($this->request->query('search_department')) {
+    $search_department = $this->request->query('search_department');
+    $condition['Users.department'] = trim($search_department);
+}
+else if (array_key_exists("search_department",$this->request->query())){
+    $search_department = $this->request->query('search_department');
+}
+else
+{
+ $condition['Users.department'] = ($user['department']) ? $user['department'] : "";
+}
+
+$condition['Orders.status IN'] = $completed_order;
+$condition['Orders.is_deleted'] = 0;
+$orders = $this->Orders->find('all', [
+    'contain' => ['Users']
+    ])->where(['Orders.status IN' => $completed_order, 'is_deleted' => 0])->where(['OR' => $options])->order(['Orders.status', 'Orders.created' => 'desc']);
+
+$this->paginate = [
+'limit' => 25,
+'contain' => ['Users'],
+'conditions' => $condition,
+'order' => ['Orders.id' => 'desc']
+];
+
+$completedOrders = $this->paginate($orders);
+
+$this->set(compact('owner', 'search_requestdate', 'search_orderid', 'search_organization', 'search_department', 'organization', 'department', 'search_program', 'search_project', 'requestor', 'requestor_array', 'completedOrders', 'status'));
+$this->set('_serialize', ['completedOrders']);
+}
+
+public function cancelledorders() {
+    $cancelled_order = Configure::read('cancelled_order');
+    $user = $this->request->session()->read('Auth.User');
+    $status = Configure::read('status');
+    $this->loadModel('Users');
+    $this->loadModel('BusinessUnits');
+    $this->loadModel('Departments');
+    $condition = array();
+    $options = array();
+    if (!in_array($user['user_role_id'], array(5))) {
+            //if ($user['user_role_id'] == 3) { // Internal Registrant
+        $options['Orders.created_by'] = $user['id'];
+        $options['Users.business_unit'] = $user['business_unit'];
+        $options['Users.department'] = $user['department'];
+
+        $options['Orders.engineer_in_charge'] = $user['id']; 
+        if ($user['business_unit'] == 1) {
+                //'business_unit','department','public','TEL','user','tel_strictly_confidential','tel_confidential','individual'
+            $options['Orders.confidential_level IN'] = array('TEL', 'public','tel_strictly_confidential','tel_confidential');
+        } else {
+            $options['Orders.confidential_level IN'] = array('public');
+        }
+
+        $organization = $this->BusinessUnits->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['id' => $user['business_unit'], 'status !=' => 2])->hydrate(false)->toArray();
+        $department = $this->Departments->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['business_unit_id' => $user['business_unit'], 'status !=' => 2])->hydrate(false)->toArray();
+        $requestor_array = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+            return $row['first_name'] . ' ' . $row['last_name'];
+        }])->where(['status' => 0, 'business_unit' => $user['business_unit']])->hydrate(false)->toArray();
+    } else {
+        $requestor_array = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+            return $row['first_name'] . ' ' . $row['last_name'];
+        }])->where(['status' => 0])->hydrate(false)->toArray();
+        $organization = $this->BusinessUnits->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['status !=' => 2])->hydrate(false)->toArray();
+        $department = $this->Departments->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['status !=' => 2])->hydrate(false)->toArray();
+    }
+
+    if ($this->request->query('search_program')) {
+        $search_program = $this->request->query('search_program');
+        $condition['Orders.program LIKE'] = '%' . trim($search_program) . '%';
+    }
+
+    if ($this->request->query('search_project')) {
+        $search_project = $this->request->query('search_project');
+        $condition['Orders.project LIKE'] = '%' . trim($search_project) . '%';
+    }
+
+    if (!empty($this->request->query('requestor'))) {
+        $requestor = $this->request->query('requestor');
+        $condition['Orders.created_by'] = trim($requestor);
+    } 
+    else if (array_key_exists("requestor",$this->request->query())){
+        $requestor = $this->request->query('requestor');
+    }
+    else
+    {
+     $condition['Orders.created_by'] = ($user['id']) ? $user['id'] : "";
+ }
+
+ if ($this->request->query('owner')) {
+    $owner = $this->request->query('owner');
+    $condition['Orders.created_by'] = trim($owner);
+}
+
+if ($this->request->query('search_requestdate')) {
+    $search_requestdate = $this->request->query('search_requestdate');
+    $condition['Orders.created LIKE'] = '%' . $search_requestdate . '%';
+}
+
+if ($this->request->query('search_orderid')) {
+    $search_orderid = $this->request->query('search_orderid');
+    $condition['Orders.request_id'] = trim($search_orderid);
+}
+
+if ($this->request->query('search_organization')) {
+    $search_organization = $this->request->query('search_organization');
+    $condition['Users.business_unit'] = trim($search_organization);
+}
+else if (array_key_exists("search_organization",$this->request->query())){
+    $search_organization = $this->request->query('search_organization');
+}
+else
+{
+ $condition['Users.business_unit'] = ($user['business_unit']) ? $user['business_unit'] : "";
+}
+
+if ($this->request->query('search_department')) {
+    $search_department = $this->request->query('search_department');
+    $condition['Users.department'] = trim($search_department);
+}
+else if (array_key_exists("search_department",$this->request->query())){
+    $search_department = $this->request->query('search_department');
+}
+else
+{
+ $condition['Users.department'] = ($user['department']) ? $user['department'] : "";
+}
+
+$condition['Orders.status IN'] = $cancelled_order;
+$condition['Orders.is_deleted'] = 0;
+$orders = $this->Orders->find('all', [
+    'contain' => ['Users']
+    ])->where(['Orders.status IN' => $cancelled_order, 'is_deleted' => 0])->where(['OR' => $options])->order(['Orders.status', 'Orders.created'=>'desc']);
+
+$this->paginate = [
+'limit' => 25,
+'contain' => ['Users'],
+'conditions' => $condition,
+'order' => ['Orders.id' => 'desc']
+];
+
+$cancelledOrders = $this->paginate($orders);
+
+$this->set(compact('owner', 'search_requestdate', 'search_orderid', 'search_organization', 'search_department', 'organization', 'department', 'search_program', 'search_project', 'requestor', 'requestor_array', 'cancelledOrders', 'status'));
+$this->set('_serialize', ['cancelledOrders']);
+}
+
+    /**
+     * Add method
+     *
+     * @return \Cake\Http\Response|null Redirects on successful add, renders view otherwise.
+     */
+    public function addRecipe() {
+        echo $this->request->data('recipe_id');
+    }
+
+    public function addLotHtml() {
+        $totalLot = $this->request->data('input_value') + 1;
+        $this->set('totalLot', $totalLot);
+        echo $this->render('/Element/add_lot_html');
+        exit;
+    }
+
+    public function editLotHtml() {
+        $totalLot = $this->request->data('input_value') + 1;
+        $this->set('totalLot', $totalLot);
+        echo $this->render('/Element/edit_lot_html');
+        exit;
+    }
+
+    public function searchRecipe($recipeArray, $method = 0, $parameterId, $recipeType) {
+        $this->loadModel('RecipeParameterValues');
+        $this->loadModel('RecipeParameters');
+        if (!empty(@array_filter($recipeArray))) {
+            sort($recipeArray);
+            //$recipeArray = '%' . implode(',', $recipeArray) . '%';
+            $havingStringFindInSet = '';
+            foreach ($recipeArray as $value) {
+                $havingStringFindInSet .= "  FIND_IN_SET( " . $value . ", `GT` ) AND ";
+            }
+            $havingStringFindInSet = trim($havingStringFindInSet, 'AND ');
+
+            if ($method == 2) {
+                if ($recipeType) {
+                    $result = $this->RecipeParameterValues->find()->select(['recipe_id', 'GT' => "GROUP_CONCAT(DISTINCT `process_parameter_value_id` ORDER BY `process_parameter_value_id` ASC SEPARATOR ',')"])->contain(['Recipes', 'ProcessParameterValues'])->where(['process_type_id' => $parameterId, 'recipe_type !=' => 0, 'Recipes.status' => 0])->group('recipe_id')->having([$havingStringFindInSet])->hydrate(false)->toArray();
+                } else {
+                    $result = $this->RecipeParameterValues->find()->select(['recipe_id', 'GT' => "GROUP_CONCAT(DISTINCT `process_parameter_value_id` ORDER BY `process_parameter_value_id` ASC SEPARATOR ',')"])->contain(['Recipes', 'ProcessParameterValues'])->where(['process_type_id' => $parameterId, 'Recipes.status' => 0])->group('recipe_id')->having([$havingStringFindInSet])->hydrate(false)->toArray();
+                }
+            } else {
+                $result = $this->RecipeParameterValues->find()->select(['recipe_id', 'GT' => "GROUP_CONCAT(DISTINCT `process_parameter_value_id` ORDER BY `process_parameter_value_id` ASC SEPARATOR ',')"])->contain(['Recipes', 'ProcessParameterValues'])->where(['process_type_id' => $parameterId, 'recipe_type' => $method, 'Recipes.status' => 0])->group('recipe_id')->having([$havingStringFindInSet])->hydrate(false)->toArray();
+            }
+
+            if (!empty($result)) {
+                $arrayReturn = array();
+                foreach ($result as $value) {
+                    $arrayReturn[] = $value['recipe_id'];
+                }
+                return $arrayReturn;
+            } else {
+                return false;
+            }
+            //return $this->RecipeParameterValues->find()->select(['Recipes.id','RecipeName'=>"CONCAT(`parameter_value`, '')"])->contain(['Recipes','ProcessParameterValues'])->where(["process_parameter_value_id IN" => $recipeArray,'recipe_type'=>$method])->hydrate(false)->toArray();    
+            //$this->RecipeParameterValues->find()->select('recipe_id')->where(["process_parameter_value_id IN" => $recipeArray])->hydrate(false)->toArray();    
+        } else {
+            //return $this->RecipeParameterValues->find()->select(['recipe_id','recipe_name'=>"CONCAT(Recipes.recipe_name, '-' ,GROUP_CONCAT(`parameter_value` SEPARATOR ','))"])->contain(['Recipes','ProcessParameterValues'])->group('recipe_id')->hydrate(false)->toArray();    
+            $arrayReturn = array();
+            try {
+                if ($method == 2) {
+                    if ($recipeType) {
+                        $result = $this->RecipeParameters->find()->select(['recipe_id', 'Recipes.recipe_type', 'Recipes.status'])->contain(['Recipes'])->where(['process_type_id' => $parameterId, 'recipe_type !=' => 0, 'Recipes.status' => 0])->hydrate(false)->toArray();
+                    } else {
+                        $result = $this->RecipeParameters->find()->select(['recipe_id', 'Recipes.recipe_type', 'Recipes.status'])->contain(['Recipes'])->where(['process_type_id' => $parameterId, 'Recipes.status' => 0])->hydrate(false)->toArray();
+                    }
+                } else {
+                    $result = $this->RecipeParameters->find()->select(['recipe_id', 'Recipes.recipe_type', 'Recipes.status'])->contain(['Recipes'])->where(['process_type_id' => $parameterId, 'recipe_type' => $method, 'Recipes.status' => 0])->hydrate(false)->toArray();
+                }
+                $arrayReturn = array();
+                foreach ($result as $value) {
+                    $arrayReturn[] = $value['recipe_id'];
+                }
+                return $arrayReturn;
+            } catch (\PDOException $e) {
+                return $arrayReturn;
+            }
+        }
+    }
+
+    public function ajaxSearchRecipe() {
+        $recipeArray = $this->searchRecipe($this->request->data('inputPramDropDownValues'), $this->request->data('method'), $this->request->data('parameterId'), $this->request->data('recipeType'));
+        echo $this->getRecipeHtmlList($recipeArray);
+        exit;
+    }
+
+    public function ajaxGetRecipeNote() {
+        echo $this->getRecipeNote($this->request->data('recipeId'));
+        exit;
+    }
+    
+    public function ajaxSuggestRecipe() {
+        // pr($this->Auth->user()); die;
+        /*$process_types = $this->request->data['process_parameter'];
+        $this->loadModel('Tools');
+        $tooldata = $this->Tools->find()->where(['process_type_id' => $process_types, 'status' => '0'])->first();
+        $toolid = ($tooldata->id) ? $tooldata->id : 0;*/
+        
+        if(!empty($this->request->data['pv'])){
+            $this->loadModel('ProcessParameterValues');
+            $this->loadModel('RecipeParameterValues');
+            $this->loadModel('Recipes');
+            $this->loadModel('RecipeParameters');
+            $arr = array_filter($this->request->data("pv"));          
+            $i=0;
+            foreach ($arr as $key => $value) {
+               if(!empty($value)){               
+                if(!empty($this->request->data['measure_val'])){
+                    if (array_key_exists($key, $this->request->data['measure_val'])) {
+                        $add_receipe[$i] = $value.$this->request->data['measure_val'][$key];
+                    }else if(!array_key_exists($key, $this->request->data['measure_val'])){
+                        $add_receipe[$i] = $value; 
+                    }
+
+                }else{
+                    $add_receipe = $arr;
+                }
+            }  
+            $i++;
+        }  
+
+         // pr($add_receipe); die;     
+        $receipe = implode(", ", $add_receipe);
+        $Recipes = $this->Recipes->newEntity();
+        $Recipes->recipe_name = $receipe."-".$this->request->data("process_type_name");
+        $Recipes->business_unit_id = $this->Auth->user("business_unit");
+        $Recipes->department_id = $this->Auth->user("department");
+        $Recipes->status = 3;
+       // $Recipes->tool_id = $toolid;
+        $Recipes->created_by = $this->Auth->user("id");
+        $Recipes->created = date("Y-m-d H:i:s");
+        $this->Recipes->save($Recipes);
+        $receipe_id = $Recipes->id; 
+        $i=0;
+        foreach ($arr as $key => $value) {
+                // echo $key; die;
+            if(!empty($value)){
+                $new_process_parameters_values = $this->ProcessParameterValues->newEntity();
+                $new_process_parameters_values->process_parameter_id = $key;
+                if(!empty($this->request->data['measure_val'])){
+                    if (array_key_exists($key, $this->request->data['measure_val'])) {
+                     $new_process_parameters_values->measurement_unit = (!empty($this->request->data['measure_val'])?$this->request->data['measure_val'][$key]:NULL); 
+
+                 }
+
+             }
+
+             $new_process_parameters_values->parameter_value = $value;
+             $new_process_parameters_values->created_by = $this->Auth->user("id");
+             $new_process_parameters_values->created = date("Y-m-d H:i:s");
+             $this->ProcessParameterValues->save($new_process_parameters_values);
+             $ProcessParameterValues_id = $new_process_parameters_values->id; 
+
+             $receipe_parameter = $this->RecipeParameters->newEntity();
+             $receipe_parameter->recipe_id = $receipe_id;
+             $receipe_parameter->process_type_id = $this->request->data['process_parameter'];
+             $receipe_parameter->process_parameter_id = $key;                        
+             $receipe_parameter->created_by = $this->Auth->user("id");
+             $receipe_parameter->created = date("Y-m-d H:i:s");
+             $this->RecipeParameters->save($receipe_parameter);
+             $receipe_parameter_id = $receipe_parameter->id; 
+
+
+             $receipe_parameter_value = $this->RecipeParameterValues->newEntity();
+             $receipe_parameter_value->recipe_id = $receipe_id;
+             $receipe_parameter_value->process_type_id = $this->request->data['process_parameter'];
+             $receipe_parameter_value->process_parameter_id = $key;
+             $receipe_parameter_value->process_parameter_value_id = $ProcessParameterValues_id;
+             $receipe_parameter_value->organization = $this->Auth->user("business_unit");
+             $receipe_parameter_value->created_by = $this->Auth->user("id");
+             $receipe_parameter_value->created = date("Y-m-d H:i:s");
+             $this->RecipeParameterValues->save($receipe_parameter_value);
+             $receipe_parameter_value_id = $receipe_parameter_value->id; 
+             $i++;
+         }
+
+     }
+
+     $result['receipe_name'] = $receipe."-".$this->request->data("process_type_name");
+     $result['id'] = $receipe_id;
+     $result['userNote'] = $this->request->data("userNote");
+     echo json_encode($result);
+
+ }
+ exit;
+}
+
+public function getRecipeNote($id) {
+    $this->loadModel('Recipes');
+    $result = $this->Recipes->get($id);
+    if ($result) {
+        return $result['recipe_note'];
+    } else {
+        return false;
+    }
+}
+
+public function getRecipeHtmlList($recipeArray) {
+    $optionList = '';
+    if (!empty($recipeArray)) {
+        $this->loadModel('RecipeParameterValues');
+        $result = $this->RecipeParameterValues->find()->select(['recipe_id', 'recipe_name' => "CONCAT(Recipes.recipe_name, ' - ' ,GROUP_CONCAT(`parameter_value` SEPARATOR ','))", 'Recipes.recipe_type', 'Tools.cost'])->contain(['Recipes', 'ProcessParameterValues', 'Recipes.Tools'])->where(["recipe_id IN" => $recipeArray])->group('recipe_id')->order(['recipe_name asc'])->hydrate(false)->toArray();
+        $optionList = '';
+        if (!empty($result)) {
+            $optionList = '<div class="new-radio-button">';
+            foreach ($result as $value) {
+                if ($value['recipe']['recipe_type'] == 0) {
+                    $recipeType = "FeolRecipe";
+                } elseif ($value['recipe']['recipe_type'] == 1) {
+                    $recipeType = "BeolRecipe";
+                } elseif ($value['recipe']['recipe_type'] == 2) {
+                    $recipeType = "BothRecipe";
+                }
+                $totalCost = $this->getRecipeCostWithDependent($value['recipe_id']);
+                $dependentRecipeNames = $this->getRecipeDependentRecipeNames($value['recipe_id']);
+                $dependentBeforeString = '';
+                $dependentAfterString = '';
+                if(isset($dependentRecipeNames[0]) && !empty($dependentRecipeNames[0]))
+                {   
+                    $dependentBeforeString = '<ul>';
+                    foreach($dependentRecipeNames[0] as $dependentBefore)
+                    {
+                        $dependentBeforeString .= '<li>'.$dependentBefore.'</li>';
+                    }
+                    $dependentBeforeString .= '</ul>';
+                    $dependentBeforeString = '<a data-html="true" type="button" class="dependentRecipeClass" data-toggle="popover" data-placement="auto top" data-content="'.$dependentBeforeString.'">
+                    Dependent Before
+                </a>';
+            }
+
+            if(isset($dependentRecipeNames[1]) && !empty($dependentRecipeNames[1]))
+            {
+                $dependentAfterString = '<ul>';
+                foreach($dependentRecipeNames[1] as $dependentAfter)
+                {
+                    $dependentAfterString .= '<li>'.$dependentAfter.'</li>';
+                }
+                $dependentAfterString .= '</ul>';
+                $dependentAfterString = '<a data-html="true" type="button" class="dependentRecipeClass" data-toggle="popover" data-placement="auto top" data-content="'.$dependentAfterString.'">
+                Dependent After
+            </a>';
+        }
+
+        $recipeNameHtml = $dependentBeforeString.$value['recipe_name'].$dependentAfterString;
+
+//                    $optionList .= '<input toolcost="' . $value['recipe']['tool']['cost'] . '" data="' . $recipeType . '" name="recipeId" id="' . $value['recipe_id'] . '" value="' . $value['recipe_id'] . '" type="radio"><label for="' . $value['recipe_id'] . '">' . $value['recipe_name'] . '</label>';
+
+        $optionList .= '<input toolcost="' . $totalCost . '" data="' . $recipeType . '" name="recipeId" id="' . $value['recipe_id'] . '" value="' . $value['recipe_id'] . '" type="radio"><label for="' . $value['recipe_id'] . '">' . $recipeNameHtml . '</label>';
+    }
+    $optionList .= '</div>';
+}
+}
+return $optionList;
+}
+
+public function getRecipeDependentRecipeNames($id){
+    $this->loadModel('RecipeDependentIds');
+    $before_related_recipe = $this->RecipeDependentIds->find('list', ['keyField' => 'dependentKeys', 'valueField' => 'recipeName'])->contain(['RecipesInner'])->select(['RecipeDependentIds.id','dependentKeys'=>'CONCAT(dependent_id,".",RecipeDependentIds.id)','recipeName'=>'RecipesInner.recipe_name'])->where(['RecipeDependentIds.recipe_id' => $id, 'RecipeDependentIds.position' => 1,'RecipesInner.status !=' => 2])->toArray();
+    $after_related_recipe = $this->RecipeDependentIds->find('list', ['keyField' => 'dependentKeys', 'valueField' => 'recipeName'])->contain(['RecipesInner'])->select(['RecipeDependentIds.id','dependentKeys'=>'CONCAT(dependent_id,".",RecipeDependentIds.id)','recipeName'=>'RecipesInner.recipe_name'])->where(['RecipeDependentIds.recipe_id' => $id, 'RecipeDependentIds.position' => 2,'RecipesInner.status !=' => 2])->toArray();
+    return array($before_related_recipe,$after_related_recipe);
+}
+
+public function getOrdersDependentRecipeNames($id)
+{
+    $this->loadModel('OrderDetails');
+    $before_related_recipe = $this->OrderDetails->find('list', ['keyField' => 'id', 'valueField' => 'recipe_name'])->select(['id'=>'OrderDetails.id','recipe_name'=>'Recipes.recipe_name'])->contain(['Recipes'])->where(['OrderDetails.dependent_id' => $id, 'OrderDetails.dependent_before_after' => 1])->toArray();
+    $after_related_recipe = $this->OrderDetails->find('list', ['keyField' => 'id', 'valueField' => 'recipe_name'])->select(['id'=>'OrderDetails.id','recipe_name'=>'Recipes.recipe_name'])->contain(['Recipes'])->where(['OrderDetails.dependent_id' => $id, 'OrderDetails.dependent_before_after' => 2])->toArray();
+    return array($before_related_recipe,$after_related_recipe);
+}
+
+public function addRecipeSuggestion($data = null)
+{
+//        $this->loadModel('ProcessType');
+//        $processTypes = $this->ProcessType->find('all')->contain(['ProcessParameters', 'ProcessParameters.MeasurementType', 'ProcessParameters.ProcessParameterValues'])->where(['status' => 0])->hydrate(false)->toArray();
+//        pr($processTypes);
+    if(!empty($data))
+    {
+        foreach($data as $key => $value)
+        {
+            echo $key.'--'.$value;
+        }
+    }
+    else
+    {
+        return false;
+    }
+}
+
+public function add() {
+    $order = $this->Orders->newEntity();
+    $this->loadModel('Recipes');
+    $this->loadModel('Tools');
+    $userid = $this->Auth->user('id');
+
+    $current_user = $this->Auth->user();
+    if ($this->request->is('post')) {
+
+        $fileUploaded = 0;
+        $document_file = $this->request->data['file'];
+        $docname = $document_file['name'];
+        $allowed = array('png', 'pdf', 'jpg', 'jpeg', 'gif', 'doc', 'docx', 'txt', 'xls', 'xlsx', 'xlsx');
+        $ext = pathinfo($docname, PATHINFO_EXTENSION);
+
+        if (!empty($docname)) {
+            if (in_array($ext, $allowed)) {
+                if ($document_file['error'] == 0) {
+                    if (!file_exists(WWW_ROOT . 'img/uploads/orders/')) {
+                        mkdir('img/uploads/orders/', 0755, true);
+                    }
+                    if (move_uploaded_file($document_file['tmp_name'], WWW_ROOT . 'img/uploads/orders/' . $userid . "_" . time() . "_" . $docname)) {
+                        $fileUploaded = 1;
+                    }
+                    $this->request->data['document'] = $userid . "_" . time() . '_' . $docname;
+                } else {
+                    $this->request->data['document'] = '';
+                }
+            } else {
+                $this->Flash->error(__('The Document Extension Is Not Valid.'));
+            }
+        }
+
+
+        /*             * ***** Upload File ******** */
+
+
+        $lot_counts = count($this->request->getData('wafer1'));
+        $wafer_counts = 0;
+        for ($sl = 1; $sl <= 25; $sl++) {
+            $slots = "slot" . $sl;
+            $checkslot = $this->request->getData($slots);
+            if (isset($checkslot) && !empty($checkslot)) {
+                for ($lc = 1; $lc <= $lot_counts; $lc++) {
+                    if (!empty($checkslot[$lc]) && isset($checkslot[$lc])) {
+                        $wafer_counts++;
+                    }
+                }
+            }
+        }
+        $checkrecipe = $this->request->getData();
+        $is_wafer_required = 0;
+        for ($rs = 1; $rs <= $lot_counts; $rs++) {
+            if (!empty($checkrecipe["recipe" . $rs])) {
+                $total_rec = count($checkrecipe["recipe" . $rs]);
+                if ($total_rec > 0) {
+                    for ($rcs = 0; $rcs < $total_rec; $rcs++) {
+                        if ($checkrecipe["recipe" . $rs][$rcs] != 0) {
+                            $recipe = $this->Recipes->find()->where(['id' => $checkrecipe["recipe" . $rs][$rcs]])->hydrate(false)->first();
+                            if (!empty($recipe['is_wafer']) && $recipe['is_wafer'] == 1) {
+                                $is_wafer_required = 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if ($is_wafer_required == 1) {
+            $wafer_counts++;
+        }
+        $order = $this->Orders->patchEntity($order, $this->request->getData());
+        $order->created_by = $userid;
+        $order->wafer_count = $wafer_counts;
+        if (!empty($this->request->getData('wafer_type'))) {
+            $order->wafer_type = $this->request->getData('wafer_type');
+        }
+        $this->loadModel('Users');
+        $this->loadModel('BusinessUnits');
+        $this->loadModel('Departments');
+        $this->loadModel('ShippingCharges');
+        $userDetail = $this->Users->find()->where(['id' => $userid])->hydrate(false)->first();
+        $bu_id = $userDetail['business_unit'];
+        $businessDetail = $this->BusinessUnits->find()->where(['id' => $bu_id])->hydrate(false)->first();
+        $bu_abbr = $businessDetail['abbreviated_name'];
+        $dp_id = $userDetail['department'];
+        $departmentDetail = $this->Departments->find()->where(['id' => $dp_id])->hydrate(false)->first();
+        $dp_abbr = $departmentDetail['abbreviated_name'];
+        $charges = $this->ShippingCharges->find()->where(['organization' => $bu_id])->first();
+        if (!empty($charges->charge)) {
+            $order->shipping_cost = $charges->charge;
+        }
+            //$userRelatedBU = $this->Users->find()->where(['business_unit' => $bu_id,'department' => $dp_id])->hydrate(false)->toArray();
+
+            $userRelatedBU = $this->Users->find('list')->select('id')->where(['business_unit' => $bu_id, 'department' => $dp_id])->hydrate(false)->toArray();
+            $order_total = array();
+            if(!empty($userRelatedBU))
+            {
+            $order_total = $this->Orders->find()->where(['created_by IN' => $userRelatedBU])->hydrate(false)->toArray();
+            }
+
+            //$order_total = $this->Orders->find()->hydrate(false)->toArray();
+        $last_count = str_pad(count($order_total) + 1, 3, '0', STR_PAD_LEFT);
+        $requestId = $bu_abbr . '-' . $dp_abbr . '-' . $last_count;
+        $order->request_id = $requestId;
+        if (!empty($this->request->getData('stakeholder_users'))) {
+            $stakeusers = json_encode($this->request->getData('stakeholder_users'));
+            $order->stakeholder_users = $stakeusers;
+        }
+        if (count($this->request->data['stakeholderss']) > 0 && !empty($this->request->data['stakeholderss'])) {
+            $order->stakeholders = implode(",", array_filter($this->request->data['stakeholderss']));
+        }
+
+        if (!empty($this->request->data['save_progress'])) {
+            $order->status = "draft_order";
+        }else
+        {
+            $order->status = "pending_engginer_review";
+        }
+        $last_order = $this->Orders->save($order);
+        if (!empty($last_order->id)) {
+            /***** GET EMAILS LIST FOR ORDER CONVERSATIONS *****/
+            if(isset($last_order->status) && ($last_order->status = 'pending_engginer_review')){
+                $site_url = Configure::read('site_url');
+                $this->loadModel('Users');
+                $this->loadModel('Notifications');
+                $userdetails = $this->Users->get($userid); 
+                $confirm_url = Router::url(['controller' => 'orders', 'action' => 'view'], TRUE) . '/' . $last_order->id;
+                if(!empty($userdetails->approver_manager))
+                {
+                    $approver_email = $this->Users->get($userdetails->approver_manager);
+                    if (filter_var($approver_email->email, FILTER_VALIDATE_EMAIL) && !empty($approver_email->email)) {
+
+                          $this->newOrderEmail($last_order->id,$approver_email->email);
+
+                  }
+              }
+              /*** Notification Added ***/
+              $notifications = $this->Notifications->newEntity();
+              $notifications_add = $this->Notifications->patchEntity($notifications, $this->request->getData());
+              $notifications_add->action = "new_order";
+              $notifications_add->order_id = $last_order->id;
+              $notifications_add->created_by = $userid;
+              $this->Notifications->save($notifications_add);
+              /*** Notification Added ***/    
+          }
+          /***** GET EMAILS LIST FOR ORDER CONVERSATIONS *****/
+          $this->loadModel('OrderLotDetails');
+          $this->loadModel('WaferDetails');
+          $this->loadModel('OrderDetails');
+          $orderid = $last_order->id;
+          $lot_count = count($this->request->getData('wafer1'));
+          if ($lot_count > 0) {
+            for ($i = 1; $i <= $lot_count; $i++) {
+
+                $order_lot_detail = $this->OrderLotDetails->newEntity();
+                $order_lot_detail_add = $this->OrderLotDetails->patchEntity($order_lot_detail, $this->request->getData());
+                $order_lot_detail_add->order_id = $orderid;
+                $order_lot_detail_add->lot_id = "Lot-" . $i;
+                $order_detail = $this->OrderLotDetails->save($order_lot_detail_add);
+
+                $order_detail_id = $order_detail->id;
+                if (!empty($order_detail_id)) {
+                    $wafer_detail = $this->WaferDetails->newEntity();
+                    $wafer_detail_add = $this->WaferDetails->patchEntity($wafer_detail, $this->request->getData());
+                    $wafer_detail_add->order_id = $orderid;
+                    $wafer_detail_add->order_lot_details_id = $order_detail_id;
+                    for ($j = 1; $j <= 25; $j++) {
+                        $data = $this->request->getData('wafer' . $j);
+
+                        $wafer_value = isset($data[$i - 1]) ? $data[$i - 1] : "";
+                        $col = "w" . $j;
+                        $wafer_detail_add->$col = $wafer_value;
+                    }
+                    $wafer_details = $this->WaferDetails->save($wafer_detail_add);
+                }
+
+                $lot_recipe_count = count($this->request->getData('recipe' . $i));
+                if ($lot_recipe_count > 0) {
+                    $recipe_start = 0;
+
+                    for ($k = 1; $k <= $lot_recipe_count; $k++) {
+                        $recipe_id = $this->request->getData('recipe' . $i);
+                        $toolcost = $this->request->getData('tool_cost' . $i);
+
+                        $note_id = $this->request->getData('note' . $i);
+                        $order_detail = $this->OrderDetails->newEntity();
+                        $order_detail_add = $this->OrderDetails->patchEntity($order_detail, $this->request->getData());
+                        $order_detail_add->order_lot_details_id = $order_detail_id;
+                        $order_detail_add->order_id = $orderid;
+                        if (!empty($toolcost[$recipe_start])) {
+                            $order_detail_add->tool_cost = $toolcost[$recipe_start];
+                        } else {
+                            if (($recipe_id[$recipe_start] != 0) && !empty($recipe_id[$recipe_start])) {
+                                $recipe = $this->Recipes->get($recipe_id[$recipe_start]);
+                                if (!empty($recipe->tool_id)) {
+                                            //$tool = $this->Tools->get($recipe->tool_id);
+                                              $order_detail_add->tool_cost = $this->getRecipeCostWithDependent($recipe->id);//$tool->cost;
+                                          } else {
+                                            $order_detail_add->tool_cost = 0;
+                                        }
+                                    } else {
+                                        $order_detail_add->tool_cost = 0;
+                                    }
+                                }
+                                $order_detail_add->recipe_id = $recipe_id[$recipe_start];
+                                $order_detail_add->note = $note_id[$recipe_start];
+                                for ($s = 1; $s <= 25; $s++) {
+                                    $slot = "slot" . $s;
+                                    $slot_value = "s" . $s;
+                                    $slot_array = $this->request->getData($slot);
+
+                                    if (!empty($slot_array) && !empty($slot_array[$i]) && !empty($slot_array[$i][$k])) {
+                                        $order_detail_add->$slot_value = 1;
+                                    } else {
+                                        $order_detail_add->$slot_value = 0;
+                                    }
+                                }
+                                $order_detail_save = $this->OrderDetails->save($order_detail_add);
+                                $this->saveDependentRecipes($order_detail_save->id);
+                                $recipe_start++;
+                            }
+                        }
+                    }
+                    $this->orderProcessingCompleteDate($last_order->id);
+                    $this->updateWaferProcessingCost($last_order->id);
+                    $this->Flash->success(__('The order has been saved.'));
+                    return $this->redirect(['action' => 'index']);
+                }
+            }
+            $this->Flash->error(__('The order could not be saved. Please, try again.'));
+        }
+        $this->loadModel('Users');
+        $this->loadModel('ProcessType');
+        $this->loadModel('ProcessParameters');
+        $this->loadModel('RecipeParameters');
+        $this->loadModel('WaferTypes');
+        $wafer_type = $this->WaferTypes->find('list', ['keyField' => 'id', 'valueField' => 'wafer_type'])->where(['status' => 0])->hydrate(false)->toArray();
+
+        $processTypes = $this->ProcessType->find('all')->contain(['ProcessParameters', 'ProcessParameters.ProcessParameterValues'])->where(['status' => 0])->hydrate(false)->toArray();
+        $recipeOptionList = '';
+        if (!empty($processTypes)) {
+            $result = $this->RecipeParameters->find()->select(['RecipeParameters.recipe_id'])->where(['RecipeParameters.process_type_id' => $processTypes[0]['id'], 'Recipes.status' => 0])->contain(['Recipes'])->hydrate(false)->toArray();
+            //pr($this->RecipeParameters->find()->where(['RecipeParameters.process_type_id' => $processTypes[0]['id'],'recipe_type' => 0, 'Recipes.status' => 0])->contain(['Recipes'])->hydrate(false)->toArray());
+            if (!empty($result)) {
+                foreach ($result as $value) {
+                    $recipeArray[] = $value['recipe_id'];
+                }
+                $recipeOptionList = $this->getRecipeHtmlList($recipeArray);
+            }
+        }
+//        echo "here";
+//        pr($recipeOptionList);exit;
+        //$user =array();
+        //$user = $this->Users->find('list',['keyField' => 'id','valueField'=>function($row){return $row['first_name'].' '.$row['last_name'];}])->where(['business_unit' => $current_user['business_unit'],'id !=' => $current_user['id']])->hydrate(false)->toArray();
+
+
+        $users = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+            return $row['first_name'] . ' ' . $row['last_name'];
+        }])->where(['business_unit' => $current_user['business_unit'], 'id !=' => $current_user['id'], 'status' => 0])->hydrate(false)->toArray();
+
+        $stakeholders = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+            return $row['first_name'] . ' ' . $row['last_name'];
+        }])->where(['id !=' => $current_user['id'], 'status' => 0])->hydrate(false)->toArray();
+
+        //pr($user); die;
+        $this->loadModel('BusinessUnits');
+        $bu = $this->BusinessUnits->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['id' => $current_user['business_unit']])->hydrate(false)->toArray();
+        $bu[0] = "Customer";
+        $this->set(compact('order', 'users', 'bu', 'processTypes', 'wafer_type', 'recipeOptionList', 'stakeholders'));
+        $this->set('_serialize', ['order']);
+    }
+
+
+    public function newOrderEmail($orderid,$appemail){
+            $orderdata = $this->Orders->get($orderid);
+            $requestid = ($orderdata->request_id) ? $orderdata->request_id : "";
+            $buname = $departname = "";
+            $this->loadModel('BusinessUnits');
+            $this->loadModel('Departments');
+            $this->loadModel('Users');
+            if(!empty($orderdata->created_by)){
+            $user = $this->Users->get($orderdata->created_by);
+            }
+            if(!empty($user->business_unit)){
+            $organization = $this->BusinessUnits->get($user->business_unit);
+            $buname = ($organization->name) ? $organization->name : "";
+            }
+            if(!empty($user->department)){
+            $department = $this->Departments->get($user->department);
+            $departname = ($department->name) ? $department->name : "";
+            }
+            $site_url = Configure::read('site_url');
+            $confirm_url = Router::url(['controller' => 'orders', 'action' => 'view'], TRUE) . '/' . $orderid;
+            $approve_link = Router::url(['controller' => 'orders', 'action' => 'orderApprove'], TRUE) . '/' . $orderid;
+            $deny_link = Router::url(['controller' => 'orders', 'action' => 'orderDeny'], TRUE) . '/' . $orderid;
+            $template_title = 'World Wafer Service Order '.$requestid.' Requesting Approval';
+            $template_message = Configure::read('new_order.description');
+            $email = new Email('default');
+            $email->from([ Configure::read('email.admin_email') => 'World Wide Wafer Admin'])
+                ->template('new_order')
+                ->to($appemail)
+                ->emailFormat('html')
+                ->viewVars(['approve_link' => $approve_link, 'deny_link' => $deny_link,'buname' => $buname, 'departname' => $departname,'orderdata' => $orderdata, 'userdata' => $user,'confirm_url' => $confirm_url, 'site_url' => $site_url,'template_title' => $template_title, 'template_msg' => $template_message])
+                ->subject($template_title)
+                ->send();
+                    
+    }
+    
+    public function orderApprove($id)
+    {
+        
+    }
+    public function orderDeny($id)
+    {
+        
+           $orderdata = $this->Orders->get($id);
+           if($orderdata->status != 'pending_engginer_review'){
+               $this->Flash->success(__(Configure::read('email.token_empty'))); 
+               return $this->redirect(array('controller' => 'users', 'action' => 'login')); 
+           }
+           $this->viewBuilder()->setLayout('confirm_email'); 
+           $site_url = Configure::read('site_url');
+           $this->loadModel('Users');
+                            if($this->request->is(['patch', 'post', 'put'])) {
+                              $user = ($orderdata->created_by) ? $orderdata->created_by : "";
+                              $emails = "";
+                              if(!empty($user))
+                              {
+                                 $userdata =  $this->Users->get($user);
+                                 $emails = $userdata->email;
+                              }
+                              $subject = 'World Wafer Service Order '.$orderdata->request_id.' is denied';
+                              $orders = $this->Orders->patchEntity($orderdata, $this->request->data());
+                              $orders->status = 'draft_order';
+                              $orders->note = $this->request->data['deny_note'];
+                                    if ($this->Orders->save($orders)) {
+                                      if(!empty($emails)){
+                                      $deny_note = $this->request->data['deny_note'];
+                                      $email = new Email('default');
+                                      $email->from([Configure::read('email.admin_email') => Configure::read('email.from_title')])
+                                      ->template('deny_order')
+                                      ->to($emails)
+                                      ->emailFormat('html')
+                                      ->viewVars(['deny_note' => $deny_note ,'site_url' => $site_url])
+                                      ->subject($subject)
+                                      ->send();
+                                      $this->Flash->success(__(Configure::read('email.deny_order_success_msg'))); 
+                                      return $this->redirect(array('controller' => 'users', 'action' => 'login'));  
+                                      }
+                                    }
+                            }  
+    }
+    public function saveDependentRecipes($id) {
+        $this->loadModel('OrderDetails');
+        $this->loadModel('RecipeDependentIds');
+        $existingRecipe = $this->OrderDetails->get($id)->toArray();
+        $dependentRecipes = $this->RecipeDependentIds->find()->where(['recipe_id' => $existingRecipe['recipe_id']])->hydrate(false)->toArray();
+        if (!empty($dependentRecipes)) {
+            $recipeToSave = array();
+            $removeValues = array('recipe_id', 'dependent_before_after', 'dependent_id', 'tool_cost', 'note');
+            foreach ($existingRecipe as $key => $value) {
+                if (!in_array($key, $removeValues)) {
+                    if ($key == 'id') {
+                        $key = 'dependent_id';
+                    }
+                    $recipeToSave[$key] = $value;
+                }
+            }
+            foreach ($dependentRecipes as $dependentRecipe) {
+                $recipeToSave['recipe_id'] = $dependentRecipe['dependent_id'];
+                $recipeToSave['dependent_before_after'] = $dependentRecipe['position'];
+                $recipeToSave['tool_cost'] = 0;//$this->getRecipeCost($dependentRecipe['dependent_id']);
+                $orderDetails = $this->OrderDetails->newEntity();
+                $orderDetails = $this->OrderDetails->patchEntity($orderDetails, $recipeToSave);
+                $this->OrderDetails->save($orderDetails);
+            }
+        }
+    }
+
+    public function getRecipeCost($id) {
+        $this->loadModel('Recipes');
+        if ($result = $this->Recipes->get($id, ['contain' => ['Tools']])) {
+            return $result->tool['cost'];
+        } else {
+            return 0;
+        }
+    }
+
+    public function getRecipeCostWithDependent($id) {
+        $this->loadModel('RecipeDependentIds');
+        $result = $this->RecipeDependentIds->find()->where(['recipe_id' => $id])->hydrate(false)->toArray();
+        if (!empty($result)) {
+            $totalCostArray[] = $this->getRecipeCost($id);
+            foreach ($result as $values) {
+                $totalCostArray[] = $this->getRecipeCost($values['dependent_id']);
+            }
+            return @array_sum($totalCostArray);
+        } else {
+            return $this->getRecipeCost($id);
+        }
+    }
+
+    /**
+     * Edit method
+     *
+     * @param string|null $id Order id.
+     * @return \Cake\Http\Response|null Redirects on successful edit, renders view otherwise.
+     * @throws \Cake\Network\Exception\NotFoundException When record not found.
+     */
+    public function edit($id = null) {
+        $order = $this->Orders->get($id, [
+            'contain' => []
+            ]);
+
+        $this->loadModel('Recipes');
+        $this->loadModel('Tools');
+        $userid = $this->Auth->user('id');
+        $current_user = $this->Auth->user();
+        $prev_document = $order->document;
+        if ($this->request->is(['patch', 'post', 'put'])) {
+            $order = $this->Orders->patchEntity($order, $this->request->getData());
+
+            /*             * **   Document Upload   *** */
+            if(!empty($this->request->getData('order_chargeable')) && $this->request->getData('order_chargeable') == 'on')
+            {
+                $order->order_chargeable = 1;
+            }
+            else
+            {
+                $order->order_chargeable = 0;
+            }
+            $document_file = $this->request->data['file'];
+            $docname = $document_file['name'];
+            $fileUploaded = 0;
+            $allowed = array('png', 'pdf', 'jpg', 'jpeg', 'gif', 'doc', 'docx', 'txt', 'xls', 'xlsx', 'xlsx');
+            $ext = pathinfo($docname, PATHINFO_EXTENSION);
+            if (!empty($docname)) {
+                if (in_array($ext, $allowed)) {
+                    if ($document_file['error'] == 0) {
+                        if (!file_exists(WWW_ROOT . 'img/uploads/orders/')) {
+                            mkdir('img/uploads/orders/', 0755, true);
+                        }
+                        if (move_uploaded_file($document_file['tmp_name'], WWW_ROOT . 'img/uploads/orders/' . $userid . "_" . time() . "_" . $docname)) {
+                            $fileUploaded = 1;
+                        }
+                        $order->document = $userid . "_" . time() . '_' . $docname;
+                    } else {
+                        $order->document = '';
+                    }
+                } else {
+                    $this->Flash->error(__('The Document Extension Is Not Valid.'));
+                }
+            } else {
+                $order->document = $prev_document;
+            }
+            /*             * **   Document Upload   *** */
+
+            if (!empty($this->request->getData('stakeholder_users'))) {
+                $stakeusers = json_encode($this->request->getData('stakeholder_users'));
+                $order->stakeholder_users = $stakeusers;
+            }
+            $order->modified_by = $userid;
+
+            $lot_counts = count($this->request->getData('wafer1'));
+            $wafer_counts = 0;
+            for ($sl = 1; $sl <= 25; $sl++) {
+                $slots = "slot" . $sl;
+                $checkslot = $this->request->getData($slots);
+                if (isset($checkslot) && !empty($checkslot)) {
+                    for ($lc = 1; $lc <= $lot_counts; $lc++) {
+                        if (!empty($checkslot[$lc]) && isset($checkslot[$lc])) {
+                            $wafer_counts++;
+                        }
+                    }
+                }
+            }
+
+            $checkrecipe = $this->request->getData();
+            $is_wafer_required = 0;
+            for ($rs = 1; $rs <= $lot_counts; $rs++) {
+                if (!empty($checkrecipe["recipe" . $rs])) {
+                    $total_rec = count($checkrecipe["recipe" . $rs]);
+                    if ($total_rec > 0) {
+                        for ($rcs = 0; $rcs < $total_rec; $rcs++) {
+                            if ($checkrecipe["recipe" . $rs][$rcs] != 0) {
+                                $recipe = $this->Recipes->find()->where(['id' => $checkrecipe["recipe" . $rs][$rcs]])->hydrate(false)->first();
+                                if (!empty($recipe['is_wafer']) && $recipe['is_wafer'] == 1) {
+                                    $is_wafer_required = 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if ($is_wafer_required == 1) {
+                $wafer_counts++;
+            }
+
+
+            $order->wafer_count = $wafer_counts;
+            if (!empty($this->request->getData('wafer_type'))) {
+                $order->wafer_type = $this->request->getData('wafer_type');
+            }
+            if ($this->request->getData('wafer_provided_by') == 0) {
+                $order->wafer_type = '';
+            }
+            if (count($this->request->data['stakeholderss']) > 0 && !empty($this->request->data['stakeholderss'])) {
+                $order->stakeholders = implode(",", array_filter($this->request->data['stakeholderss']));
+            }
+
+            if (!empty($this->request->data['save_progress'])) {
+                $order->status = "draft_order";
+            }
+            else
+            {
+                $order->status = "pending_engginer_review";
+            }
+            if (!empty($this->request->data['send_order'])) {
+                if ($order->status == 'draft_order') {
+                    $order->status = "pending_engginer_review";
+                }
+            }
+            $order_update = $this->Orders->save($order);
+
+
+            if ($order_update) {
+
+                if (!empty($id)) {
+                    $this->loadModel('OrderLotDetails');
+                    $this->loadModel('WaferDetails');
+                    $this->loadModel('OrderDetails');
+                    $this->loadModel('Notifications');
+                    $this->OrderLotDetails->deleteAll(['order_id' => $id]);
+                    $this->WaferDetails->deleteAll(['order_id' => $id]);
+                    $this->OrderDetails->deleteAll(['order_id' => $id]);
+
+
+                    /*                     * * Notification Added ** */
+                    $notifications = $this->Notifications->newEntity();
+                    $notifications_add = $this->Notifications->patchEntity($notifications, $this->request->getData());
+                    $notifications_add->action = "order_update";
+                    $notifications_add->order_id = $id;
+                    $notifications_add->created_by = $userid;
+                    $this->Notifications->save($notifications_add);
+                    /*                     * * Notification Added ** */
+
+                    //pr($order_update); 
+                    $orderid = $id;
+                    $lot_count = count($order_update['wafer1']);
+
+                    if ($lot_count > 0) {
+                        for ($i = 1; $i <= $lot_count; $i++) {
+
+                            $order_lot_detail = $this->OrderLotDetails->newEntity();
+                            $order_lot_detail_add = $this->OrderLotDetails->patchEntity($order_lot_detail, $this->request->getData());
+                            $order_lot_detail_add->order_id = $orderid;
+                            $order_lot_detail_add->lot_id = "Lot-" . $i;
+                            $order_detail = $this->OrderLotDetails->save($order_lot_detail_add);
+
+                            $order_detail_id = $order_detail->id;
+                            if (!empty($order_detail_id)) {
+                                $wafer_detail = $this->WaferDetails->newEntity();
+                                $wafer_detail_add = $this->WaferDetails->patchEntity($wafer_detail, $this->request->getData());
+                                $wafer_detail_add->order_id = $orderid;
+                                $wafer_detail_add->order_lot_details_id = $order_detail_id;
+                                for ($j = 1; $j <= 25; $j++) {
+
+                                    $data = $order_update['wafer' . $j];
+
+                                    $wafer_value = isset($data[$i - 1]) ? $data[$i - 1] : "";
+                                    //echo $wafer_value; die;
+                                    $col = "w" . $j;
+                                    $wafer_detail_add->$col = $wafer_value;
+                                }
+                                $wafer_details = $this->WaferDetails->save($wafer_detail_add);
+                            }
+
+
+                            $lot_recipe_count = count($order_update['recipe' . $i]);
+                            if ($lot_recipe_count > 0) {
+                                $recipe_start = 0;
+
+                                for ($k = 1; $k <= $lot_recipe_count; $k++) {
+
+                                    $recipe_id = $order_update['recipe' . $i];
+                                    $note_id = $order_update['note' . $i];
+                                    $toolcost = $this->request->getData('tool_cost' . $i);
+                                    $order_detail = $this->OrderDetails->newEntity();
+                                    $order_detail_add = $this->OrderDetails->patchEntity($order_detail, $this->request->getData());
+                                    $order_detail_add->order_lot_details_id = $order_detail_id;
+                                    $order_detail_add->order_id = $orderid;
+                                    if (!empty($toolcost[$recipe_start])) {
+                                        $order_detail_add->tool_cost = $toolcost[$recipe_start];
+                                    } else {
+                                        if (($recipe_id[$recipe_start] != 0) && !empty($recipe_id[$recipe_start])) {
+                                            $recipe = $this->Recipes->get($recipe_id[$recipe_start]);
+                                            if (!empty($recipe->tool_id)) {
+                                                //$tool = $this->Tools->get($recipe->tool_id);
+                                                $order_detail_add->tool_cost = $this->getRecipeCostWithDependent($recipe->id);//$tool->cost;
+                                            } else {
+                                                $order_detail_add->tool_cost = 0;
+                                            }
+                                        } else {
+                                            $order_detail_add->tool_cost = 0;
+                                        }
+                                    }
+                                    $order_detail_add->recipe_id = $recipe_id[$recipe_start];
+                                    $order_detail_add->note = $note_id[$recipe_start];
+                                    for ($s = 1; $s <= 25; $s++) {
+                                        $slot = "slot" . $s;
+                                        $slot_value = "s" . $s;
+
+                                        $slot_array = $order_update[$slot];
+
+                                        if (!empty($slot_array) && !empty($slot_array[$i]) && !empty($slot_array[$i][$k])) {
+                                            $order_detail_add->$slot_value = 1;
+                                        } else {
+                                            $order_detail_add->$slot_value = 0;
+                                        }
+                                    }
+                                    $order_detail_save = $this->OrderDetails->save($order_detail_add);
+                                    $this->saveDependentRecipes($order_detail_save->id);
+                                    $recipe_start++;
+                                }
+                            }
+                        }
+                        $this->orderProcessingCompleteDate($id, 'modified');
+                        $this->updateWaferProcessingCost($id);
+                        $this->Flash->success(__('The order has been saved.'));
+                        return $this->redirect(['action' => 'index']);
+                    }
+                }
+            }
+            $this->Flash->error(__('The order could not be saved. Please, try again.'));
+        }
+        $this->loadModel('Users');
+        //$user =array();
+        //$user = $this->Users->find('list',['keyField' => 'id','valueField'=>function($row){return $row['first_name'].' '.$row['last_name'];}])->where(['business_unit' => $current_user['business_unit'],'id !=' => $current_user['id']])->hydrate(false)->toArray();
+
+
+        $users = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+            return $row['first_name'] . ' ' . $row['last_name'];
+        }])->where(['business_unit' => $current_user['business_unit'], 'id !=' => $current_user['id']])->hydrate(false)->toArray();
+
+
+        //pr($user); die;
+        $this->loadModel('BusinessUnits');
+        $bu = $this->BusinessUnits->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['id' => $current_user['business_unit']])->hydrate(false)->toArray();
+        $bu[0] = "Customer";
+
+        $this->loadModel('WaferTypes');
+        $wafer_type = $this->WaferTypes->find('list', ['keyField' => 'id', 'valueField' => 'wafer_type'])->where(['status' => 0])->hydrate(false)->toArray();
+
+        $this->loadModel('OrderLotDetails');
+        $order_lots = $this->OrderLotDetails->find()->where(['order_id' => $id])->order(['id'])->hydrate(false)->toArray();
+        $lot_count = $order_lots;
+
+        $this->loadModel('WaferDetails');
+        $wafer_details = $this->WaferDetails->find()->where(['order_id' => $id])->order(['id'])->hydrate(false)->toArray();
+
+
+        $this->loadModel('OrderDetails');
+        $order_details = $this->OrderDetails->find('all', ['contain' => ['RecipesLeft']])->where(['order_id' => $id, 'dependent_id' => 0])->order(['OrderDetails.id'])->hydrate(false)->toArray();
+
+        $splitByOrder = $this->getSplitOrderWise($id);
+        $splitByLot = $this->getSplitLotWise($id);
+//        pr($splitByOrder);
+//        pr($splitByLot); exit;
+        $recipe_list = $this->OrderDetails->find('list', ['keyField' => 'RecipesLeft.id', 'valueField' => 'RecipesLeft.recipe_name'])->select(['RecipesLeft.id', 'RecipesLeft.recipe_name'])->contain(['RecipesLeft'])->where(['order_id' => $id])->order(['OrderDetails.id'])->hydrate(false)->toArray();
+        if (is_array($recipe_list)) {
+            $recipe_list = array_unique($recipe_list);
+        }
+
+        $this->loadModel('Users');
+        $this->loadModel('ProcessType');
+        $this->loadModel('ProcessParameters');
+        $this->loadModel('RecipeParameters');
+
+
+        $processTypes = $this->ProcessType->find('all')->contain(['ProcessParameters', 'ProcessParameters.ProcessParameterValues'])->where(['status' => 0])->hydrate(false)->toArray();
+        $recipeOptionList = '';
+        if (!empty($processTypes)) {
+            $result = $this->RecipeParameters->find()->select(['RecipeParameters.recipe_id'])->where(['RecipeParameters.process_type_id' => $processTypes[0]['id'], 'Recipes.status' => 0])->contain(['Recipes'])->hydrate(false)->toArray();
+            //pr($this->RecipeParameters->find()->where(['RecipeParameters.process_type_id' => $processTypes[0]['id'],'recipe_type' => 0, 'Recipes.status' => 0])->contain(['Recipes'])->hydrate(false)->toArray());
+            if (!empty($result)) {
+                foreach ($result as $value) {
+                    $recipeArray[] = $value['recipe_id'];
+                }
+                $recipeOptionList = $this->getRecipeHtmlList($recipeArray);
+            }
+        }
+
+        //$user =array();
+        //$user = $this->Users->find('list',['keyField' => 'id','valueField'=>function($row){return $row['first_name'].' '.$row['last_name'];}])->where(['business_unit' => $current_user['business_unit'],'id !=' => $current_user['id']])->hydrate(false)->toArray();
+
+
+        $users = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+            return $row['first_name'] . ' ' . $row['last_name'];
+        }])->where(['business_unit' => $current_user['business_unit'], 'id !=' => $current_user['id']])->hydrate(false)->toArray();
+
+        $stakeholders = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+            return $row['first_name'] . ' ' . $row['last_name'];
+        }])->where(['id !=' => $current_user['id'], 'status' => 0])->hydrate(false)->toArray();
+
+        if (!empty($order->stakeholder_users)) {
+            $stake_users = json_decode($order->stakeholder_users);
+        } else {
+            $stake_users = "";
+        }
+
+        $this->set(compact('splitByOrder', 'splitByLot', 'recipe_list', 'order', 'stake_users', 'stakeholders', 'users', 'bu', 'wafer_type', 'lot_count', 'wafer_details', 'order_details', 'processTypes', 'recipeOptionList'));
+        $this->set('_serialize', ['order']);
+    }
+
+    public function updateWaferProcessingCost($id) {
+        try {
+            $this->loadModel('OrderDetails');
+            $slotArray = array();
+            for ($i = 1; $i <= 25; $i++) {
+                $slotArray[] = 's' . $i;
+            }
+            $slotString = implode('+', $slotArray);
+
+            $recipe_list = $this->OrderDetails->find()->select(['Recipes.id', 'tool_cost', 'slot_sum' => "sum($slotString)", 'recipe_count' => "count('Recipes.id')", 'Tools.id', 'Tools.processing_time', 'Tools.wait_time', 'Tools.cost', 'Orders.created', 'Orders.modified', 'Orders.wafer_type'])->contain(['Recipes', 'Recipes.Tools', 'Orders'])->where(['order_id' => $id])->group(['Recipes.id'])->order(['OrderDetails.id'])->hydrate(false)->toArray();
+            $costCalulationArray = array();
+            if (!empty($recipe_list)) {
+                foreach ($recipe_list as $value) {
+                    $costCalulationArray[] = $value['slot_sum'] * $value['tool_cost'];
+                }
+            }
+            $costCalulation = 0;
+            if (!empty($costCalulationArray)) {
+                $costCalulation = @array_sum($costCalulationArray);
+
+//        echo $costCalulation;
+//        pr($recipe_list);
+//        pr($costCalulationArray);exit;
+
+                $waferCost = 0;
+                if ($recipe_list[0]['order']['wafer_type']) {
+                    $order = $this->Orders->get($id, ['contain' => ['WaferTypes']]);
+                    $waferCost = $order->wafer_count * $order->wafer_type->cost;
+                }
+                $order = $this->Orders->get($id);
+                $order->wafer_processing_cost = $waferCost + $costCalulation + $order->shipping_cost;
+                $this->Orders->save($order);
+            }
+        } catch (Exception $e) {
+
+        }
+    }
+
+    public function orderProcessingCompleteDate($id, $byCreatedModified = 'created') {
+        try {
+            $this->loadModel('OrderDetails');
+            $slotArray = array();
+            for ($i = 1; $i <= 25; $i++) {
+                $slotArray[] = 's' . $i;
+            }
+            $slotString = implode('+', $slotArray);
+
+            $recipe_list = $this->OrderDetails->find()->select(['Recipes.id', 'slot_sum' => "sum($slotString)", 'recipe_count' => "count('Recipes.id')", 'Tools.id', 'Tools.processing_time', 'Tools.wait_time', 'Orders.created', 'Orders.modified'])->contain(['Recipes', 'Recipes.Tools', 'Orders'])->where(['order_id' => $id])->group(['Recipes.id'])->order(['OrderDetails.id'])->hydrate(false)->toArray();
+            $timeCalulationArray = array();
+            if (!empty($recipe_list)) {
+                foreach ($recipe_list as $value) {
+                    $timeCalulationArray[] = ($value['slot_sum'] * $value['recipe']['tool']['processing_time']) + ($value['recipe_count'] * $value['recipe']['tool']['wait_time']);
+                }
+            }
+            if (!empty($timeCalulationArray)) {
+                $timeInMinutes = @array_sum($timeCalulationArray);
+                if ($byCreatedModified == 'created') {
+                    $completedDate = @$recipe_list[0]['order']['created']->modify('+' . $timeInMinutes . ' minutes')->format('Y-m-d');
+                } else {
+                    $completedDate = @$recipe_list[0]['order']['modified']->modify('+' . $timeInMinutes . ' minutes')->format('Y-m-d');
+                }
+//        echo $completedDate;
+//        pr($recipe_list);exit;        
+//        $timeInDays = round(($timeInMinutes) ? ($timeInMinutes / 60) / 24 : 0, 0);
+
+                $order = $this->Orders->get($id);
+                $order->processing_complete_date = $completedDate;
+                $this->Orders->save($order);
+            }
+        } catch (Exception $e) {
+
+        }
+    }
+
+    public function getSplitOrderWise($id) {
+        $this->loadModel('OrderDetails');
+        $finalSplits = $splitByOrder = $groupSlots = array();
+        for ($i = 1; $i <= 25; $i++) {
+            $groupSlots[] = "s" . $i;
+        }
+        $groupSlotsString = implode(',', $groupSlots);
+        for ($i = 1; $i <= 25; $i++) {
+            $selectArray = array('order_recipe_ids' => "GROUP_CONCAT(OrderDetails.recipe_id SEPARATOR '.')", 'order_detail_ids' => "GROUP_CONCAT(OrderDetails.id SEPARATOR '.')", 'recipe_name' => "CONCAT(" . $groupSlotsString . ")", 'minimum_id' => 'MIN(OrderDetails.id)');
+            $finalSplits[] = $this->OrderDetails->find()->select($selectArray)->contain(['RecipesLeft'])->where(['OrderDetails.order_id' => $id, 's' . $i => 1])->group('s' . $i)->order(['minimum_id'])->hydrate(false)->toArray();
+        }
+        //$finalSplits = array_reduce($finalSplits, 'array_merge', array());
+        //$finalSplits = array_unique($finalSplits,SORT_REGULAR);
+        $count = 1;
+        foreach ($finalSplits as $values) {
+            if (!empty($values[0])) {
+                //$splitByOrder[$values[0]['order_detail_ids']][] = $count;
+                $splitByOrder[$values[0]['order_recipe_ids']][] = $count;
+            }
+            $count++;
+        }
+        return $splitByOrder;
+    }
+
+    public function getSplitLotWise($id) {
+        $this->loadModel('OrderDetails');
+        $finalSplits = $splitByOrder = $groupSlots = array();
+        for ($i = 1; $i <= 25; $i++) {
+            $groupSlots[] = "s" . $i;
+        }
+        $groupSlotsString = implode(',', $groupSlots);
+        for ($i = 1; $i <= 25; $i++) {
+            $selectArray = array('order_recipe_ids' => "GROUP_CONCAT(OrderDetails.recipe_id SEPARATOR '.')", 'order_detail_ids' => "GROUP_CONCAT(OrderDetails.id SEPARATOR '.')", 'recipe_name' => "CONCAT(" . $groupSlotsString . ")", 'minimum_id' => 'MIN(OrderDetails.id)', 'lot_id' => 'OrderDetails.order_lot_details_id');
+            $finalSplits[] = $this->OrderDetails->find()->select($selectArray)->contain(['RecipesLeft'])->where(['OrderDetails.order_id' => $id, 's' . $i => 1])->group(['s' . $i, 'order_lot_details_id'])->order(['minimum_id'])->hydrate(false)->toArray();
+        }
+        //$finalSplits = array_reduce($finalSplits, 'array_merge', array());
+        //$finalSplits = array_unique($finalSplits,SORT_REGULAR);
+//        pr($finalSplits);
+        $count = 1;
+        foreach ($finalSplits as $values) {
+            foreach ($values as $value) {
+                if (!empty($value)) {
+                    //$splitByOrder[$value['lot_id']][$value['order_detail_ids']][] = $count;
+                    $splitByOrder[$value['lot_id']][$value['order_recipe_ids']][] = $count;
+                }
+            }
+            $count++;
+        }
+        return $splitByOrder;
+    }
+
+    /**
+     * Edit method
+     *
+     * @param string|null $id Order id.
+     * @return \Cake\Http\Response|null Redirects on successful edit, renders view otherwise.
+     * @throws \Cake\Network\Exception\NotFoundException When record not found.
+     */
+    public function reorder($id = null) {
+        $order = $this->Orders->get($id, [
+            'contain' => []
+            ]);
+        $this->loadModel('Recipes');
+        $this->loadModel('Tools');
+        $orders = $this->Orders->newEntity();
+        $userid = $this->Auth->user('id');
+        $current_user = $this->Auth->user();
+        $prev_document = $order->document;
+        /*         * **  RE-ORDER **** */
+        if ($this->request->is(['post'])) {
+            $fileUploaded = 0;
+            $document_file = $this->request->data['file'];
+            $docname = $document_file['name'];
+            $allowed = array('png', 'pdf', 'jpg', 'jpeg', 'gif', 'doc', 'docx', 'txt', 'xls', 'xlsx', 'xlsx');
+            $ext = pathinfo($docname, PATHINFO_EXTENSION);
+
+            if (!empty($docname)) {
+                if (in_array($ext, $allowed)) {
+                    if ($document_file['error'] == 0) {
+                        if (!file_exists(WWW_ROOT . 'img/uploads/orders/')) {
+                            mkdir('img/uploads/orders/', 0755, true);
+                        }
+                        if (move_uploaded_file($document_file['tmp_name'], WWW_ROOT . 'img/uploads/orders/' . $userid . "_" . time() . "_" . $docname)) {
+                            $fileUploaded = 1;
+                        }
+                        $this->request->data['document'] = $userid . "_" . time() . '_' . $docname;
+                    } else {
+                        $this->request->data['document'] = '';
+                    }
+                } else {
+                    $this->Flash->error(__('The Document Extension Is Not Valid.'));
+                }
+            } else {
+                $this->request->data['document'] = $prev_document;
+            }
+
+
+            /*             * ***** Upload File ******** */
+
+
+            $order = $this->Orders->patchEntity($orders, $this->request->getData());
+            $order->created_by = $userid;
+
+            $this->loadModel('Users');
+            $this->loadModel('BusinessUnits');
+            $this->loadModel('Departments');
+            $this->loadModel('ShippingCharges');
+            $userDetail = $this->Users->find()->where(['id' => $userid])->hydrate(false)->first();
+            $bu_id = $userDetail['business_unit'];
+            $businessDetail = $this->BusinessUnits->find()->where(['id' => $bu_id])->hydrate(false)->first();
+            $bu_abbr = $businessDetail['abbreviated_name'];
+            $dp_id = $userDetail['department'];
+            $departmentDetail = $this->Departments->find()->where(['id' => $dp_id])->hydrate(false)->first();
+            $dp_abbr = $departmentDetail['abbreviated_name'];
+            $order_total = $this->Orders->find()->hydrate(false)->toArray();
+            ;
+            $last_count = str_pad(count($order_total) + 1, 3, '0', STR_PAD_LEFT);
+            $requestId = $bu_abbr . '-' . $dp_abbr . '-' . $last_count;
+            $order->request_id = $requestId;
+            if (!empty($this->request->getData('stakeholder_users'))) {
+                $stakeusers = json_encode($this->request->getData('stakeholder_users'));
+                $order->stakeholder_users = $stakeusers;
+            }
+            if (count($this->request->data['stakeholderss']) > 0 && !empty($this->request->data['stakeholderss'])) {
+                $order->stakeholders = implode(",", array_filter($this->request->data['stakeholderss']));
+            }
+            $charges = $this->ShippingCharges->find()->where(['organization' => $bu_id])->first();
+            if (!empty($charges->charge)) {
+                $order->shipping_cost = $charges->charge;
+            }
+            $last_order = $this->Orders->save($order);
+            if (!empty($last_order->id)) {
+                $this->loadModel('OrderLotDetails');
+                $this->loadModel('WaferDetails');
+                $this->loadModel('OrderDetails');
+                $orderid = $last_order->id;
+                $lot_count = count($this->request->getData('wafer1'));
+                if ($lot_count > 0) {
+                    for ($i = 1; $i <= $lot_count; $i++) {
+
+                        $order_lot_detail = $this->OrderLotDetails->newEntity();
+                        $order_lot_detail_add = $this->OrderLotDetails->patchEntity($order_lot_detail, $this->request->getData());
+                        $order_lot_detail_add->order_id = $orderid;
+                        $order_lot_detail_add->lot_id = "Lot-" . $i;
+                        $order_detail = $this->OrderLotDetails->save($order_lot_detail_add);
+
+                        $order_detail_id = $order_detail->id;
+                        if (!empty($order_detail_id)) {
+                            $wafer_detail = $this->WaferDetails->newEntity();
+                            $wafer_detail_add = $this->WaferDetails->patchEntity($wafer_detail, $this->request->getData());
+                            $wafer_detail_add->order_id = $orderid;
+                            $wafer_detail_add->order_lot_details_id = $order_detail_id;
+                            for ($j = 1; $j <= 25; $j++) {
+                                $data = $this->request->getData('wafer' . $j);
+
+                                $wafer_value = isset($data[$i - 1]) ? $data[$i - 1] : "";
+                                $col = "w" . $j;
+                                $wafer_detail_add->$col = $wafer_value;
+                            }
+                            $wafer_details = $this->WaferDetails->save($wafer_detail_add);
+                        }
+
+                        $lot_recipe_count = count($this->request->getData('recipe' . $i));
+                        if ($lot_recipe_count > 0) {
+                            $recipe_start = 0;
+
+                            for ($k = 1; $k <= $lot_recipe_count; $k++) {
+                                $recipe_id = $this->request->getData('recipe' . $i);
+                                $toolcost = $this->request->getData('tool_cost' . $i);
+                                $note_id = $this->request->getData('note' . $i);
+                                $order_detail = $this->OrderDetails->newEntity();
+                                $order_detail_add = $this->OrderDetails->patchEntity($order_detail, $this->request->getData());
+                                $order_detail_add->order_lot_details_id = $order_detail_id;
+                                $order_detail_add->order_id = $orderid;
+                                if (!empty($toolcost[$recipe_start])) {
+                                    $order_detail_add->tool_cost = $toolcost[$recipe_start];
+                                } else {
+                                    if (($recipe_id[$recipe_start] != 0) && !empty($recipe_id[$recipe_start])) {
+                                        $recipe = $this->Recipes->get($recipe_id[$recipe_start]);
+                                        if (!empty($recipe->tool_id)) {
+                                            //$tool = $this->Tools->get($recipe->tool_id);
+                                                $order_detail_add->tool_cost = $this->getRecipeCostWithDependent($recipe->id);//$tool->cost;
+                                            } else {
+                                                $order_detail_add->tool_cost = 0;
+                                            }
+                                        } else {
+                                            $order_detail_add->tool_cost = 0;
+                                        }
+                                    }
+                                    $order_detail_add->recipe_id = $recipe_id[$recipe_start];
+                                    $order_detail_add->note = $note_id[$recipe_start];
+                                    for ($s = 1; $s <= 25; $s++) {
+                                        $slot = "slot" . $s;
+                                        $slot_value = "s" . $s;
+                                        $slot_array = $this->request->getData($slot);
+
+                                        if (!empty($slot_array) && !empty($slot_array[$i]) && !empty($slot_array[$i][$k])) {
+                                            $order_detail_add->$slot_value = 1;
+                                        } else {
+                                            $order_detail_add->$slot_value = 0;
+                                        }
+                                    }
+                                    $order_detail_save = $this->OrderDetails->save($order_detail_add);
+                                    $this->saveDependentRecipes($order_detail_save->id);
+                                    $recipe_start++;
+                                }
+                            }
+                        }
+                        $this->orderProcessingCompleteDate($last_order->id);
+                        $this->updateWaferProcessingCost($last_order->id);
+                        $this->Flash->success(__('The order has been saved.'));
+                        return $this->redirect(['action' => 'index']);
+                    }
+                }
+                $this->Flash->error(__('The order could not be saved. Please, try again.'));
+            }
+            /*         * *  REORDER ** */
+            $this->loadModel('Users');
+        //$user =array();
+        //$user = $this->Users->find('list',['keyField' => 'id','valueField'=>function($row){return $row['first_name'].' '.$row['last_name'];}])->where(['business_unit' => $current_user['business_unit'],'id !=' => $current_user['id']])->hydrate(false)->toArray();
+
+
+            $users = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+                return $row['first_name'] . ' ' . $row['last_name'];
+            }])->where(['business_unit' => $current_user['business_unit'], 'id !=' => $current_user['id']])->hydrate(false)->toArray();
+
+
+        //pr($user); die;
+            $this->loadModel('BusinessUnits');
+            $bu = $this->BusinessUnits->find('list', ['keyField' => 'id', 'valueField' => 'name'])->where(['id' => $current_user['business_unit']])->hydrate(false)->toArray();
+            $bu[0] = "Customer";
+
+            $this->loadModel('WaferTypes');
+            $wafer_type = $this->WaferTypes->find('list', ['keyField' => 'id', 'valueField' => 'wafer_type'])->where(['status' => 0])->hydrate(false)->toArray();
+
+            $this->loadModel('OrderLotDetails');
+            $order_lots = $this->OrderLotDetails->find()->where(['order_id' => $id])->hydrate(false)->toArray();
+            $lot_count = $order_lots;
+
+            $this->loadModel('WaferDetails');
+            $wafer_details = $this->WaferDetails->find()->where(['order_id' => $id])->hydrate(false)->toArray();
+
+
+            $this->loadModel('OrderDetails');
+            $order_details = $this->OrderDetails->find('all', ['contain' => ['RecipesLeft']])->where(['order_id' => $id, 'dependent_id' => 0])->hydrate(false)->toArray();
+
+//$order_details = $this->OrderDetails->find()->select(['recipe_id', 'recipe_name' => "CONCAT(Recipes.recipe_name, ' - ' ,GROUP_CONCAT(`parameter_value` SEPARATOR ','))"])->contain(['Recipes', 'ProcessParameterValues'])->where(['OrderDetails.order_id' => $id])->hydrate(false)->toArray();
+            $this->loadModel('Users');
+            $this->loadModel('ProcessType');
+            $this->loadModel('ProcessParameters');
+            $this->loadModel('RecipeParameters');
+
+
+            $processTypes = $this->ProcessType->find('all')->contain(['ProcessParameters', 'ProcessParameters.ProcessParameterValues'])->where(['status' => 0])->hydrate(false)->toArray();
+            $recipeOptionList = '';
+            if (!empty($processTypes)) {
+                $result = $this->RecipeParameters->find()->select(['RecipeParameters.recipe_id'])->where(['RecipeParameters.process_type_id' => $processTypes[0]['id'], 'Recipes.status' => 0])->contain(['Recipes'])->hydrate(false)->toArray();
+            //pr($this->RecipeParameters->find()->where(['RecipeParameters.process_type_id' => $processTypes[0]['id'],'recipe_type' => 0, 'Recipes.status' => 0])->contain(['Recipes'])->hydrate(false)->toArray());
+                if (!empty($result)) {
+                    foreach ($result as $value) {
+                        $recipeArray[] = $value['recipe_id'];
+                    }
+                    $recipeOptionList = $this->getRecipeHtmlList($recipeArray);
+                }
+            }
+        //$user =array();
+        //$user = $this->Users->find('list',['keyField' => 'id','valueField'=>function($row){return $row['first_name'].' '.$row['last_name'];}])->where(['business_unit' => $current_user['business_unit'],'id !=' => $current_user['id']])->hydrate(false)->toArray();
+
+
+            $users = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+                return $row['first_name'] . ' ' . $row['last_name'];
+            }])->where(['business_unit' => $current_user['business_unit'], 'id !=' => $current_user['id']])->hydrate(false)->toArray();
+
+            $stakeholders = $this->Users->find('list', ['keyField' => 'id', 'valueField' => function($row) {
+                return $row['first_name'] . ' ' . $row['last_name'];
+            }])->where(['id !=' => $current_user['id'], 'status' => 0])->hydrate(false)->toArray();
+
+            if (!empty($order->stakeholder_users)) {
+                $stake_users = json_decode($order->stakeholder_users);
+            } else {
+                $stake_users = "";
+            }
+
+            $this->set(compact('order', 'orders', 'stake_users', 'stakeholders', 'users', 'bu', 'wafer_type', 'lot_count', 'wafer_details', 'order_details', 'processTypes', 'recipeOptionList'));
+            $this->set('_serialize', ['order', 'orders']);
+        }
+
+    /**
+     * Delete method
+     *
+     * @param string|null $id Order id.
+     * @return \Cake\Http\Response|null Redirects to index.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function delete($id = null) {
+        $this->request->allowMethod(['post', 'delete']);
+        $order = $this->Orders->get($id);
+        $data['is_deleted'] = 1;
+        $orders = $this->Orders->patchEntity($order, $data);
+        if ($this->Orders->save($orders)) {
+            $this->Flash->success(__(Configure::read('admin.order_delete_success')));
+        } else {
+            $this->Flash->error(__(Configure::read('admin.order_delete_error')));
+        }
+
+        return $this->redirect(['action' => 'index']);
+    }
+
+    /*     * *** Download order related document based on userid **** */
+
+    public function download() {
+        $filename = $_GET['document'];
+        $filename = WWW_ROOT . 'img/uploads/orders/' . $filename;
+        if (!empty($filename)) {
+            // Specify file path.
+            $path = ''; // '/uplods/'
+            $download_file = $path . $filename;
+
+            // Check file is exists on given path.
+            if (file_exists($download_file)) {
+                // Getting file extension.
+                $extension = explode('.', $filename);
+                $extension = $extension[count($extension) - 1];
+                // For Gecko browsers
+                header('Content-Transfer-Encoding: binary');
+                header('Last-Modified: ' . gmdate('D, d M Y H:i:s', filemtime($path)) . ' GMT');
+                // Supports for download resume
+                header('Accept-Ranges: bytes');
+                // Calculate File size
+                header('Content-Length: ' . filesize($download_file));
+                header('Content-Encoding: none');
+                // Change the mime type if the file is not PDF
+                header('Content-Type: application/' . $extension);
+                // Make the browser display the Save As dialog
+                header('Content-Disposition: attachment; filename=' . $filename);
+                readfile($download_file);
+                exit;
+            } else {
+                $this->Flash->error(__('File does not exists on given path'));
+                return $this->redirect(['action' => 'index']);
+            }
+        }
+    }
+
+    public function recipeTypeFilter($recipeArray) {
+        if (!empty($recipeArray)) {
+            $this->loadModel('Recipes');
+            $result = $this->Recipes->find()->select(['id'])->where(["id IN" => $recipeArray, 'recipe_type' => 1])->hydrate(false)->toArray();
+            if (!empty($result)) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+
+    public function ajaxRecipeTypeFilter() {
+        echo $this->recipeTypeFilter($this->request->data('recipeArray'));
+        exit;
+    }
+
+    public function ajaxGetRecipeOptions() {
+        echo $this->recipeMultiselectRendomOptions($this->request->data('recipeArray'));
+        exit;
+    }
+
+    public function recipeMultiselectRendomOptions($recipeArray) {
+        $string = '';
+        if ($recipeArray) {
+            $this->loadModel('Recipes');
+            $recipeArray = explode(',', $recipeArray);
+            $result = $this->Recipes->find()->select(['id', 'recipe_name'])->where(["id IN" => $recipeArray])->hydrate(false)->toArray();
+            foreach ($result as $values) {
+                $string .= '<option value="' . $values['id'] . '.' . rand(1000, 9999) . '">' . $values['recipe_name'] . '</option>';
+            }
+        }
+        return $string;
+    }
+
+    public function notifications() {
+        /*         * * Notification Read ** */
+
+        $this->autoRender = false;
+        $this->viewBuilder()->layout(false);
+        $this->loadModel('NotificationReadStatus');
+        $notifications_read = $this->NotificationReadStatus->newEntity();
+        if ($this->request->is('post')) {
+            $data = array();
+            $nid = $this->request->getData('notification_id');
+            $read_by = $this->request->getData('read_by');
+            //var_dump($this->request->getData()); die;
+            $data['notification_id'] = (int) $nid;
+            $data['read_by'] = (int) $read_by;
+            $checkexist = $this->NotificationReadStatus->find()->where(['notification_id' => $data['notification_id'], 'read_by' => $data['read_by']])->hydrate(false)->toArray();
+            if(count($checkexist) == 0){
+                $notifications_reads = $this->NotificationReadStatus->patchEntity($notifications_read, $data);
+                $this->NotificationReadStatus->save($notifications_reads);
+            }
+            //$this->Flash->error(__('The notifications could not be readed. Please, try again.'));
+        }
+        /*         * * Notification Read ** */
+    }
+
+    public function notificationsCount() {
+        $this->autoRender = false;
+        $this->viewBuilder()->layout(false);
+        $site_url = Configure::read('site_url');
+        $user = $this->request->session()->read('Auth.User');
+        $userlogin = $this->request->session()->read('Auth.User');
+        $userid = $userlogin['id'];
+        $userroleid = $userlogin['user_role_id'];
+        $notification = TableRegistry::get('Notifications');
+        $notification_read = TableRegistry::get('NotificationReadStatus');
+        $notification_read = $notification_read->find()->select(['notification_id'])->where(['read_by ' => $userid]);
+        // pr($notification_read); die;
+        $options = array();
+        $options['Notifications.created_by !='] = $userid;
+        $options['Users.business_unit'] = $userlogin['business_unit'];
+        $options['Notifications.id NOT IN'] = $notification_read;
+        //$options['NotificationReadStatus.read_by !='] = $userid;
+        
+        if($userroleid == 3)
+        {
+            $options['Orders.created_by'] = $userid;
+        }
+        $options['Notifications.id NOT IN'] = $notification_read;
+        $notifications = $notification->find('all',['limit' => 10])->contain(['Users','NotificationReadStatus','Orders'])->where(array('AND' => $options))->order(['Notifications.id' =>  'desc'])->hydrate(false)->toArray(); 
+        if(count($notifications) == 0)
+        {
+           $othroptions = array();
+           $othroptions['Notifications.created_by !='] = $userid;
+           $othroptions['Users.business_unit'] = $userlogin['business_unit'];
+           $notifications = $notification->find('all',['limit' => 10])->contain(['Users','Orders'])->where(array('AND' => $othroptions))->order(['Notifications.id' =>  'desc'])->hydrate(false)->toArray();  
+       } 
+
+        //$notifications = $notification->find('all', ['limit' => 10])->contain(['Users', 'NotificationReadStatus', 'Orders'])->where(array('AND' => $options))->order(['Notifications.id' => 'desc'])->hydrate(false)->toArray();
+       $html = "";
+       if (!empty($notifications)) {
+        foreach ($notifications as $notification) {
+            $msg = "";
+            if ($notification['action'] == 'order_update') {
+                $msg = " Modified By ";
+            } else if ($notification['action'] == 'status_update') {
+                if(!empty($notification['comments'])){ $msg = " ".$this->Custom->modify($notification['comments'])." By "; } else { $msg = " Status Update By "; }
+            }  else if ($notification['action'] == 'required_document') {
+                $msg = " Required Document Add By ";
+            } else if ($notification['action'] == 'document_update') {
+                $msg = " Document Updated By ";
+            }else if ($notification['action'] == 'new_order') {
+                $msg = " New Order Created By ";
+            }else {
+                $msg = " ".$this->Custom->modify($notification['action'])." By ";
+            }
+            $html .= '<li><div class="dropdown-messages-box"><div class="media-body">
+            <small class="pull-right order_notification" data-order="' . $notification['order_id'] . '" data-notify="' . $notification['id'] .
+            '" data-user="' . $user['id'] . '"><a href="' . $site_url . '/admin/orders/view/' . $notification['order_id'] . '">View Order</a></small>
+            <strong>#Order-' . $notification['order']['request_id'] . '</strong> ' . $msg . '<strong>' . $notification['user']['first_name'] . '</strong>.<br>
+            <small class="text-muted">' . $notification['created_on'] . '</small></div></div></li><li class="divider"></li>';
+        }
+    }
+    echo $html;
+    die;
+}
+
+public function notificationsTotalCount() {
+    $this->autoRender = false;
+    $this->viewBuilder()->layout(false);
+    $site_url = Configure::read('site_url');
+    $user = $this->request->session()->read('Auth.User');
+    $userlogin = $this->request->session()->read('Auth.User');
+    $userid = $userlogin['id'];
+    $userroleid = $userlogin['user_role_id'];
+    $notification = TableRegistry::get('Notifications');
+    $notification_read = TableRegistry::get('NotificationReadStatus');
+    $notification_read = $notification_read->find()->select(['notification_id'])->where(['read_by ' => $userid]);
+        // pr($notification_read); die;
+    $options = array();
+    $options['Notifications.created_by !='] = $userid;
+    $options['Users.business_unit'] = $userlogin['business_unit'];
+    $options['Notifications.id NOT IN'] = $notification_read;
+        //$options['NotificationReadStatus.read_by !='] = $userid;
+    if($userroleid == 3)
+    {
+        $options['Orders.created_by'] = $userid;
+    }
+    $notifications = $notification->find('all')->contain(['Users', 'NotificationReadStatus','Orders'])->where(array('AND' => $options))->order(['Notifications.id' => 'desc'])->hydrate(false)->toArray();
+    if (count($notifications) > 0) {
+        echo count($notifications);
+    } else {
+        echo "";
+    }
+    die;
+}
+public function assignlot($id) {
+    $this->autoRender = false;
+    $this->viewBuilder()->layout(false);
+    $this->loadModel('OrderLotDetails');
+    if ($this->request->is('post')) {
+        $order = $this->OrderLotDetails->get($id);
+        $assignid = $this->request->data('assignid');
+        $updatedData = array('assigned_lotid' => $assignid);
+        $orders = $this->OrderLotDetails->patchEntity($order, $updatedData);
+        $this->OrderLotDetails->save($orders);
+    }
+}
+}

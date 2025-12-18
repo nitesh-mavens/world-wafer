@@ -1,0 +1,2 @@
+ALTER TABLE `order_details` ADD `imec_tem` VARCHAR(100) NULL DEFAULT NULL AFTER `imec_euv_time`;
+

@@ -1,0 +1,2 @@
+UPDATE `language_settings` SET `lang_eng` = 'Imec settings' WHERE `language_variable` = 'IMEC_SETTINGS_TITLE';
+

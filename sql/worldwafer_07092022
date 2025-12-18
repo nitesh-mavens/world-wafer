@@ -1,0 +1,2 @@
+ALTER TABLE `orders` CHANGE `status` `status` ENUM('draft_order','pending_manager_approval','pending_wafer_service_approval','process_qualification','generating_quotation','pending_po','pending_start','entered_fab','send_wafer','processing','complete_processing','pending_shipping','shipped','order_received','denied_order','cancelled_order','transport_shipping','customer_hold') CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'draft_order';
+

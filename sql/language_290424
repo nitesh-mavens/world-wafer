@@ -1,0 +1,1 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Extra LT' , `lang_jap` = 'エクストラLT' WHERE language_variable = 'RECIPE_FIELD_TOOL_EUV_TIME';

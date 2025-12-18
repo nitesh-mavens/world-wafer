@@ -1,0 +1,1 @@
+ALTER TABLE `user_roles` ADD `role_type` TINYINT NOT NULL DEFAULT '0' COMMENT ' \'0\' => \'all\',\'1\' => \'WWW\',\'2\' => \'Production Control\',\'3\' => \'Sample Wafer\'' AFTER `status`; 

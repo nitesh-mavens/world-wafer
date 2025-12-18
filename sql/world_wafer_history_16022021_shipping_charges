@@ -1,0 +1,2 @@
+ALTER TABLE `shipping_charge_history`
+ADD `import_log_id` int NULL;

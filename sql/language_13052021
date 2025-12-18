@@ -1,0 +1,1 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Can Ship outside Japan' , `lang_jap` = '海外発送可能' WHERE language_variable = 'OUTSIDE_JAPAN_CHECK';

@@ -1,0 +1,65 @@
+ALTER TABLE `sw_messages` ADD `updated_by` INT NULL DEFAULT NULL AFTER `updated_on`
+ALTER TABLE `sw_messages` CHANGE `is_read` `is_read` TINYINT NULL DEFAULT '0';
+DROP TRIGGER IF EXISTS `sw_message_insert`;
+DELIMITER ;;
+CREATE TRIGGER `sw_message_insert` AFTER INSERT ON `sw_messages`
+FOR EACH ROW
+BEGIN
+    INSERT INTO worldwaferdb_history.sw_message_history (
+        sw_message_id,
+        sender_id,
+        receiver_id,
+        message,
+        is_read,
+        status,
+        created_on,
+        updated_on,
+        updated_by,
+        sample_id
+    )
+    VALUES (
+        NEW.id,
+        NEW.sender_id,
+        NEW.receiver_id,
+        NEW.message,
+        NEW.is_read,
+        NEW.status,
+        NEW.created_on,
+        NEW.updated_on,
+        NEW.updated_by,
+        NEW.sample_id
+    );
+END ;;
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS `sw_message_update`;
+DELIMITER ;;
+CREATE TRIGGER `sw_message_update` AFTER UPDATE ON `sw_messages`
+FOR EACH ROW
+BEGIN
+    INSERT INTO worldwaferdb_history.sw_message_history (
+        sw_message_id,
+        sender_id,
+        receiver_id,
+        message,
+        is_read,
+        status,
+        created_on,
+        updated_on,
+        updated_by,
+        sample_id
+    )
+    VALUES (
+        NEW.id,
+        NEW.sender_id,
+        NEW.receiver_id,
+        NEW.message,
+        NEW.is_read,
+        NEW.status,
+        NEW.created_on,
+        NEW.updated_on,
+        NEW.updated_by,
+        NEW.sample_id
+    );
+END ;;
+DELIMITER ;

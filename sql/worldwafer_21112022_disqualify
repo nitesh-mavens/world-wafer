@@ -1,0 +1,1 @@
+ALTER TABLE `sw_sample_requests` ADD `disqualify_comments` VARCHAR(255) NULL AFTER `comments`;

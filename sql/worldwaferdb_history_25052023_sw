@@ -1,0 +1,3 @@
+ALTER TABLE `sw_message_history` ADD `updated_by` INT NULL DEFAULT NULL AFTER `updated_on`;
+
+ALTER TABLE `sw_messages` CHANGE `is_read` `is_read` TINYINT NULL DEFAULT '0';

@@ -1,0 +1,3 @@
+ALTER TABLE `orders` ADD `imec_recipe_file` VARCHAR(100) NULL DEFAULT NULL AFTER `lot_turn_value`;
+ALTER TABLE `orders` ADD `imec_recipe_file_real_name` VARCHAR(100) NULL DEFAULT NULL AFTER `imec_recipe_file`;
+

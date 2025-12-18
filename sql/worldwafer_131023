@@ -1,0 +1,4 @@
+ALTER TABLE `business_euv_tools` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `business_euv_tools` CHANGE `modified_by` `modified_by` INT(11) NULL DEFAULT NULL;
+ALTER TABLE `business_euv_tools` CHANGE `status` `status` INT(11) NULL DEFAULT '0' COMMENT '\"0\"=>\"active\",\"1\"=>\"inactive\",\"2\"=>\"deleted\",\"3\"=>\"suggested\"';
+

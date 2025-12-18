@@ -1,0 +1,2 @@
+ALTER TABLE `imec_setting_history` ADD `lot_turn_tem` VARCHAR(200) NULL DEFAULT NULL AFTER `process_duration_wafer`;
+ALTER TABLE `order_history` ADD `imec_lot_turn_tem` VARCHAR(100) NULL DEFAULT NULL AFTER `wafer_count_value`;

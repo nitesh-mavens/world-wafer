@@ -1,0 +1,15 @@
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('CAN_CHANGE_REQEST_ID', '0', 'Can Change Request ID', 'リクエストIDを変更できます', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('UPLOAD_RECIPE_FLOW', '0', 'Upload Recipe Flow (.htm or .csv)', 'レシピフローのアップロード（.htmまたは.csv）', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SIDEBAR_MENU_PROCESS_PARAMETER_VALUES_SYNONYMS_EXPORT', '0', 'Synonyms Process Parameter Value Export', '同義語プロセスパラメータ値のエクスポート', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SIDEBAR_MENU_PROCESS_PARAMETER_VALUES_SYNONYMS_IMPORT', '0', 'Synonyms Process Parameter Value Import', '同義語プロセスパラメータ値のインポート', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('ORDER_MANAGE_FIELD_PREVIOUS_REQUEST_ID', '0', 'Previous Request ID', '以前のリクエストID', '', '');
+

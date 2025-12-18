@@ -1,0 +1,12 @@
+CREATE TABLE `upload_flow_history` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `upload_flow_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `order_id` int(11) DEFAULT NULL,
+  `flow_name` varchar(200) DEFAULT NULL,
+  `file_name` varchar(200) DEFAULT NULL,
+  `status` tinyint(4) NOT NULL DEFAULT 1 COMMENT '1=active,2=deleted',
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `created_by` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) 

@@ -1,0 +1,19 @@
+
+CREATE TABLE `advanced_search_data` (
+  `id` int(11) NOT NULL,
+  `search_name` varchar(100) DEFAULT NULL,
+  `search_value` varchar(255) DEFAULT NULL,
+  `status` enum('0','2') NOT NULL DEFAULT '0' COMMENT '"0"=>"active","2"=>"deleted"',
+  `created_by` int(11) NOT NULL,
+  `modified_by` int(11) DEFAULT NULL,
+  `created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `modified` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+
+ALTER TABLE `advanced_search_data`
+  ADD PRIMARY KEY (`id`);
+
+
+ALTER TABLE `advanced_search_data`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;

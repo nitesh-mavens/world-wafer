@@ -1,0 +1,7 @@
+ALTER TABLE `orders` ADD `for_reports` TIMESTAMP NULL DEFAULT '0000-00-00 00:00:00' AFTER `current_orders`;
+
+UPDATE `orders` SET `for_reports` = `modified`;
+
+UPDATE `orders` SET `modified` = `for_reports`;
+
+

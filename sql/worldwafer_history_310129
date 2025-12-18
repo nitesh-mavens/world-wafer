@@ -1,0 +1,3 @@
+ALTER TABLE `user_history` ADD `can_change_active_directory` INT(11) NOT NULL DEFAULT '1' AFTER `update_on_verified`;
+
+

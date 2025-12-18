@@ -1,0 +1,1 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Upload Recipe File (.htm or .csv)' , `lang_jap` = 'レシピファイルのアップロード（.htmまたは.csv）' WHERE language_variable = 'UPLOAD_RECIPE_FILE';

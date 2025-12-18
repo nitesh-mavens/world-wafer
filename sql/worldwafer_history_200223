@@ -1,0 +1,2 @@
+ALTER TABLE `order_history` ADD `imec_recipe_file` VARCHAR(100) NULL DEFAULT NULL AFTER `order_flag`;
+ALTER TABLE `order_history` ADD `imec_recipe_file_real_name` VARCHAR(100) NULL DEFAULT NULL AFTER `imec_recipe_file`;

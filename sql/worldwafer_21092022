@@ -1,0 +1,22 @@
+ALTER TABLE `process_parameters` ADD `prev_status` INT(11) NULL DEFAULT NULL AFTER `status`;
+ALTER TABLE `process_parameters` ADD `deleted_by_import_id` INT(11) NULL DEFAULT NULL AFTER `prev_status`;
+ALTER TABLE `process_parameters` ADD `comments` VARCHAR(100) NULL DEFAULT NULL AFTER `deleted_by_import_id`;
+
+
+DROP TRIGGER IF EXISTS `ProcessParameterUpdate`;
+DELIMITER ;;
+CREATE TRIGGER `ProcessParameterUpdate` AFTER UPDATE ON `process_parameters` FOR EACH ROW
+BEGIN INSERT INTO worldwaferdb_history.process_parameter_history (process_parameter_id,process_type_id,measurement_type_id,parameter_name,include_in_recipe,finite_options,description,keywords,organization,status,prev_status,deleted_by_import_id, comments,created_by,modified_by,created, import_log_id) 
+VALUES(NEW.id,NEW.process_type_id,NEW.measurement_type_id,NEW.parameter_name,NEW.include_in_recipe,NEW.finite_options,NEW.description,NEW.keywords,NEW.organization,NEW.status,NEW.prev_status,NEW.deleted_by_import_id,NEW. comments,NEW.created_by,NEW.modified_by,now(), NEW.import_log_id); END;;
+DELIMITER ;
+
+
+
+
+DROP TRIGGER IF EXISTS `ProcessParameterInsert`;
+DELIMITER ;;
+CREATE TRIGGER `ProcessParameterInsert` AFTER INSERT ON `process_parameters` FOR EACH ROW
+BEGIN INSERT INTO worldwaferdb_history.process_parameter_history (process_parameter_id,process_type_id,measurement_type_id,parameter_name,include_in_recipe,finite_options,description,keywords,organization,status,prev_status, deleted_by_import_id,comments, created_by,modified_by,created,import_log_id)
+
+VALUES (NEW.id,NEW.process_type_id,NEW.measurement_type_id,NEW.parameter_name,NEW.include_in_recipe,NEW.finite_options,NEW.description,NEW.keywords,NEW.organization,NEW.status, NEW.prev_status, NEW.deleted_by_import_id,NEW.comments, NEW.created_by,NEW.modified_by,now(), NEW.import_log_id); END;;
+DELIMITER ;

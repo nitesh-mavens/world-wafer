@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Controller;
+
+use App\Controller\AppController;
+use Cake\Event\Event;
+use Cake\Controller\Component\AuthComponent;
+use Cake\Auth\DefaultPasswordHasher;
+use Cake\Mailer\Email;
+use Cake\Routing\Router;
+use Cake\Core\Configure;
+use Cake\ORM\TableRegistry;
+
+/**
+ * Users Controller
+ *
+ * @property \App\Model\Table\UsersTable $Users
+ *
+ * @method \App\Model\Entity\User[] paginate($object = null, array $settings = [])
+ */
+class DashboardController extends AppController {
+
+    /**
+     * Index method
+     *
+     * @return \Cake\Http\Response|void
+     */
+    public $components = array(
+        'Auth' => array(
+            'loginRedirect' => array(
+                'controller' => 'dashboard',
+                'action' => 'index'
+            ),
+            'logoutRedirect' => array(
+                'controller' => 'users',
+                'action' => 'login'
+            ),
+            'loginAction' => array(
+                'controller' => 'users',
+                'action' => 'login'
+            ),
+            'authenticate' => array(
+                'Form' => array(
+                    //'passwordHasher' => 'Blowfish',
+                    'fields' => array('username' => 'email',
+                        'password' => 'password'),
+                    'userModel' => 'Users'
+                )
+            ),
+            'storage' => 'Session'
+        ),
+        'Cookie',
+        'Custom'
+    );
+
+    public function index() {
+        
+    }
+
+}

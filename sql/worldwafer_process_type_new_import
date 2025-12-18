@@ -1,0 +1,23 @@
+ALTER TABLE `process_type` ADD `deleted_by_import_id` INT(11) NULL AFTER `import_log_id`, ADD `prev_status` INT(11) NULL AFTER `deleted_by_import_id`;
+
+ALTER TABLE `process_type` ADD `comments` VARCHAR(100) NULL AFTER `prev_status`; 
+
+DROP TRIGGER `ProcessTypeInsert`;
+DROP TRIGGER `ProcessTypeUpdate`;
+
+DELIMITER $$
+CREATE TRIGGER `ProcessTypeInsert` AFTER INSERT ON `process_type` FOR EACH ROW BEGIN
+INSERT INTO worldwaferdb_history.process_type_history (process_type_id,site_id,process_type,description,status,organization,created_by,	modified_by,created,modified,import_log_id,deleted_by_import_id,prev_status,comments)
+VALUES (NEW.id,NEW.site_id,NEW.process_type,NEW.description,NEW.status,NEW.organization,NEW.created_by,NEW.modified_by,now(),now(),NEW.import_log_id,NEW.deleted_by_import_id,NEW.prev_status,NEW.comments);
+END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `ProcessTypeUpdate` AFTER UPDATE ON `process_type` FOR EACH ROW BEGIN
+INSERT INTO worldwaferdb_history.process_type_history (process_type_id,site_id, process_type,description,status,organization,created_by,	modified_by,created,modified,import_log_id,deleted_by_import_id,prev_status,comments)
+VALUES (NEW.id,NEW.site_id,NEW.process_type,NEW.description,NEW.status,NEW.organization,NEW.created_by,NEW.modified_by,now(),now(),NEW.import_log_id,NEW.deleted_by_import_id,NEW.prev_status,NEW.comments);
+END
+$$
+DELIMITER ;
+
+

@@ -1,0 +1,33 @@
+TRUNCATE TABLE db_update_days;
+
+ALTER TABLE `db_update_days` CHANGE `days` `db_update_date` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE `db_update_days` ADD `is_enabled` TINYINT NOT NULL COMMENT '0=no,1=yes' AFTER `db_update_date`;
+ALTER TABLE `db_update_days` CHANGE `is_enabled` `is_enabled` TINYINT(4) NOT NULL DEFAULT '1' COMMENT '0=no,1=yes';
+
+ALTER TABLE `db_update_days` CHANGE `db_update_date` `db_update_date` DATE NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+
+
+
+DROP TRIGGER IF EXISTS `testserver_update_days`;
+DELIMITER ;;
+CREATE TRIGGER `testserver_update_days` AFTER INSERT ON `db_update_days` FOR EACH ROW BEGIN
+INSERT INTO worldwaferdb_history.db_update_day_history
+(db_update_days_id,db_update_date,is_enabled,created,modified,modified_by)
+ VALUES (NEW.id,NEW.db_update_date,NEW.is_enabled,now(),now(),New.modified_by);
+END;;
+DELIMITER ;
+
+
+DROP TRIGGER IF EXISTS `testserver_update_days_update`;
+DELIMITER ;;
+CREATE  TRIGGER `testserver_update_days_update` AFTER UPDATE ON `db_update_days` FOR EACH ROW BEGIN
+
+INSERT INTO worldwaferdb_history.db_update_day_history
+(db_update_days_id,db_update_date,created,modified,modified_by) VALUES
+(NEW.id,NEW.db_update_date,now(),now(),New.modified_by);
+END;;
+
+DELIMITER ;
+
+

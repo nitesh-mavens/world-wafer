@@ -1,0 +1,16 @@
+CREATE TABLE `sorting_data` (
+  `id` int(11) NOT NULL,
+  `module` varchar(100) NOT NULL,
+  `field_name` varchar(100) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `created` timestamp NOT NULL DEFAULT current_timestamp(),
+  `created_by` int(11) NOT NULL,
+  `modified` timestamp NULL DEFAULT NULL ON UPDATE current_timestamp(),
+  `modified_by` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE `sorting_data`
+  ADD PRIMARY KEY (`id`);
+ALTER TABLE `sorting_data`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+COMMIT;

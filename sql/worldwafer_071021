@@ -1,0 +1,3 @@
+ALTER TABLE `monthly_report_manage` ADD `site_id` INT(11) NULL AFTER `id`; 
+
+ALTER TABLE `monthly_report_manage` CHANGE `report_type` `report_type` ENUM('0','1','2') CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL DEFAULT '0' COMMENT '\'0\' => \'bill-back\',\'1\' =>\'PO\',\'both\' => \'2\''; 

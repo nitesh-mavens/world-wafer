@@ -1,0 +1,20 @@
+ALTER TABLE `departments` ADD `dept_merge_unmerge_id` INT(11) NULL AFTER `count_change_note`;
+
+
+DROP TRIGGER IF EXISTS `DepartmentInsert`; 
+
+DELIMITER ;;
+CREATE  TRIGGER `DepartmentInsert` AFTER INSERT ON `departments` FOR EACH ROW BEGIN 
+INSERT INTO worldwaferdb_history.department_history (department_id,name,abbreviated_name,business_unit_id,provider_bu,approver_email_id,approver_user_id,sales_person_email,sales_person_id,ship_person_email,ship_person_id,purchase_person_email,purchase_person_id,ship_to_address,ship_from_address,status,last_order_count,successor_flag,created_by,modified_by,import_log_id,count_change_note,dept_merge_unmerge_id) 
+VALUES (NEW.id,NEW.name,NEW.abbreviated_name,NEW.business_unit_id,NEW.provider_bu,NEW.approver_email_id,NEW.approver_user_id,NEW.sales_person_email,NEW.sales_person_id,NEW.ship_person_email,NEW.ship_person_id,NEW.purchase_person_email,NEW.purchase_person_id,NEW.ship_to_address,NEW.ship_from_address,NEW.status,NEW.last_order_count,NEW.successor_flag,NEW.created_by,NEW.modified_by,NEW.import_log_id,NEW.count_change_note,NEW.dept_merge_unmerge_id); 
+
+END;;
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS `DepartmentUpdate`;
+
+DELIMITER ;;
+CREATE  TRIGGER `DepartmentUpdate` AFTER UPDATE ON `departments` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.department_history (department_id,name,abbreviated_name,business_unit_id,provider_bu,approver_email_id,approver_user_id,sales_person_email,sales_person_id,ship_person_email,ship_person_id,purchase_person_email,purchase_person_id,ship_to_address,ship_from_address,status,last_order_count,successor_flag,created_by,modified_by,created,import_log_id,count_change_note,dept_merge_unmerge_id) VALUES (NEW.id,NEW.name,NEW.abbreviated_name,NEW.business_unit_id,NEW.provider_bu,NEW.approver_email_id,NEW.approver_user_id,NEW.sales_person_email,NEW.sales_person_id,NEW.ship_person_email,NEW.ship_person_id,NEW.purchase_person_email,NEW.purchase_person_id,NEW.ship_to_address,NEW.ship_from_address,NEW.status,NEW.last_order_count,NEW.successor_flag,NEW.created_by,NEW.modified_by,now(),NEW.import_log_id,NEW.count_change_note,NEW.dept_merge_unmerge_id); 
+
+END;;
+DELIMITER ;

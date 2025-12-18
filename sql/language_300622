@@ -1,0 +1,1 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Qualified Sample Routes' , `lang_jap` = '適格なサンプルルート' WHERE language_variable = 'SW_SAMPLE_REQUESTS';

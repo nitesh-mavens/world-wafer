@@ -1,0 +1,8 @@
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SW_SAMPLE_ROUTE_ADD', '0', 'Add Route', 'ルートを追加', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SW_CREATE_ROUTE_TITLE', '0', 'Add New Route', '新しいルートを追加', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('ROUTE_EDIT_TITLE', '0', 'Edit Route', 'ルートを編集', '', '');

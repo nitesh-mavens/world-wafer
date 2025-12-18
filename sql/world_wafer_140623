@@ -1,0 +1,22 @@
+DELIMITER $$
+CREATE TRIGGER `testserver_update_days` AFTER INSERT ON `db_update_days` FOR EACH ROW BEGIN
+
+INSERT INTO worldwaferdb_history.db_update_day_history
+(db_update_days_id,days,created,modified,modified_by)
+
+VALUES (NEW.id,NEW.days,now(),now(),New.modified_by);
+
+END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `testserver_update_days_update` AFTER UPDATE ON `db_update_days` FOR EACH ROW BEGIN
+
+INSERT INTO worldwaferdb_history.db_update_day_history
+(db_update_days_id,days,created,modified,modified_by)
+
+VALUES (NEW.id,NEW.days,now(),now(),New.modified_by);
+
+END
+$$
+DELIMITER ;

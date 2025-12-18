@@ -1,0 +1,1 @@
+ALTER TABLE `department_history` ADD `update_note` VARCHAR(100) NULL AFTER `import_log_id`;

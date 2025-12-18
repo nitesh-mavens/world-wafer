@@ -1,0 +1,1 @@
+ALTER TABLE `order_history` ADD `change_requestid_note` VARCHAR(100) NULL AFTER `note`;

@@ -1,0 +1,5 @@
+ALTER TABLE `orders` ADD `duplicate_order` TINYINT(4) NOT NULL DEFAULT '0' COMMENT '\"0\" => No, \"1\" => Yes' AFTER `proxy_requestor`; 
+
+ALTER TABLE `orders` ADD `duplicate_order_id` INT(11) NULL AFTER `duplicate_order`; 
+
+ALTER TABLE `orders` ADD `type_flag` TINYINT(4) NOT NULL DEFAULT '0' COMMENT '\"0\" => add/edit order, \"1\" => reorder' AFTER `duplicate_order_id`; 

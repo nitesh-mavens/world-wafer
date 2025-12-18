@@ -1,0 +1,57 @@
+# CakePHP specific files #
+##########################
+/config/.env
+/config/permission.php
+/tmp/*
+/config/constants_old.php
+/src_old/*
+/webroot/img/uploads/*
+/config/app.php
+/logs/*
+/nbproject/*
+/csv/*
+/webroot/csv/*
+/webroot/schematic/*
+/webroot/img/uploads/*
+/webroot/import-log-files/*
+/webroot/import-temp/*
+/plugins/*
+/sql/*
+language_settings.csv
+slanguage_settings.csv
+composer.lock
+
+# OS generated files #
+######################
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+ehthumbs.db
+Thumbs.db
+.directory
+
+# Tool specific files #
+#######################
+# vim
+*~
+*.swp
+*.swo
+# sublime text & textmate
+*.sublime-*
+*.stTheme.cache
+*.tmlanguage.cache
+*.tmPreferences.cache
+# Eclipse
+.settings/*
+# JetBrains, aka PHPStorm, IntelliJ IDEA
+.idea/*
+# NetBeans
+nbproject/*
+# Visual Studio Code
+.vscode
+# Sass preprocessor
+.sass-cache/
+tmp/*

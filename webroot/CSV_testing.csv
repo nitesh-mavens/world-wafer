@@ -1,0 +1,674 @@
+Process area,process step,tool name,recipe name,work order,Logical recipe
+lithography,Barc coat,ACT12,ARC29SR35nm,,1
+lithography,coat & dev,ACT12,UV135(480nm)/AR5CV(90nm)&LD,,2
+lithography,coat & dev,ACT12,P015(1um)＆LD,,3
+lithography,coat & dev,ACT12,ADH+P015(1um)&LD,,4
+lithography,coat & dev,ACT12,N777(400nm)&LD,,5
+lithography,coat & dev,ACT12,UV135(480nm)/AR5CV(100nm)&LD,,6
+lithography,coat & dev,ACT12,UV135(500nm)/ADH&LD,,7
+lithography,coat & dev,ACT12,P015(1nm)/ADH&LD,,8
+lithography,coat & dev,ACT12,UV135(500nm)/Barc(70nm)&LD,,9
+lithography,coat & dev,ACT12,UV135(480nm)/AR5(70nm)&LD,,10
+lithography,coat & dev,ACT12,UV135(500nm)/ADH&LD,EBRなし,11
+lithography,coat & dev,ACT12,UV135(410nm)/AR5CV(70nm)&LD,EBRあり,12
+lithography,coat & dev,ACT12,ADH+P015(1um)&LD,EBRなし,13
+lithography,coat & dev,ACT12,P015(1um)&LD,,14
+lithography,coat & dev,ACT12,P015(1um)/ADH&LD,,15
+lithography,coat & dev,ACT12,UV135(410nm)/AR5CV(70nm)&LD,,16
+lithography,coat & dev,ACT12,UV135(410nm)/ADH&LD,,17
+lithography,coat & dev,ACT12,UV135(540nm)/AR5(90nm)/&LD,EBRあり,18
+lithography,coat & dev,ACT12,UV135(480nm)/AR5CV(90nm)&LD,EBRあり,19
+lithography,coat & dev,ACT12,UV135(500nm)/AR5CV(90nm)&LD,,20
+lithography,coat & dev,ACT12,UV135(500nm)/AR5(90nm)&LD,,21
+lithography,coat & dev,ACT12,UV135(500nm)/AR5(70nm)&LD,,22
+lithography,coat & dev,ACT12,UV135(540nm)/AR5CV(70nm)&LD,,23
+lithography,coat & dev,ACT12,N777(500nm)&LD,,24
+lithography,coat & dev,ACT12,UV135(500m)/AR5CV(100nm)&LD,,25
+lithography,coat & dev,ACT12,UV135(410nm)&LD,,26
+lithography,coat & dev,ACT12,UV135(410nm)/Barc(90nm)&LD,,27
+lithography,coat & dev,ACT12,UV135(500nm)&LD,,28
+lithography,coat & dev,ACT12,UV135(410nm)/AR5CV(90nm)&LD,,29
+lithography,coat only,ACT12,SHB35/ODL300nm,,30
+lithography,coat only,ACT12,SHB35/ODL600nm,,31
+lithography,coat only,ACT12,ADH+UV135(410nm),,32
+lithography,coat only,ACT12,ADH+P015(1um),,33
+lithography,coat only,ACT12,P015(1.2um)&LD,,34
+lithography,coat only,ACT12,P015(1um),EBRなし,35
+lithography,coat only,ACT12,ADH+P015(1um),EBRなし,36
+lithography,ODL coat,ACT12,100nm,,37
+lithography,ODL coat,ACT12,85nm,,38
+lithography,ODL coat,ACT12,200nm,EBRなし,39
+lithography,ODL coat,ACT12,1300nm,,40
+lithography,ODL coat,ACT12,300nm,,41
+lithography,ODL coat,ACT12,ADH+100nm,,42
+lithography,ODL coat,ACT12,200nm,,43
+lithography,ODL coat,ACT12,800nm,,44
+lithography,ODL coat,ACT12,1um,,45
+lithography,ODL coat,ACT12,600nm,,46
+lithography,ODL coat,ACT12,*,,47
+lithography,ODL coat,ACT12,500nm,,48
+lithography,PR remove,ACT12,thinner,,49
+lithography,SHB coat,ACT12,35nm,,50
+lithography,SHB coat,ACT12,35nm,EBRなし,51
+lithography,SHB coat,ACT12,100nm,,52
+Measurement,measurement,Aleris,*,,53
+Measurement,stress測定,Aleris,+字計測,,54
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 100nm depo",,55
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 20nm depo",,56
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 16nm depo",,57
+Dielectric Films,ALD-Ox depo,batch furnace,*,,58
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 200nm depo",,59
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 10nm depo",,60
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 4-6nm depo",,61
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 30nm depo",,62
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 50nm depo",,63
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, ●nm depo",depo量はEtch後形状で相談_x000D_,64
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 16nm depo","SA/DP-SiO2-50W-PSP, 71cycle",65
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 10nm-12.5nm depo",Trench CD:15-20nm,66
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 5nm depo",,67
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 10-12.5nm depo",Trench CD:15-20nm,68
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 60nm depo",,69
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 18.4nm depo",,70
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, ●nm depo",ｵｰﾅｰと相談,71
+Dielectric Films,ALD-Ox depo,batch furnace,"C57, 22.4nm depo",,72
+Dielectric Films,ALD-Ox depo,batch furnace,*,Etching形状から膜厚決定,73
+Dielectric Films,ALD-SiN depo,batch furnace,20nm depo,,74
+Dielectric Films,ALD-SiN depo,batch furnace,17-18nm depo,膜厚はash後CD確認後に決定,75
+Anneal,anneal,batch furnace,800℃ 30min N2 700torr,STDC 村上s,76
+Anneal,anneal,batch furnace,800℃ 30min N2 700torr,,77
+Anneal,anneal,batch furnace,"700C, 3h",,78
+Non-Dielectric Films,a-Si depo,batch furnace,600nm depo,,79
+Non-Dielectric Films,a-Si depo,batch furnace,100nm depo,,80
+Non-Dielectric Films,a-Si depo,batch furnace,*,,81
+Non-Dielectric Films,a-Si depo,batch furnace,50nm depo,,82
+Non-Dielectric Films,a-Si depo,batch furnace,60nm depo,,83
+Non-Dielectric Films,a-Si depo,batch furnace,20nm depo,,84
+Non-Dielectric Films,a-Si depo,batch furnace,180nm depo,,85
+Non-Dielectric Films,a-Si depo,batch furnace,400nm depo,,86
+Non-Dielectric Films,a-Si depo,batch furnace,300nm depo,,87
+Non-Dielectric Films,a-Si depo,batch furnace,150nm depo,,88
+Non-Dielectric Films,aSi(N2O) depo,batch furnace,600nm depo,,89
+Non-Dielectric Films,BSi depo,batch furnace,"B53%, 600nm depo",,90
+Dielectric Films,CVD-SiN depo,batch furnace,80nm depo,TKL,91
+Dielectric Films,Gate-Ox depo,batch furnace,LPRO酸化 8nm depo,,92
+Dielectric Films,HCD-SiN depo,batch furnace,5.5nm depo,DD木鎌s,93
+Dielectric Films,LPRO酸化,batch furnace,8nm depo,,94
+Dielectric Films,LPRO酸化,batch furnace,5nm depo,,95
+Dielectric Films,LPRO酸化,batch furnace,3.5nm depo,DD池内s,96
+Dielectric Films,SiN Back Fill,batch furnace,*,オーナーと要相談,97
+Dielectric Films,SiN depo,batch furnace,450nm depo (150nm×3),,98
+Dielectric Films,SiN depo,batch furnace,450nm depo,,99
+Dielectric Films,SiN depo,batch furnace,200nm depo,,100
+Dielectric Films,SiN depo,batch furnace,160nm depo,,101
+Dielectric Films,SiN depo,batch furnace,30nm depo,,102
+Dielectric Films,Spacer Ox depo,batch furnace,"C57, 18nm depo",,103
+Dielectric Films,Spacer Ox depo,batch furnace,"C57, 2, 4nm depo",,104
+Dielectric Films,Spacer SiN depo,batch furnace,3nm depo,DD矢部s,105
+Dielectric Films,Th-Ox成膜,batch furnace,30nm depo,,106
+Wet Chemical Processing,Backside clean,CELLESTA+,HPM 30s,,107
+Wet Chemical Processing,Backside clean,CELLESTA+,HPM30s,,108
+Wet Chemical Processing,Backside clean,CELLESTA+,0.5%DHF60s+HPM30s,,109
+Wet Chemical Processing,Backside clean,CELLESTA+,HPM,,110
+Wet Chemical Processing,Backside clean,CELLESTA+,skip,,111
+Wet Chemical Processing,Backside clean,CELLESTA+,APM180s,,112
+Wet Chemical Processing,Backside clean,CELLESTA+,HPM180s,,113
+Wet Chemical Processing,Backside clean,CELLESTA+,0.5%DHF60s-HPM30s,,114
+Wet Chemical Processing,Backside clean,CELLESTA+,FPM180s,,115
+Wet Chemical Processing,Backside clean,CELLESTA+,*,,116
+Wet Chemical Processing,Backside clean,CELLESTA+,HPM50s (表面 Rinse),,117
+Wet Chemical Processing,Backside clean,CELLESTA+,HPM60s,,118
+Wet Chemical Processing,Backside clean,CELLESTA+,0.5%DHF60s-HPM30s (表面Rinse),,119
+Wet Chemical Processing,Backside clean,CELLESTA+,FPM180s*2,,120
+Wet Chemical Processing,Backside clean,CELLESTA+,DHF60s-HPM30s,,121
+Wet Chemical Processing,Backside clean,CELLESTA+,DHF180s,,122
+Wet Chemical Processing,Backside clean,CELLESTA+,APM30s-HPM30s,,123
+Wet Chemical Processing,Backside clean,CELLESTA+,DHF Ox50nm remove,,124
+Wet Chemical Processing,Backside clean,CELLESTA+,APM150s-HPM150s,,125
+Wet Chemical Processing,Backside clean,CELLESTA+,BLU60s,,126
+Wet Chemical Processing,Backside clean,CELLESTA+,BLU120s,,127
+Wet Chemical Processing,Backside clean,CELLESTA+,HPM30s,表面DHF NG_x000D_,128
+Wet Chemical Processing,Backside clean,CELLESTA+,0.5%DHF180s,,129
+Wet Chemical Processing,Backside clean,CELLESTA+,2-9_APM_60s_R,,130
+Wet Chemical Processing,Backside wet etch,CELLESTA+,DHF Ox40nm,,131
+Wet Chemical Processing,Backside wet etch,CELLESTA+,DHF Ox3nm,,132
+Wet Chemical Processing,Backside wet etch,CELLESTA+,HPM30s,,133
+Wet Chemical Processing,Bothside clean,CELLESTA+,2-9_APM_60s_R,,134
+Wet Chemical Processing,Bothside clean,CELLESTA+,2-9_APM_60s,,135
+Wet Chemical Processing,Bothside clean,CELLESTA+,2-9_DIW60-R_IPA,,136
+Wet Chemical Processing,Bothside wet etch,CELLESTA+,0.5%DHF60s,次工程と連続処理,137
+Wet Chemical Processing,Bothside wet etch,CELLESTA+,0.5%DHF30s,,138
+Wet Chemical Processing,Byproduct remove,CELLESTA+,0.5%DHF50s,,139
+Wet Chemical Processing,Frontside wet etch,CELLESTA+,0.5%DHF30s,,140
+Wet Chemical Processing,Frontside wet etch,CELLESTA+,0.5%DHF240s,,141
+Measurement,measurement,CG4000,250nm,,142
+Measurement,measurement,CG4000,1um,,143
+Measurement,measurement,CG4000,5mm,,144
+Measurement,measurement,CG4000,130nm,,145
+Measurement,measurement,CG4000,180nm 1:3,,146
+Measurement,measurement,CG4000,2um,,147
+Measurement,measurement,CG4000,1×3um Line,,148
+Measurement,measurement,CG4000,1um 1:5,,149
+Measurement,measurement,CG4000,*,,150
+Measurement,measurement,CG4000,200um,,151
+Measurement,measurement,CG4000,150nm,,152
+Measurement,measurement,CG4000,500nm,,153
+Measurement,measurement,CG4000,40nm,,154
+Measurement,measurement,CG4000,200nm,,155
+Measurement,measurement,CG4000,45nm,,156
+Measurement,measurement,CG4000,100um,,157
+Measurement,measurement,CG4000,variable,,158
+Measurement,measurement,CG4000,"500nm,1um",,159
+Measurement,measurement,CG4000,5um,,160
+Measurement,measurement,CG4000,50nm,,161
+Measurement,measurement,CG4000,180nm,,162
+Measurement,measurement,CG4000,45nm 1:1 1:3 1:5,,163
+Measurement,measurement,CG4000,50um,,164
+Measurement,measurement,CG4000,220nm,,165
+Measurement,measurement,CG4000,Guide,,166
+Measurement,measurement,CG4000,2.5mm,,167
+Measurement,measurement,CG4000,20nm,,168
+Measurement,洗浄後検査,CG4000,*,要相談,169
+Measurement,払出前検査,CG4000,*,,170
+Measurement,払出前検査,CG4000,*,要相談,171
+Measurement,払出前検査,CG4000,面内9point,,172
+Measurement,inspection,CG4100,*,,173
+Measurement,measurement,CG4100,*,,174
+Measurement,measurement,CG4100,40nm,,175
+Measurement,measurement,CG4100,45nm 1:1 1:3 1:5 L&S,,176
+Measurement,measurement,CG4100,80nm,,177
+Measurement,measurement,CG4100,50nm1:1→45nm1:1.2,,178
+Measurement,measurement,CG4100,45nm,,179
+Measurement,measurement,CG4100,"45,90,150nm",,180
+Measurement,measurement,CG4100,90nm,,181
+Measurement,measurement,CG4100,40nm 1:1.2,,182
+Measurement,measurement,CG4100,70nm,,183
+Measurement,measurement,CG4100,44nm,,184
+Measurement,measurement,CG4100,50nm,,185
+Measurement,measurement,CG4100,100nm,,186
+Measurement,measurement,CG4100,60nm,,187
+Measurement,measurement,CG4100,54nm,,188
+Measurement,measurement,CG4100,45nm 1:3,,189
+Measurement,measurement,CG4100,45nm 1:5,,190
+Measurement,measurement,CG4100,"50,100nm 1:10",,191
+Measurement,measurement,CG4100,100-150nm,,192
+Measurement,measurement,CG4100,100nm 1:3,,193
+Measurement,measurement,CG4100,45nm,ｱﾗｲﾒﾝﾄﾏｰｸおよび作り込み欠陥area確認,194
+Measurement,measurement,CG4100,80nm 1:2,,195
+Dielectric Films,1st SiN spacer depo,CVD,13nm depo,,196
+Dielectric Films,2nd SiN spacer depo,CVD,11-12nm depo,,197
+Dielectric Films,ALC fill,CVD,*,,198
+Metallization,ALD-TiN depo,CVD,50nm depo,,199
+Non-Dielectric Films,B depo,CVD,17nm depo,,200
+Non-Dielectric Films,B depo,CVD,600nm depo,,201
+Dielectric Films,HQ-SiO2 depo,CVD,*,江刺 NT333,202
+Dielectric Films,TEOS depo,CVD,"350degC, 300nm depo",,203
+Dielectric Films,TEOS depo,CVD,"350degC, ●nm depo",,204
+Dielectric Films,TEOS depo,CVD,"350degC, 400nm depo",,205
+Dielectric Films,TEOS depo,CVD,300nm depo,,206
+Reactive Ion Etching,ashing,CVR-3000WD(ash),3min,,207
+Reactive Ion Etching,ashing,CVR-3000WD(ash),2,,208
+Reactive Ion Etching,ashing,CVR-3000WD(ash),3,,209
+Reactive Ion Etching,ashing,CVR-3000WD(ash),*,,210
+Reactive Ion Etching,ashing,CVR-3000WD(ash),Carbon膜除去,,211
+Reactive Ion Etching,ODL ash,CVR-3000WD(ash),ODL115nm ash,,212
+Reactive Ion Etching,ODL ash,CVR-3000WD(ash),2,,213
+Wet Chemical Processing,Batch clean,Expedius,SPM-APM-HPM,,214
+Wet Chemical Processing,Batch clean,Expedius,SPM-APM megaON,,215
+Wet Chemical Processing,Batch clean,Expedius,SPM-DHF20nm-APM-HPM,,216
+Wet Chemical Processing,Batch clean,Expedius,SPM-DHF5nm-APM-HPM,,217
+Wet Chemical Processing,Batch clean,Expedius,DHF50nm-HPM,,218
+Wet Chemical Processing,Batch clean,Expedius,SPM-DHF2nm-APM megaON,Ox100nm->98nm,219
+Wet Chemical Processing,Batch clean,Expedius,SPM-HPM,,220
+Wet Chemical Processing,Batch clean,Expedius,SPM,,221
+Wet Chemical Processing,Batch clean,Expedius,DHF40nm-HPM,,222
+Wet Chemical Processing,Batch clean,Expedius,DHF10nm-HPM,,223
+Wet Chemical Processing,Batch clean,Expedius,SPM-DHF80nm-HPM,,224
+Wet Chemical Processing,Batch clean,Expedius,SPM-DHF80nm-APM-HPM,,225
+Wet Chemical Processing,Batch clean,Expedius,SPM-DHF40nm-APM-HPM,,226
+Wet Chemical Processing,Batch clean,Expedius,SPM-DHF12nm-APM-HPM,,227
+Wet Chemical Processing,Batch clean,Expedius,DHF80nm-APM-HPM,,228
+Wet Chemical Processing,Batch clean,Expedius,SPM-DHF50nm-APM megaON,Th-Ox100nm->50nm wet etch,229
+Wet Chemical Processing,Batch clean,Expedius,SPM-DHF100nm-APM megaON,,230
+Wet Chemical Processing,Ox wet etch,Expedius,DHF700nm,,231
+Wet Chemical Processing,Ox wet etch,Expedius,DHF46nm,,232
+Wet Chemical Processing,Ox wet etch,Expedius,DHF550nm,,233
+Wet Chemical Processing,Pad-Ox remove,Expedius,DHF40nm-HPM,,234
+Wet Chemical Processing,Post clean,Expedius,SPM-APM-HPM,,235
+Wet Chemical Processing,Post clean,Expedius,SPM-DHF20nm-APM-HPM,,236
+Wet Chemical Processing,Post clean,Expedius,SPM-HPM,,237
+Wet Chemical Processing,Post clean,Expedius,SPM-APM,,238
+Wet Chemical Processing,Pre clean,Expedius,SPM-APM megaON,,239
+Wet Chemical Processing,Pre clean,Expedius,APM-HPM,,240
+Wet Chemical Processing,wet etch clean,Expedius,DHF40nm-HPM,,241
+Wet Chemical Processing,wet etch clean,Expedius,DHF30nm-HPM,,242
+Measurement,Metal測定,ICP-MS,*,,243
+lithography,Barc coat,Lithius Pro-z,ARC29SR35nm,,244
+lithography,Barc coat,Lithius Pro-z,ARC29SR 55nm,1800rpm×2回塗布,245
+lithography,coat & dev,Lithius Pro-z,AEX1368(80nm)/Barc&GP,,246
+lithography,NL coat,Lithius Pro-z,8nm,,247
+lithography,ODL coat,Lithius Pro-z,115nm,,248
+lithography,ODL coat,Lithius Pro-z,100nm,,249
+lithography,ODL coat,Lithius Pro-z,600nm,,250
+lithography,ODL coat,Lithius Pro-z,200nm,,251
+lithography,ODL coat,Lithius Pro-z,300nm,,252
+lithography,ODL coat,Lithius Pro-z,400nm,,253
+lithography,ODL coat,Lithius Pro-z,85nm,,254
+lithography,ODL coat,Lithius Pro-z,120nm,,255
+lithography,ODL coat,Lithius Pro-z,500nm,,256
+lithography,ODL coat,Lithius Pro-z,98nm,,257
+lithography,ODL coat,Lithius Pro-z,102nm,,258
+lithography,ODL coat,Lithius Pro-z,1um,,259
+lithography,ODL coat,Lithius Pro-z,110nm,,260
+lithography,ODL coat,Lithius Pro-z,UHT-SOC200nm,,261
+lithography,ODL re-coat,Lithius Pro-z,200nm,,262
+lithography,ODL re-coat,Lithius Pro-z,600nm,,263
+lithography,SHB coat,Lithius Pro-z,35nm,,264
+lithography,SHB coat,Lithius Pro-z,70nm,,265
+lithography,SHB coat,Lithius Pro-z,*,,266
+Wet Chemical Processing,Byproduct remove,Manual洗浄機B,0.1%DHF40s,,267
+Wet Chemical Processing,SiN remove,Manual洗浄機B,"160C, Hotリン酸120s",,268
+Logistics,FOUP cahnge,pinset,FOUP → Returnable,,269
+Logistics,input,pinset,*,,270
+Logistics,input,pinset,専用FOUP,,271
+Logistics,output,pinset,*,,272
+Logistics,wafer out,pinset,*,,273
+Logistics,wafer追加,pinset,*,,274
+Dielectric Films,PVD-Ox depo,PVD,*,,275
+Dielectric Films,PVD-Ox depo,PVD,40nm depo,,276
+Dielectric Films,PVD-Ox depo,PVD,10nm depo,,277
+Dielectric Films,TEOS depo,PVD,100nm depo,,278
+Metallization,Ti depo,PVD,50nm depo,,279
+Metallization,TiN depo,PVD,50nm depo,,280
+Metallization,W/TiN depo,PVD,W50TiN5nm depo,,281
+Metallization,WSi depo,PVD,400nm depo,,282
+Metallization,WSi depo,PVD,300nm depo,,283
+Dielectric Films,シランOx depo,PVD,350nm depo,,284
+Reactive Ion Etching,1st a-Si etch,RLSA-Etch,a-Si100nm etch,*1 Q time管理,285
+Reactive Ion Etching,1st side wall形成,RLSA-Etch,SiN Etchback＋a-Si core抜き,,286
+Reactive Ion Etching,2nd a-Si etch,RLSA-Etch,60nm depo,*2 Q time管理,287
+Reactive Ion Etching,ashing,RLSA-Etch,O2-ash,,288
+Reactive Ion Etching,a-Si etch,RLSA-Etch,a-Si85nm etch,,289
+Reactive Ion Etching,a-Si Mandrel pull,RLSA-Etch,a-Si100nm etch,,290
+Reactive Ion Etching,BT+a-Si etch,RLSA-Etch,a-Si100nm etch,,291
+Reactive Ion Etching,ODL remove,RLSA-Etch,ash,,292
+Reactive Ion Etching,ON etch,RLSA-Etch,Ox20/SiN20nm etch,,293
+Reactive Ion Etching,Ox etch,RLSA-Etch,Ox60nm etch,,294
+Reactive Ion Etching,SHB/ODL etch,RLSA-Etch,SHB35/ODL100nm etch,,295
+Reactive Ion Etching,SiN Etchback,RLSA-Etch,SiN17-18nm etch,,296
+Reactive Ion Etching,SiN remove,RLSA-Etch,*,全剥離,297
+Reactive Ion Etching,Trim etch,RLSA-Etch,SHB35/ODL100nm etch,,298
+Reactive Ion Etching,ashing,RT-3,O2-ash,,299
+Reactive Ion Etching,ODL remove,RT-3,*,,300
+Reactive Ion Etching,Si Hole expansion 1,RT-3,*,RT-3⇔Spin Clean繰返,301
+lithography,expose,S205C,Grating 250nm 1:1/non Align.,,302
+lithography,expose,S205C,InstMIM-MORT 1um block/non Align.,,303
+lithography,expose,S205C,BM 5mm/non Align.,,304
+lithography,expose,S205C,Grating-Nega 250nm 1:1/non Align.,,305
+lithography,expose,S205C,UF01-VER02 130nm 1:1 L&S/Align.,,306
+lithography,expose,S205C,ES180HOLE01 180nm 1:3 Trench/non Align.,,307
+lithography,expose,S205C,ES180HOLE01 180nm 1:3 Hole/non Align.,,308
+lithography,expose,S205C,MOSFET-GATE 2um Line/non Align.,,309
+lithography,expose,S205C,DT180-Hole 180nm 1:3 Hole/non Align.,開口率10％にblind露光,310
+lithography,expose,S205C,Grating 250nm 1:1 L&S/non Align.,,311
+lithography,expose,S205C,T90F-MET-INV/Align. to CNT,,312
+lithography,expose,S205C,QTAT-MOS-Gate/Align. to ISO,,313
+lithography,expose,S205C,IL-3D-01 200um Trench/non Align.,,314
+lithography,expose,S205C,QTAT MOS ACTIVE2 Pad 100um/non Align.,,315
+lithography,expose,S205C,VSM130 ACTIVE 150nm 1:1 Pillar/non Align.,,316
+lithography,expose,S205C,ES180HOLE01 500nm 1:1 Trench/non Align.,,317
+lithography,expose,S205C,LithoCell LINE BIN-1 1um 1:20/non Align.,,318
+lithography,expose,S205C,UF01-VER02 150nm1:1 LS/non Align.,,319
+lithography,expose,S205C,QTAT-MOS-Gate Pad 100um/Align. to ISO,,320
+lithography,expose,S205C,DT-180 Hole 180nm 1:3 Hole/non Align.,開口率10%にblind露光,321
+lithography,expose,S205C,PIC-MOSFET-GATE-1 1um  1:1 L&S/non Align.,,322
+lithography,expose,S205C,ES180HOLE01 500nm 1:1 Trench/non-Align.,,323
+lithography,expose,S205C,MOSFET-Gate 500nm 1:1 L&S/non Align.,,324
+lithography,expose,S205C,QTAT-MOS ACTIVE2 Pad 100um/non Align.,,325
+lithography,expose,S205C,DT-180 Hole 5um Trench/non Align.,,326
+lithography,expose,S205C,EX-5-H 150nm 1:1/non Align.,,327
+lithography,expose,S205C,MOSFET-Gate(旧) 150nm 1:1/non Align.,,328
+lithography,expose,S205C,MOSFET-CNT 200nm 1:1 Hole/non Align.,,329
+lithography,expose,S205C,UF01-VER02 200nm 1:1 L&S/non Align.,,330
+lithography,expose,S205C,QTAT-MOS-Gate Pad 100um/Align to ISO,,331
+lithography,expose,S205C,APEX-H2-CNT 220nm 1:3/non Align.,,332
+lithography,expose,S205C,Grating-Nega 250nm 1:1/non Align.,EBRなし,333
+lithography,expose,S205C,OBTSUSA NanoHole 180nm1:1/non Align.,,334
+lithography,expose,S205C,T90F MET INV 1um 1:1 L&S/non Align.,,335
+lithography,expose,S205C,WEE Exposure 3mm,,336
+lithography,expose,S205C,ES180HOLE01 500nm 1:1 Hole/non Align.,,337
+lithography,expose,S205C,BM 2.5mm/non Algn.,2.3mm~2.7mm,338
+lithography,expose,S205C,MOSFET-Gate-1 1um 1:8 L&S/Align. to ISO,,339
+lithography,expose,S205C,QTAT-MOS Gate Pad 100um/Align. to ISO,,340
+lithography,expose,S205C,DT-180 Hole 180nm 1:1 Hole/non Align.,,341
+lithography,expose,S205C,Grating 180nm 1:2.7 Trench/non Align.,,342
+lithography,expose,S205C,Mask-L 50um Line/non Align.,,343
+lithography,expose,S205C,BM/non Align.,,344
+Measurement,stress測定,SFX200,+字計測,,345
+Measurement,膜厚測定,SFX200,Ox30nm,,346
+Measurement,膜厚測定,SFX200,SiN450nm,,347
+Logistics,FOUP cahnge,sorter,*,,348
+Logistics,FOUP cahnge,sorter,Returnable → FOUP,,349
+Logistics,FOUP cahnge,sorter,FOUP → Returnable,,350
+Logistics,FOUP cahnge,sorter,FOUP → Fosb,,351
+Logistics,FOUP cahnge,sorter,Fosb → FOUP,,352
+Logistics,FOUP cahnge,sorter,FOUP → C57 FOUP,,353
+Logistics,FOUP cahnge,sorter,FOUP → FOUP,,354
+Logistics,FOUP cahnge,sorter,FOUP → Returnable,S FOUP,355
+Logistics,FOUP cahnge,sorter,→ C57 専用,,356
+Logistics,FOUP change,sorter,Fosb → FOUP,,357
+Logistics,ID reader,sorter,*,,358
+Logistics,input,sorter,*,,359
+Logistics,input,sorter,S FOUP,,360
+Logistics,input,sorter,FOSB → Returnable,,361
+Logistics,input,sorter,Returnable,,362
+Logistics,input,sorter,FOUP → Returnable,,363
+Logistics,output,sorter,*,,364
+Logistics,output,sorter,wafer ID読取,,365
+Logistics,re-input,sorter,*,,366
+Logistics,split,sorter,*,,367
+Logistics,Transfer,sorter,*,,368
+Logistics,wafer追加,sorter,*,,369
+Logistics,wafer追加,sorter,,,370
+Wet Chemical Processing,ALD-Ox remove,Spin Cleaner,ALD-Ox DHF remove,,371
+Wet Chemical Processing,Backside clean,Spin Cleaner,DHF20s+FPM30s,,372
+Wet Chemical Processing,Backside clean,Spin Cleaner,DHF20s,,373
+Wet Chemical Processing,Backside wet etch,Spin Cleaner,DHFOx30nm,,374
+Wet Chemical Processing,Backside wet etch,Spin Cleaner,DHFOx50nm,,375
+Wet Chemical Processing,Frontside clean,Spin Cleaner,1%DHF40s,,376
+Wet Chemical Processing,Frontside clean,Spin Cleaner,1%DHF20s,,377
+Wet Chemical Processing,Frontside clean,Spin Cleaner,10%DHF10s,,378
+Wet Chemical Processing,Frontside clean,Spin Cleaner,10%DHF Ox10nm etch,,379
+Wet Chemical Processing,Frontside clean,Spin Cleaner,DHF10s,,380
+Wet Chemical Processing,Frontside clean,Spin Cleaner,10%DHF Ox32nm,,381
+Wet Chemical Processing,Frontside clean,Spin Cleaner,10%DHF Ox100nm,,382
+Wet Chemical Processing,Frontside clean,Spin Cleaner,10%DHF Ox50nm,,383
+Wet Chemical Processing,Frontside clean,Spin Cleaner,10%DHF Ox70nm,,384
+Wet Chemical Processing,Frontside clean,Spin Cleaner,10%DHF ●nm,Etch後のOx残膜確認後,385
+Wet Chemical Processing,Frontside clean,Spin Cleaner,10%DHF Ox300nm remove,,386
+Wet Chemical Processing,Frontside clean,Spin Cleaner,DHF 表面Ox全剥離,,387
+Wet Chemical Processing,Frontside clean,Spin Cleaner,skip,,388
+Wet Chemical Processing,Frontside clean,Spin Cleaner,1%DHF30s,,389
+Wet Chemical Processing,Frontside clean,Spin Cleaner,10%DHF6s,,390
+Wet Chemical Processing,Ox wet etch,Spin Cleaner,DHF Ox600nm,,391
+Wet Chemical Processing,SHB Remove,Spin Cleaner,10%DHF20s,,392
+Wet Chemical Processing,Si Hole拡張2,Spin Cleaner,DHF10s,,393
+Measurement,反り測定,TDB,*,,394
+Metallization,Au/Ti depo,TDB,Au10nm/Ti10nm depo,Sputter,395
+lithography,DSA M-flow,TDB,*,,396
+lithography,DSA random-hole,TDB,guideなし,,397
+Logistics,FOUP cahnge,TDB,FOUP → FOSB,,398
+Logistics,FOUP cahnge,TDB,*,,399
+Logistics,Hold,TDB,*,,400
+Measurement,initial OCD inspection,TDB,*,MD安倍s,401
+Logistics,input,TDB,*,,402
+Logistics,output,TDB,Fosb,,403
+Logistics,output,TDB,*,,404
+Measurement,Ox残膜確認,TDB,*,"40nm1:1, 55nm1:3で高さが等しい事",405
+Dielectric Films,SiN Back Fill,TDB,*,,406
+Reactive Ion Etching,SiN Etchback,TDB,*,,407
+Logistics,split,TDB,,,408
+Logistics,split,TDB,*,,409
+Anneal,Thermal recess,TDB,*,STDCへ要相談,410
+Logistics,wafer out,TDB,,,411
+Logistics,Wafer Reverse,TDB,*,,412
+Logistics,wafer追加,TDB,*,,413
+Measurement,Metal測定,TXRF,"B2-TRX,sweep",,414
+Measurement,Metal測定,TXRF,"B2/3-TRX,sweep",,415
+Measurement,Metal測定,TXRF,*,,416
+Reactive Ion Etching,a-Si etch,Vesta-NV3,ash+a-Si1um etch,,417
+Reactive Ion Etching,a-Si etch,Vesta-Poly,a-Si50nm etch + ash,,418
+Reactive Ion Etching,a-Si etch,Vesta-Poly,a-Si100nm etch + ash,,419
+Reactive Ion Etching,a-Si etch,Vesta-Poly,a-Si265nm etch + ash,,420
+Reactive Ion Etching,a-Si etch,Vesta-Poly,a-Si150nm etch + ash,,421
+Reactive Ion Etching,a-Si etch,Vesta-Poly,a-Si400nm etch,,422
+Reactive Ion Etching,a-Si etch,Vesta-Poly,a-Si50nm etch,,423
+Reactive Ion Etching,a-Si etch,Vesta-Poly,a-Si70nm etch,,424
+Reactive Ion Etching,a-Si etch,Vesta-Poly,a-Si100nm etch+ash,,425
+Reactive Ion Etching,a-Si etch,Vesta-Poly,a-Si300nm etch+ash,,426
+Reactive Ion Etching,Si etch,Vesta-Poly,ash+Si4.5um etch,,427
+Reactive Ion Etching,Si etch,Vesta-Poly,ash+Si1um etch,,428
+Reactive Ion Etching,Si etch,Vesta-Poly,ash+Si7.4um etch,,429
+Reactive Ion Etching,Si etch,Vesta-Poly,Si300nm etch+ash,,430
+Reactive Ion Etching,Si etch,Vesta-Poly,"Si100, 200, 300nm etch",,431
+Reactive Ion Etching,Si etch,Vesta-Poly,ash+Si4.5um etch,P1-HOLE/TTL-50Times-5um,432
+Reactive Ion Etching,Si etch,Vesta-Poly,ash+Si4.5um etch,P1-HOLE/TTL-50Times-2Lot,433
+Reactive Ion Etching,Si etch,Vesta-Poly,ash+Si3um etch,P1-HOLE/TTL-30Times-3um3,434
+Reactive Ion Etching,Si etch,Vesta-Poly,ash+Si3um etch,,435
+Reactive Ion Etching,Si etch,Vesta-Poly,ash+Si2um etch,P1-L_S/TTL-STI10-Si,436
+Reactive Ion Etching,Si etch,Vesta-Poly,ash+Si4.8um etch,,437
+Reactive Ion Etching,Si etch,Vesta-Poly,Si100nm etch+ash,,438
+Reactive Ion Etching,Si etch,Vesta-Poly,Si800nm etch+ash,,439
+Reactive Ion Etching,Si etch,Vesta-Poly,ash+Si2um etch,,440
+Reactive Ion Etching,Si etch,Vesta-Poly,Si150nm etch+ash,,441
+Reactive Ion Etching,Si etch,Vesta-Poly,Si13.5um etch,,442
+Reactive Ion Etching,Si etch,Vesta-Poly,Si700nm etch,CD100nm程度,443
+Reactive Ion Etching,Si etch,Vesta-Poly,Si300nm etch*ash,,444
+Reactive Ion Etching,Si etch,Vesta-Poly,Si100nm etch,,445
+Reactive Ion Etching,Si etch,Vesta-Poly,Si7.4um etch+ash,,446
+Reactive Ion Etching,Si etch,Vesta-Poly,Si4.5um etch+ash,,447
+Reactive Ion Etching,Si etch,Vesta-Poly,Si100-150nm etch+ash,,448
+Reactive Ion Etching,Si etch,Vesta-Poly,Si3um etch+ash,,449
+Reactive Ion Etching,Si etch,Vesta-Poly,Si2um etch+Ash,,450
+Reactive Ion Etching,Si etch,Vesta-Poly,Si●nm etch+ash,etch量要相談,451
+Reactive Ion Etching,a-C Etch,Vesta-TG,70nm etch,,452
+Reactive Ion Etching,ALD-Ox remove,Vesta-TG,Ox100nm remove,,453
+Reactive Ion Etching,a-Si etch,Vesta-TG,a-Si100nm etch + ash,,454
+Reactive Ion Etching,a-Si etch,Vesta-TG,a-Si50nm etch + ash,,455
+Reactive Ion Etching,a-Si etch,Vesta-TG,a-Si200nm etch,,456
+Reactive Ion Etching,a-Si etch,Vesta-TG,a-Si100nm etch,,457
+Reactive Ion Etching,a-Si etch,Vesta-TG,PM2_ 20nm_LS/SiN-Wiggling ,,458
+Reactive Ion Etching,a-Si etch,Vesta-TG,a-Si70nm etch+ash,,459
+Reactive Ion Etching,a-Si etch,Vesta-TG,a-Si80nm etch+ash,,460
+Reactive Ion Etching,a-Si etch,Vesta-TG,a-Si200nm etch+ash,,461
+Reactive Ion Etching,a-Si remove,Vesta-TG,a-Si100nm etch,,462
+Reactive Ion Etching,Carbon depo,Vesta-TG,*,,463
+Reactive Ion Etching,Etchback,Vesta-TG,a-Si Etchback,,464
+Reactive Ion Etching,metal etch,Vesta-TG,W60/TiN5/Ti5nm etch,,465
+Reactive Ion Etching,ON etch,Vesta-TG,Ox300/SiN35nm etch+ash,,466
+Reactive Ion Etching,ON etch,Vesta-TG,Ox100/SiN7.5nm etch+ash,,467
+Reactive Ion Etching,Ox etch,Vesta-TG,Ox300nm etch+ash,,468
+Reactive Ion Etching,Ox etch,Vesta-TG,Ox100nm etch+ash,,469
+Reactive Ion Etching,Ox etch,Vesta-TG,Ox100nm etch+ash,ODL:P6-L_S/SHB-ODL-100-new⇒Ox:P2-L_S/TKL-SOM-Ox_1 23sec,470
+Reactive Ion Etching,Ox etch,Vesta-TG,Ox50nm etch+ash,,471
+Reactive Ion Etching,Ox etch,Vesta-TG,350nm etch+ash,,472
+Reactive Ion Etching,Ox etch,Vesta-TG,"Ox350nm etch (EPD, OEは要相談)",,473
+Reactive Ion Etching,Ox Etchback,Vesta-TG,Ox4nm Etchback,Trench CD:15-20nm狙い,474
+Reactive Ion Etching,Ox Etchback,Vesta-TG,*,bottom CD:10nm狙い,475
+Reactive Ion Etching,Ox Etchback+Mandrel pull,Vesta-TG,*,PM2_ 20nm_LS/SiN-Wiggling ,476
+Reactive Ion Etching,Ox Etchback+Mandrel pull,Vesta-TG,*,,477
+Reactive Ion Etching,SADP etch,Vesta-TG,Spacer etch+core remove+a-Si etch ,,478
+Reactive Ion Etching,Si etch,Vesta-TG,Si800nm etch+ash,,479
+Reactive Ion Etching,SiN etch,Vesta-TG,SiN35nm etch,,480
+Reactive Ion Etching,SiN etch,Vesta-TG,SiN30nm etch,,481
+Reactive Ion Etching,TEOS etch,Vesta-TG,TEOS400nm etch,,482
+Reactive Ion Etching,TiN etch,Vesta-TG,TiN50nm etch+ash,,483
+Reactive Ion Etching,TiN etch,Vesta-TG,TiN30nm etch+ash,,484
+Reactive Ion Etching,TiN etch,Vesta-TG,TiN30nm etch,,485
+Reactive Ion Etching,TiN etch,Vesta-TG,"TiN30nm etch (EPD, OEは要相談)",,486
+Reactive Ion Etching,USG etch,Vesta-TG,USG260nm etch (AR13),,487
+Reactive Ion Etching,core etch,Vigus-HARC,SHB35/ODL115/a-Si100nm etch,,488
+Reactive Ion Etching,core etch,Vigus-HARC,SHB35/ODL100nm etch,,489
+Reactive Ion Etching,HARC etch,Vigus-HARC,SiN200/ThOx1um etch,,490
+Reactive Ion Etching,HARC etch,Vigus-HARC,SiN200/ThOx1um etch,W01条件、TOP CD 60nm狙い,491
+Reactive Ion Etching,HARC etch,Vigus-HARC,SiN200/ThOx1um etch,W05条件、TOP CD 40nm狙い,492
+Reactive Ion Etching,mask etch,Vigus-HARC,Ox1um etch,,493
+Reactive Ion Etching,mask etch,Vigus-HARC,Ox400nm etch,,494
+Reactive Ion Etching,mask etch,Vigus-HARC,Ox1um etch,P6-HOLE/TTL-50Times-Ox2d,495
+Reactive Ion Etching,mask etch,Vigus-HARC,SiN100/Ox1um etch,,496
+Reactive Ion Etching,mask etch,Vigus-HARC,SiON300/a-C3um etch,,497
+Reactive Ion Etching,mask etch,Vigus-HARC,Ox100nm etch,,498
+Reactive Ion Etching,mask etch,Vigus-HARC,Ox1um etch+ash,,499
+Reactive Ion Etching,NO etch,Vigus-HARC,SiN60/Ox100nm etch,,500
+Reactive Ion Etching,NO etch,Vigus-HARC,SiN60/Ox50nm etch,,501
+Reactive Ion Etching,NO etch,Vigus-HARC,SiN45/Ox1/SiN45/Ox5/SiN45/Ox3/SiN45nm etch+ash,,502
+Reactive Ion Etching,NON etch,Vigus-HARC,SiN45/ALD-Ox3/SiN45nm etch+ash,,503
+Reactive Ion Etching,ODL etch,Vigus-HARC,ODL100nm etch,,504
+Reactive Ion Etching,ODL etch,Vigus-HARC,ODL85nm etch,P6/L_S/SHB-ODL85nm,505
+Reactive Ion Etching,ODL etch,Vigus-HARC,ODL85nm etch,,506
+Reactive Ion Etching,ON etch,Vigus-HARC,Ox50/SiN250nm etch+ash,,507
+Reactive Ion Etching,ONON etch,Vigus-HARC,ALD-Ox5/SiN45/ALD-Ox3/SiN45nm etch+ash,,508
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox50nm etch,,509
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox1um etch,,510
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox150nm etch,,511
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox150nm etch+ash,,512
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox100nm etch,,513
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox100nm etch+ash,,514
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox50nm Half etch,,515
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox98nm etch,,516
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox200nm etch,P6-HOLE/TTL-HARC-Ox-Mask,517
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox200nm etch,,518
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox10nm etch+ash,P6-HM/ DRAM-Ox-ODL のSHB条件,519
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox600nm etch,P6-HOLE/TTL-30Times-Ox3d,520
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox600nm etch,,521
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox100nm etch,P6-L_S/TTL-STI-Ox100nm,522
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox100nm etch,P6-HOLE/100nm_Ox-ODL,523
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox10nm etch+ash,,524
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox350nm etch,,525
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox60nm etch+ash,ODL:P6-L_S/SHB-ODL-100-new⇒Ox:P2-L_S/TKL-SOM-Ox_1 14sec,526
+Reactive Ion Etching,Ox etch,Vigus-HARC,ODL100/Ox100nm etch+ash,P6-L_S/AA-Modoki-Ox-3,527
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox150nm&recess etch+ash,"P6-L_S/AA-Modoki-Ox-DC, P2-/E18-015_Si-EB",528
+Reactive Ion Etching,Ox etch,Vigus-HARC,ODL100/Ox100nm etch+ash,,529
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox200nm etch,W01条件/TOP-CD60nm,530
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox200nm etch,W05条件/TOP-CD40nm_x000D_,531
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox1um etch+ash,,532
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox150nm&recess etch+ash,,533
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox600nm etch+ash,,534
+Reactive Ion Etching,Ox etch,Vigus-HARC,Ox80nm etch+ash,,535
+Reactive Ion Etching,Ox etch,Vigus-HARC,TEOS180nm etch,,536
+Reactive Ion Etching,Ox etch,Vigus-HARC,*,,537
+Reactive Ion Etching,Ox Etchback,Vigus-HARC,Ox5nm Etchbach,,538
+Reactive Ion Etching,Ox Etchback,Vigus-HARC,Ox5nm Etchback,Trench CD:15-20nm狙い,539
+Reactive Ion Etching,Ox Etchback,Vigus-HARC,Ox10-12.5nm Etchback,Trench CD:15-20nm狙い,540
+Reactive Ion Etching,SHB remove,Vigus-HARC,SHB35nm etch,,541
+Reactive Ion Etching,SHB/ODL etch,Vigus-HARC,SHB35/ODL100nm etch,,542
+Reactive Ion Etching,SiN etch,Vigus-HARC,SiN60nm etch,,543
+Reactive Ion Etching,SiN etch,Vigus-HARC,SiN30nm etch,,544
+Reactive Ion Etching,SiN etch,Vigus-HARC,SiN15nm etch,,545
+Reactive Ion Etching,SiN etch,Vigus-HARC,SiN25nm etch,,546
+Reactive Ion Etching,SiN etch,Vigus-HARC,*,P6_L-S/OxMask-SiN_etch,547
+Reactive Ion Etching,SiN etch,Vigus-HARC,SHB35/ODL100/SiN120nm etch,,548
+Reactive Ion Etching,SiN etch,Vigus-HARC,SiN300nm etch+ash,straight形状,549
+Reactive Ion Etching,SiN etch,Vigus-HARC,SiN130nm etch,,550
+Reactive Ion Etching,SiN etch,Vigus-HARC,SiN160nm etch+ash,,551
+Reactive Ion Etching,SiN etch,Vigus-HARC,SiN1um etch,straight形状,552
+Reactive Ion Etching,SiN etch,Vigus-HARC,SiN150nm etch+ash,,553
+Reactive Ion Etching,SiN Etchback,Vigus-HARC,*,,554
+Reactive Ion Etching,SiN/SOH etch,Vigus-HARC,SiN15/SOH85nm Trim-etch,,555
+Reactive Ion Etching,TEOS etch,Vigus-HARC,TEOS4um etch,,556
+Reactive Ion Etching,Trench etch,Vigus-HARC,ONON half-etch,,557
+Reactive Ion Etching,metal etch,Vigus-RK4,SiGe etch,,558
+Reactive Ion Etching,metal etch,Vigus-RK4,TiN10/Al50/TiN30nm etch,,559
+Reactive Ion Etching,ONON etch,Vigus-RK4,ONON 100pairs etch,chip,560
+Reactive Ion Etching,Ox etch,Vigus-RK4,Ox5um etch,,561
+Reactive Ion Etching,Ox etch,Vigus-RK4,*,,562
+Reactive Ion Etching,DSA/SOC etch,Vigus-tX,*,,563
+Measurement,measurement,X-SEM,*,,564
+Measurement,Ox残膜確認,X-SEM,*,C/M/EでOx残膜量確認,565
+lithography,expose,XT1900Gi,AEX1368 (80nm)+HMDEV-NAND80 80nm 1:1 Hole/non Algn.,,566
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8 C 40nm 1:1 L&S/non Align.,,567
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8 C 45nm 1:1 1:3 1:5 L&S3block/non-Align.,,568
+lithography,expose,XT1900Gi,AEX1368(80nm)+HMDEV-NAND80 80nm 1:1 Hole/non-Align.,"WEE3mm,over doseで最外周-10nm,1つ内側-5nmに形成",569
+lithography,expose,XT1900Gi,AEX1368(80nm)+HMDEV-DRAM40 40nm 1:1 Hole/non-Align.,,570
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8_C 40nm 1:1 L&S/non Align.,,571
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8_C 40nm 1:3 L&S/non Align.,,572
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8_C 80nm 1:1 L&S/non Align.,,573
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8_C 80nm 1:3 L&S/non Align.,,574
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8_C 40nm 1:2 L&S/non Align.,,575
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8_C 80nm 1:2 L&S/non Align.,,576
+lithography,expose,XT1900Gi,AEX1368(80nm)+TRY02 45nm 1:1.2 Hole/non-Align.,CD50nmをOverDoseで45nmにする,577
+lithography,expose,XT1900Gi,E15B(85nm)+TRY01 40nm 1:1 L&S/non Align.,,578
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8 40nm 1:1 L&S/non Align.,,579
+lithography,expose,XT1900Gi,T1204-DP8 40nm 1:1 L&S/non-Align.,,580
+lithography,expose,XT1900Gi,E15B(85nm)+TKLPT-REV1 45nm 1:1 LS/non Align.,,581
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8_C 45nm 1:1 LS/non Align.,,582
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8_C 40nm 1:1 LS/non Align.,,583
+lithography,expose,XT1900Gi,AEX1368(80nm)+TKLPT-REV1 45nm 1:1 LS/non Align.,,584
+lithography,expose,XT1900Gi,AEX1368(80nm)+TRY02 45nm 1:1.2 Hole/non Align.,,585
+lithography,expose,XT1900Gi,E15B(85nm)+UF01-VER04 40nm 1:1 LS/non Align.,,586
+lithography,expose,XT1900Gi,E15B(85nm)+TRY03 45nm 1:1 LS/non Align.,,587
+lithography,expose,XT1900Gi,AEX1368(80nm)+T1204-DP8_C 45nm 1:1 DT/non Align.,,588
+lithography,expose,XT1900Gi,E15B(85nm)+LIFE-C-P160 90nm CH/non Align.,,589
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8_C 40nm 1:1.2 LS/non Align.,44nm1:1->40nm1:1.2,590
+lithography,expose,XT1900Gi,AEX1368 (80nm)/HMDEV-NAND80 80nm 1:1/non Align.,,591
+lithography,expose,XT1900Gi,E15B (85nm)+UF01-Ver4iA 40nm 1:1 L&S/non Align.,,592
+lithography,expose,XT1900Gi,E15B(85nm)+T1204DP8 45nm 1:1 LS/non Align.,,593
+lithography,expose,XT1900Gi,AEX1368(80nm)+100TEG-TEST 60nm 1:1 Hole/non Align.,Pitch110nm,594
+lithography,expose,XT1900Gi,AEX1368(80nm)+HMDEV-NAND80 70nm 1:1 Hole/non Align.,,595
+lithography,expose,XT1900Gi,AEX1368(80nm)+HMDEV-NAND80 80nm 1:1 Hole/non Align.,,596
+lithography,expose,XT1900Gi,E15B(85nm)+LIFE-C-P160 90nm 1:1.8 Hole/non Align.,,597
+lithography,expose,XT1900Gi,E15B (85nm)+TRY01 40nm 1:1 L&S/non Align.,,598
+lithography,expose,XT1900Gi,E15B (85nm)+T1204DP15 52nm 1:1 L&S/non Align.,CD:52->44nmへshrink,599
+lithography,expose,XT1900Gi,AEX1368(80nm)+HMDEV-DRAM40 40nm 1:1 Hole/non Align.,L&S Double expose,600
+lithography,expose,XT1900Gi,E15B (85nm)+T1204-DP15 52nm 1:1 L&S/non Align.,CD:52->44nmへshrink,601
+lithography,expose,XT1900Gi,AEX1368(80nm)+T1204-DP8 50nm 1:5 L&S/non Align.,,602
+lithography,expose,XT1900Gi,AEX1368(80nm)+TRY02 45nm 1:1.2 Hole/non Align.,L&S Double expose,603
+lithography,expose,XT1900Gi,AEX1368(80nm)+TKL-REV5 60nm 1:1.1 Hole/non Align.,12*12mm,604
+lithography,expose,XT1900Gi,E15B(85nm)+TKLPT-REV1 45nm 1:1 LS/non Align.,12*12mm,605
+lithography,expose,XT1900Gi,AEX1368(80nm)+NAND80 VP 1:1.5 Hole/non Align.,,606
+lithography,expose,XT1900Gi,E15B(85nm)+LIFE-C-P160 90nm 1:0.8 Hole/non Align.,,607
+lithography,expose,XT1900Gi,E15B(85nm)+UF01-ADP01 40nm 1:1 L&S/non Align.,,608
+lithography,expose,XT1900Gi,AEX1368(80nm)+T1204-DP12_D 60nm Trench(X01B-V) / non Align.,,609
+lithography,expose,XT1900Gi,UF01-Ver4iA 40nm 1:1 L&S/non Align.,,610
+lithography,expose,XT1900Gi,E15B (85nm)+TRY01 40nm 1:1 L&S/non Align.,20.4*20.4mm,611
+lithography,expose,XT1900Gi,T1204-DP8 40nm 1:1 L&S/non Align.,,612
+lithography,expose,XT1900Gi,AEX1368(80nm)+TKL-REV5 60nm 1:1.1 Hole/non Align.,12*12nm,613
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8_C 45nm 1:1 L&S/non Align.,14*17.5mm,614
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8_C 45nm 1:3 L&S/non Align.,14*17.5mm,615
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8_C 45nm 1:5 L&S/non Align.,14*17.5mm,616
+lithography,expose,XT1900Gi,AEX1368(80nm)+TRY03 50&100nm 1:10 L&S/non Align.,,617
+lithography,expose,XT1900Gi,AEX1368(80nm)+DP-SHUTTLE 45nm 1:1 Hole/non Align.,Double exposure,618
+lithography,expose,XT1900Gi,E15B(85nm)+TRY03 100nm 1:1 Hole/non Align.,,619
+lithography,expose,XT1900Gi,AEX1368(80nm)+TRY03 200nm 1:10 L&S/non Align.,,620
+lithography,expose,XT1900Gi,AEX1368(80nm)+NAND80-VP 80nm 1:1.5 Hole/non-Align.,,621
+lithography,expose,XT1900Gi,E15B(85nm)+T1204-DP8_C 100nm 1:3 Hole/non Align.,,622
+lithography,expose,XT1900Gi,E15B(85nm)+DP-SHUTTLE 45nm 1:1 pillar/non Align.,Double exposure,623
+lithography,expose,XT1900Gi,AEX1368 (80nm)+NAND80-VP 80nm 1:1.5 Hole/non Align.,,624
+lithography,expose,XT1900Gi,AEX1368(80nm)+T1204-DP8_C 50nm 1:1 Hole/non Align.,,625
+lithography,expose,XT1900Gi,E15B(85nm)+TRY03 60nm 1:1 Hole/non Align.,,626
+lithography,expose,XT1900Gi,AEX1368(80nm)+NAND80-VP 80nm 1:2 Hole/non Align. ,,627
+lithography,expose,XT1900Gi,AEX1368(80nm)+T1204-DP8 C 45nm 1:1 1:3 1:5 L&S 3block/non Align.,,628
+lithography,expose,XT1900Gi,AEX1368(80nm)+T1204-DP8 40nm 1:1 L&S/non Align.,,629
+lithography,expose,XT1900Gi,AEX1368(80nm)+TKL-REV5-B 60nm 1:1.1 Hole/non Align.,12*12mm,630
+lithography,expose,XT1900Gi,AEX1368(80nm)+T1204-DP8_C 60nm 1:1 CH/non Align.,,631
+lithography,expose,XT1900Gi,*,,632
+lithography,expose,XT1900Gi,E15B(85nm)+DP-SHUTTLE 45nm 1:1 Hole/non Align.,Double exposure,633
+lithography,expose,XT1900Gi,AEX1368(80nm)+TKL-REV3 60nm 1:1 Hole/non Align.,,634
+lithography,expose,XT1900Gi,E15B(85nm)+TRY03 80nm 1:1 Hole/non Align.,,635
+lithography,expose,XT1900Gi,E15B(85nm)+TRY02 50nm 1:1 VH,2回露光でPillar形成,636
+lithography,expose,XT1900Gi,E15B(85nm)+LIFE-C-P160 80nm 1:1 Hole/non Align.,,637
+lithography,expose,XT1900Gi,AEX1368(80nm)+HMDEV-NAND80 80nm 1:1 Hole/non Align.,"WEE3mm, over doseで最外周-10nm, 1つ内側-5nmに形成",638
+lithography,expose,XT1900Gi,E15B(85nm)+DP-SHUTTLE 45nm 1:1.84 Vertical,,639
+lithography,expose,XT1900Gi,E15B (85nm)/TRY02 40nm 1:1 L&S V/non Align.,,640
+lithography,expose,XT1900Gi,T1204DP14 X+Y/non-Align.,,641
+lithography,expose,XT1900Gi,DP-SHUTTLE (45nm 1:1 Vertical),blind露光,642
+lithography,expose,XT1900Gi,TRY02 40nm 1:1 L&S H/non Align.,,643
+lithography,expose,XT1900Gi,AEX1368 (80nm)+HMDEV-NAND80 80nm 1:1 Hole/non Align.,,644
+lithography,expose,XT1900Gi,HMDEV-DRAM40 40nm 1:1 Hole/non Align.,,645
+Wet Chemical Processing,Backside clean,カナメックス,FPM180s,,646
+Wet Chemical Processing,Backside clean,カナメックス,FPM180s,SiGe除去,647
+Wet Chemical Processing,Backside clean,カナメックス,FPM+HNO3 180s,,648
+Wet Chemical Processing,Backside clean,カナメックス,(FPM+HNO3 180s)*2,,649
+Wet Chemical Processing,Backside clean,カナメックス,(FPM+HNO3 180s)*3,,650
+Wet Chemical Processing,Backside clean,カナメックス,*,,651
+Wet Chemical Processing,Backside clean,カナメックス,FPM,,652
+Wet Chemical Processing,Backside clean,カナメックス,FPM180s,chamberB,653
+Wet Chemical Processing,Backside clean,カナメックス,FPM180s (1:1:50),chamberA  scan,654
+Wet Chemical Processing,Backside clean,カナメックス,FPM180s (1:1:25),chamberB  center,655
+Wet Chemical Processing,Backside wet etch,カナメックス,DHF Ox500nm,,656
+Wet Chemical Processing,Backside wet etch,カナメックス,DHF Ox800nm,,657
+Wet Chemical Processing,Backside wet etch,カナメックス,DHF Ox600nm,,658
+Wet Chemical Processing,Backside wet etch,カナメックス,50%DHF Ox1um,,659
+Wet Chemical Processing,Backside wet etch,カナメックス,50%DHF90s,,660
+Wet Chemical Processing,Frontside wet etch,カナメックス,50%DHF1um,,661
+Wet Chemical Processing,SHB remove,カナメックス,10%DHF20s,,662
+Dielectric Films,a-C depo,外部依頼,*,TTCA,663
+Logistics,input,枚葉移載機(metal),*,,664
+Logistics,output,枚葉移載機(metal),*,,665
+Logistics,FOUP cahnge,枚葉移載機(non-metal),FOUP → Returnable,,666
+Logistics,FOUP cahnge,枚葉移載機(non-metal),Returnable → FOUP,S FOUP,667
+Logistics,input,枚葉移載機(non-metal),S FOUP,,668
+Logistics,input,枚葉移載機(non-metal),専用FOUP,,669
+Logistics,output,枚葉移載機(non-metal),*,,670
+Measurement,Backside check,目視,*,,671
+Measurement,Frontside check,目視,異常ない事を確認,,672
+Measurement,目視検査,目視,*,,673

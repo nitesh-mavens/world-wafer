@@ -1,0 +1,5 @@
+ALTER TABLE `order_details` ADD `euv_time` VARCHAR(255) NULL DEFAULT NULL AFTER `tool_cost`;
+ALTER TABLE `order_details` CHANGE `euv_time` `imec_euv_time` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL;
+ALTER TABLE `order_details` ADD `imec_process_duration_wafer` FLOAT NULL DEFAULT NULL AFTER `imec_euv_time`;
+
+

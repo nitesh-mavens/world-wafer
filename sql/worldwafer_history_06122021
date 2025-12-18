@@ -1,0 +1,1 @@
+ALTER TABLE `required_document_history` ADD `active_status` TINYINT(4) NOT NULL DEFAULT '0' COMMENT '\"0\" => Active, \"1\" => Delete' AFTER `updated_on`;

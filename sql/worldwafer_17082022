@@ -1,0 +1,1 @@
+ALTER TABLE `bu` CHANGE `prev_status` `prev_status` ENUM('0','1','2','3') NULL;

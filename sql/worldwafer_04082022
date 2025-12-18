@@ -1,0 +1,21 @@
+ALTER TABLE `documents_category` ADD `document` VARCHAR(255) NULL AFTER `organization`;
+
+DROP TRIGGER IF EXISTS `DocumentCategoryInsert`;
+DELIMITER ;;
+CREATE TRIGGER `DocumentCategoryInsert` AFTER INSERT ON `documents_category` FOR EACH ROW BEGIN
+INSERT INTO worldwaferdb_history.documents_category_history (documents_category_id, category, description, organization,document, status, created_by, modified_by, created)
+VALUES (NEW.id, NEW.category, NEW.description, NEW.organization,NEW.document, NEW.status, NEW.created_by, NEW.modified_by, now()); 
+  
+END;;
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS `DocumentCategoryUpdate`;
+DELIMITER ;;
+CREATE TRIGGER `DocumentCategoryUpdate` AFTER UPDATE ON `documents_category` FOR EACH ROW BEGIN 
+INSERT INTO worldwaferdb_history.documents_category_history (documents_category_id, category, description, organization,document, status, created_by, modified_by, created) 
+VALUES (NEW.id, NEW.category, NEW.description, NEW.organization,NEW.document, NEW.status, NEW.created_by, NEW.modified_by, now());
+ 
+END;;
+DELIMITER ;
+
+

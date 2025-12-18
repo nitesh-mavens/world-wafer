@@ -1,0 +1,1 @@
+UPDATE `language_settings` SET `lang_eng` = 'Redo Previous Request ID' WHERE `language_settings`.`language_variable` = 'ORDER_FIELD_REDO_REQUEST';

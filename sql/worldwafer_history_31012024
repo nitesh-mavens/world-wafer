@@ -1,0 +1,8 @@
+TRUNCATE TABLE db_update_day_history;
+
+ALTER TABLE `db_update_day_history` CHANGE `days` `db_update_day` DATETIME NULL DEFAULT CURRENT_TIMESTAMP;
+
+ALTER TABLE `db_update_day_history` ADD `is_enabled` TINYINT NOT NULL COMMENT '0=no,1=yes' AFTER `db_update_day`;
+
+ALTER TABLE `db_update_day_history` CHANGE `is_enabled` `is_enabled` TINYINT(4) NULL DEFAULT '1' COMMENT '0=no,1=yes';
+

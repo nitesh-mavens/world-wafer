@@ -1,0 +1,7 @@
+ALTER TABLE `order_history` ADD `is_addentent_outsider` TINYINT NOT NULL DEFAULT '0' COMMENT '0=no,1=yes' AFTER `address_country`;
+
+
+ALTER TABLE `order_history` ADD `outsider_attendent_name` VARCHAR(200) NULL AFTER `is_addentent_outsider`, ADD `outsider_attendent_phone` VARCHAR(200) NULL AFTER `outsider_attendent_name`;
+
+
+ALTER TABLE `order_history` ADD `outsider_shipping_to` TEXT NULL DEFAULT NULL AFTER `outsider_attendent_phone`;

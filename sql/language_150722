@@ -1,0 +1,7 @@
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('RECIPE_FIELD_IS_MULTILAYER', '0', 'Multi Layer', '多層', '', '');
+
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('RECIPE_FIELD_RECIPE_COUNT', '0', 'Recipe Count', 'レシピ数', '', '');

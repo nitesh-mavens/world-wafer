@@ -1,0 +1,18 @@
+DROP TRIGGER IF EXISTS `ordertagInsert`;
+
+DELIMITER ;;
+CREATE TRIGGER `ordertagInsert` AFTER INSERT ON `imec_settings` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.imec_setting_history (imec_setting_id,site_id,cost_per_lot_turn,wafer_count_value, evu_time,process_duration_wafer, lot_turn_tem, created_by,modified_by,modified_at) VALUES (NEW.id,NEW.site_id,NEW.cost_per_lot_turn,NEW.wafer_count_value, NEW.evu_time,NEW.process_duration_wafer, New.lot_turn_tem, NEW.created_by,New.modified_by,NEW.modified_at);
+END;;
+DELIMITER ;
+
+
+
+
+DROP TRIGGER IF EXISTS `ordertagUpdate`;
+DELIMITER ;;
+CREATE  TRIGGER `ordertagUpdate` AFTER UPDATE ON `imec_settings` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.imec_setting_history (imec_setting_id,site_id,cost_per_lot_turn,wafer_count_value, evu_time,process_duration_wafer, lot_turn_tem, created_by,modified_by,modified_at) VALUES (NEW.id,NEW.site_id,NEW.cost_per_lot_turn,NEW.wafer_count_value, NEW.evu_time,NEW.process_duration_wafer, New.lot_turn_tem, NEW.created_by,NEW.modified_by,New.modified_at);
+END;;
+DELIMITER ;
+
+
+

@@ -1,0 +1,2 @@
+ALTER TABLE `bu_history` ADD `deleted_by_import_id` INT NULL AFTER `import_log_id`;
+ALTER TABLE `bu_history` ADD `prev_status` INT NULL AFTER `deleted_by_import_id`;

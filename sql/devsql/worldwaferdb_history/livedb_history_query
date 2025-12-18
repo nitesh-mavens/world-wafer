@@ -1,0 +1,147 @@
+
+
+CREATE TABLE `sw_message_history` (
+  `id` int NOT NULL,
+  `sw_message_id` int NOT NULL,
+  `sender_id` int NOT NULL,
+  `receiver_id` int NOT NULL,
+  `message` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `is_read` tinyint DEFAULT NULL,
+  `status` int NOT NULL DEFAULT '0',
+  `created_on` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_on` datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `sample_id` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+
+ALTER TABLE `sw_message_history`
+  ADD PRIMARY KEY (`id`);
+
+
+
+ALTER TABLE `sw_message_history`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+COMMIT;
+ALTER TABLE `sw_message_history` CHANGE `is_read` `is_read` TINYINT NULL DEFAULT '0';
+
+-- phpMyAdmin SQL Dump
+-- version 5.2.0
+-- https://www.phpmyadmin.net/
+--
+-- Host: localhost
+-- Generation Time: Mar 14, 2023 at 12:53 PM
+-- Server version: 10.4.27-MariaDB
+-- PHP Version: 8.1.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `worldwaferdb_history`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `imec_setting_history`
+--
+DROP TABLE `imec_setting_history`;
+CREATE TABLE `imec_setting_history` (
+  `id` int(11) NOT NULL,
+  `imec_setting_id` int(11) DEFAULT NULL,
+  `site_id` int(11) DEFAULT NULL,
+  `cost_per_lot_turn` varchar(100) DEFAULT NULL,
+  `wafer_count_value` varchar(100) DEFAULT NULL,
+  `evu_time` int(11) DEFAULT NULL,
+  `process_duration_wafer` float DEFAULT NULL,
+  `created_by` int(11) DEFAULT NULL,
+  `modified_by` int(11) DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `modified_at` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+
+--
+-- Indexes for table `imec_setting_history`
+--
+ALTER TABLE `imec_setting_history`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `imec_setting_history`
+--
+ALTER TABLE `imec_setting_history`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+ALTER TABLE `required_document_history` ADD `transport_level` TINYINT NOT NULL DEFAULT '0' AFTER `active_status`;
+ALTER TABLE `imec_setting_history` ADD `lot_turn_tem` VARCHAR(200) NULL DEFAULT NULL AFTER `process_duration_wafer`;
+
+
+
+ALTER TABLE `order_history` ADD `is_addentent_outsider` TINYINT NOT NULL DEFAULT '0' COMMENT '0=no,1=yes' AFTER `address_country`;
+
+
+ALTER TABLE `order_history` ADD `outsider_attendent_name` VARCHAR(200) NULL AFTER `is_addentent_outsider`, ADD `outsider_attendent_phone` VARCHAR(200) NULL AFTER `outsider_attendent_name`;
+
+
+ALTER TABLE `order_history` ADD `outsider_shipping_to` TEXT NULL DEFAULT NULL AFTER `outsider_attendent_phone`;
+
+CREATE TABLE `business_lot_turn_history` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `business_lot_turn_id`  int(11) DEFAULT NULL,
+  `bu_id` int(11) DEFAULT NULL,
+  `date_from` date DEFAULT NULL,
+  `date_to` date DEFAULT NULL,
+  `lot_turn` int(11) DEFAULT NULL,
+  `lot_turn_eur` varchar(200) DEFAULT NULL,
+  `note` text DEFAULT NULL,
+  `status` int(11) NOT NULL DEFAULT 0 COMMENT '"0"=>"active","1"=>"inactive","2"=>"deleted","3"=>"suggested"',
+  `import_log_id` int(11) DEFAULT NULL,
+  `deleted_by_import_id` int(11) DEFAULT NULL,
+  `prev_status` int(11) DEFAULT NULL,
+  `created_by` int(11) DEFAULT NULL,
+  `modified_by` int(11) DEFAULT NULL,
+  `created` datetime DEFAULT NULL,
+  `modified` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+);
+
+
+CREATE TABLE `business_euv_tool_history` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `business_euv_tool_id` int(11) NOT NULL,
+  `bu_id` int(11) DEFAULT NULL,
+  `date_from` datetime DEFAULT NULL,
+  `date_to` datetime DEFAULT NULL,
+  `euv_tool_time_hours` varchar(200) DEFAULT NULL,
+  `euv_tool_time_cost` varchar(200) NOT NULL,
+  `note` text DEFAULT NULL,
+  `status` int(11) DEFAULT NULL COMMENT '"0"=>"active","1"=>"inactive","2"=>"deleted","3"=>"suggested"',
+  `import_log_id` int(11) DEFAULT NULL,
+  `deleted_by_import_id` int(11) DEFAULT NULL,
+  `prev_status` int(11) DEFAULT NULL,
+  `created_by` int(11) NOT NULL,
+  `modified_by` int(11) NOT NULL,
+  `created` datetime DEFAULT current_timestamp(),
+  `modified` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`)
+);
+
+ALTER TABLE `business_euv_tool_history` CHANGE `modified_by` `modified_by` INT(11) NULL DEFAULT NULL;
+

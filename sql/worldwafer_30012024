@@ -1,0 +1,30 @@
+CREATE TABLE `user_order_listing` (
+  `id` int NOT NULL,
+  `user_id` int NOT NULL,
+  `fields` varchar(255) NOT NULL,
+  `created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `created_by` int NOT NULL,
+  `modified` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `modified_by` int DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `user_order_listing`
+--
+ALTER TABLE `user_order_listing`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `user_order_listing`
+--
+ALTER TABLE `user_order_listing`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+COMMIT;

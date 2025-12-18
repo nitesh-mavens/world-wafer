@@ -1,0 +1,1 @@
+ALTER TABLE `required_documents` ADD `transport_level` TINYINT NOT NULL DEFAULT '0' AFTER `active_status`;

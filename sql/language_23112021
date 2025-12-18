@@ -1,0 +1,2 @@
+
+UPDATE `language_settings` SET  `lang_eng` = 'Add Document' , `lang_jap` = 'ドキュメントを追加' WHERE language_variable = 'ORDER_BUTTON_REQUIRED_DOCUMENT';

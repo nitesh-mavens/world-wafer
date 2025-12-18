@@ -1,0 +1,26 @@
+
+CREATE TABLE `order_document_history` (
+  `id` int(11) NOT NULL,
+  `order_document_id` int(11) NOT NULL,
+  `document_name` varchar(100) NOT NULL,
+  `user_role` varchar(100) NOT NULL,
+  `status` int(1) NOT NULL DEFAULT 0 COMMENT '''0'' => ''active'',''2'' => ''deleted''',
+  `order_status` varchar(300) NOT NULL DEFAULT 'pending_wafer_service_approval,process_qualification,generating_quotation,pending_manager_approval,send_wafer,pending_po,pending_start,processing,complete_processing,pending_shipping,shipped,order_received,cancelled_order',
+  `created` timestamp NULL DEFAULT current_timestamp(),
+  `created_by` int(11) NOT NULL,
+  `import_log_id` int(11) DEFAULT NULL,
+  `deleted_by_import_id` int(11) DEFAULT NULL,
+  `prev_status` int(11) DEFAULT NULL,
+  `comments` varchar(100) CHARACTER SET utf8 DEFAULT NULL,
+  `modified` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `modified_by` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+
+ALTER TABLE `order_document_history`
+  ADD PRIMARY KEY (`id`);
+
+
+ALTER TABLE `order_document_history`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+COMMIT;

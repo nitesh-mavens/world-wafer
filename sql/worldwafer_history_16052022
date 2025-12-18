@@ -1,0 +1,1 @@
+ALTER TABLE `cost_calculator_detail_history` ADD `note` VARCHAR(255) DEFAULT NULL AFTER `s25`;

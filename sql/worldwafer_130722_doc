@@ -1,0 +1,1 @@
+ALTER TABLE `order_documents` CHANGE `order_status` `order_status` VARCHAR(300) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT 'pending_wafer_service_approval,process_qualification,generating_quotation,pending_manager_approval,send_wafer,pending_po,pending_start,processing,complete_processing,pending_shipping,shipped,order_received,cancelled_order';

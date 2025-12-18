@@ -1,0 +1,2 @@
+
+UPDATE `language_settings` SET  `lang_eng` = 'Document Name in Orders' , `lang_jap` = '注文のドキュメント名' WHERE language_variable = 'ORDER_DOCUMENTS';

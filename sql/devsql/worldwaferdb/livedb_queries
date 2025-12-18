@@ -1,0 +1,556 @@
+UPDATE `language_settings` SET `lang_eng` = 'Tool Hex ID' WHERE `language_settings`.`language_variable` = 'RECIPE_FIELD_TOOL_HEX_ID';
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'RECIPE_FIELD_TOOL_EUV_TIME', '0', 'EUV Time', 'EUV時間', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-30 17:13:46', NULL);
+UPDATE `language_settings` SET `lang_jap` = 'ツールの 16 進 ID' WHERE  `language_settings`.`language_variable` = 'RECIPE_FIELD_TOOL_HEX_ID';
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'TOOL_FIELD_COST_OPERATION', '0', 'Operation Cost', '運用コスト', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-30 17:13:46', NULL);
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'TOOL_FIELD_LT_COUNT', '0', 'LT Count', 'LTカウント', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-30 17:13:46', NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'BUSINESS_SETTING_LOT_TURN_ADD', '0', 'Add New Lot Turn', '追加', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'BUSINESS_SETTING_EUV_TOOL_ADD', '0', 'Add New Euv Tool', '追加', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'BUSINESS_SETTING_EUV_TOOL_MANAGE', '0', 'Manage Business Euv Tool', 'ビジネス EUV ツールの管理', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'LOT_TURN_BU', '0', 'BU', 'BU', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'LOT_TURN_START_FROM', '0', 'Date range From', '日付範囲 開始日', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'LOT_TURN_END_FROM', '0', 'Date range To', '日付範囲', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'LOT_TURN_LOT_TURN_EUR', '0', 'Lot Turn-EUR rate EUR/LT', 'ロットターン - EURレート EUR/LT', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'BUSINESS_LOT_TURN_NOTES', '0', 'Notes', '注意事項・詳細', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'BUSINESS_LOT_TURN_TITLE_EDIT', '0', 'Edit Business Lot Turn', '事業ロットターンの編集', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'BUSINESS_LOT_TURN_TITLE_ADD', '0', 'Add Business Lot Turn', '事業ロットターン追加', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'LOT_TURN_BUSINESS_NAME', '0', 'BU', 'BU', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'LOT_TURN_LOT_TURN', '0', 'Lot Turn', 'ロットターン', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'BUSINESS_SETTING_LOT_TURN_MANAGE', '0', 'Manage Business Lot Turn', '事業ロットターンの管理', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'BUSINESS_SETTING_LOT_TURN', '0', 'Business Lot Turn', 'ロットターン', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'LISTING_BUSINESS_LOT_TURN', '0', 'Business Lot Turn Listing', '事業ロットターンリスト', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'BUSINESS_SETTING_EVU_TOOL', '0', 'Business EUV Tools', 'ビジネス EUV ツール', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'ADD_BUSINESS_LOT_TURN', '0', 'Add Business New Lot Turn', 'ビジネスの新しいロットターンを追加', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-06 12:51:50', NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'BUSINESS_EVU_TOOL_TITLE_ADD', '0', 'Add Business Evu Tool', 'ビジネス評価ツールを追加', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-06 12:51:50', NULL);
+
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'BUSINESS_EVU_TOOLS_TITLE_EDIT', '0', 'Edit Business EVU Tool', 'ビジネス EVU ツールの編集', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-06 12:51:50', NULL);
+
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'LISTING_BUSINESS_EUV_TOOL', '0', 'Business EUV Tools Listing', 'ビジネスEUVツール一覧', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-06 12:51:50', NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'database_update', '0', 'Database Update', 'データベースの更新', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'cron_database_update_after_days', '0', 'Cron run for database after in days', '数日後にデータベースに対して Cron を実行する', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'testserver_db_update', '0', 'Test server DB update', 'テストサーバーDB更新', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'DB_update_history', '0', 'Database Update History', 'データベース更新履歴', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'IMEC_EVU_TIME', '0', 'Evu Time', 'エヴータイム', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-06 12:51:50', NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'IMEC_PROCESS_DURATION', '0', 'Process Duration for one wafer', 'ウエハー1枚の処理時間', '', '', NULL, NULL, '2021-01-21 05:41:14', '2023-03-06 12:51:50', NULL);
+
+UPDATE `language_settings` SET `lang_eng` = 'EUV time per hour' WHERE `language_settings`.`language_variable` = 'IMEC_EVU_TIME';
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'IMEC_COST_PER_LOTTURN_TEM', '0', 'Cost per lot turn (for wafer count and TEM)', 'ロットあたりのコスト (ウェーハ カウントと TEM の場合)', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'ORDER_IMEC_HISTORY', '0', 'IMEC Recipe History', 'IMEC レシピ履歴', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+UPDATE `language_settings` SET `lang_eng` = 'Tool Hex ID / EVU Time', `lang_jap` = 'ツール Hex ID / EVU 時間' WHERE `language_settings`.`language_variable` = 'RECIPE_FIELD_TOOL_HEX_ID';
+
+UPDATE `language_settings` SET `lang_eng` = 'Tool Hex ID / EUV Time', `lang_jap` = 'ツール Hex ID / EVU 時間' WHERE `language_settings`.`language_variable` = 'RECIPE_FIELD_TOOL_HEX_ID';
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'CAN_CHANGE_ACTIVE_DIRECTORY', '0', ' Update Approver Manager Using AD', 'AD を使用した承認者マネージャーの更新', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SW_DELETED_SAMPLE_REQUESTS', '0', 'Deleted Requests', '削除されたリクエスト', '', '');
+
+
+
+CREATE TABLE `business_lot_turn` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `bu_id` int(11) DEFAULT NULL,
+  `date_from` date DEFAULT NULL,
+  `date_to` date DEFAULT NULL,
+  `lot_turn` int(111) DEFAULT NULL,
+  `lot_turn_eur` varchar(200) DEFAULT NULL,
+  `note` text DEFAULT NULL,
+  `status` int(11) NOT NULL DEFAULT 0 COMMENT '"0"=>"active","1"=>"inactive","2"=>"deleted","3"=>"suggested"',
+  `import_log_id` int(11) DEFAULT NULL,
+  `created_by` int(11) DEFAULT NULL,
+  `modified_by` int(11) DEFAULT NULL,
+  `created` datetime DEFAULT NULL,
+  `modified` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+);
+CREATE TABLE `business_euv_tools` (
+  `id` int(11) NOT NULL,
+  `bu_id` int(11) DEFAULT NULL,
+  `date_from` datetime DEFAULT NULL,
+  `date_to` datetime DEFAULT NULL,
+  `euv_tool_time_hours` varchar(200) DEFAULT NULL,
+  `euv_tool_time_cost` varchar(200) NOT NULL,
+  `note` text DEFAULT NULL,
+  `status` int(11) DEFAULT NULL COMMENT '"0"=>"active","1"=>"inactive","2"=>"deleted","3"=>"suggested"',
+  `import_log_id` int(11) DEFAULT NULL,
+  `created_by` int(11) NOT NULL,
+  `modified_by` int(11) NOT NULL,
+  `created` datetime DEFAULT current_timestamp(),
+  `modified` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `business_euv_tools`
+--
+ALTER TABLE `business_euv_tools`
+  ADD PRIMARY KEY (`id`);
+COMMIT;
+ALTER TABLE `business_euv_tools` ADD `deleted_by_import_id` INT NULL DEFAULT NULL AFTER `import_log_id`;
+ALTER TABLE `business_euv_tools` ADD `prev_status` INT(11) NULL DEFAULT NULL AFTER `deleted_by_import_id`;
+
+ALTER TABLE `business_lot_turn` ADD `deleted_by_import_id` INT(11) NULL DEFAULT NULL AFTER `import_log_id`;
+ALTER TABLE `business_lot_turn` ADD `prev_status` INT(11) NULL DEFAULT NULL AFTER `deleted_by_import_id`;
+
+
+
+DROP TRIGGER IF EXISTS `EVUUPDATE`;
+DELIMITER ;;
+CREATE TRIGGER `EVUUPDATE` AFTER UPDATE ON `business_euv_tools` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.business_euv_tool_history (business_euv_tool_id,bu_id,date_from,date_to,euv_tool_time_hours, euv_tool_time_cost,note,status,created_by, modified_by,import_log_id,deleted_by_import_id, prev_status) VALUES (NEW.id,NEW.bu_id,NEW.date_from, NEW.date_to,NEW.euv_tool_time_hours,NEW.euv_tool_time_cost, NEW.note,NEW.status,NEW.created_by,NEW.modified_by ,NEW.import_log_id,NEW.deleted_by_import_id,NEW.prev_status);
+END;;
+DELIMITER ;
+
+
+
+DROP TRIGGER IF EXISTS `EuvtoolsInsert`;
+DELIMITER ;;
+CREATE TRIGGER `EuvtoolsInsert` AFTER INSERT ON `business_euv_tools` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.business_euv_tool_history (business_euv_tool_id,bu_id,date_from,date_to,euv_tool_time_hours, euv_tool_time_cost,note,status,created_by, modified_by,import_log_id,deleted_by_import_id, prev_status) VALUES (NEW.id,NEW.bu_id,NEW.date_from, NEW.date_to,NEW.euv_tool_time_hours,NEW.euv_tool_time_cost, NEW.note,NEW.status,NEW.created_by,NEW.modified_by ,NEW.import_log_id,NEW.deleted_by_import_id,NEW.prev_status);
+END;;
+DELIMITER ;
+
+
+DROP TRIGGER IF EXISTS `LOTTURNUPDATE`;
+DELIMITER ;;
+CREATE TRIGGER `LOTTURNUPDATE` AFTER UPDATE ON `business_lot_turn` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.business_lot_turn_history (business_lot_turn_id,bu_id,date_from,date_to,lot_turn, lot_turn_eur,note,status,created_by, modified_by,import_log_id,deleted_by_import_id, prev_status) VALUES (NEW.id,NEW.bu_id,NEW.date_from, NEW.date_to,NEW.lot_turn,NEW.lot_turn_eur, NEW.note,NEW.status,NEW.created_by,NEW.modified_by ,NEW.import_log_id,NEW.deleted_by_import_id,NEW.prev_status);
+END;;
+DELIMITER ;
+
+
+
+DROP TRIGGER IF EXISTS `lot_turn_insert`;
+DELIMITER ;;
+CREATE TRIGGER `lot_turn_insert` AFTER INSERT ON `business_lot_turn` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.business_lot_turn_history (business_lot_turn_id,bu_id,date_from,date_to,lot_turn, lot_turn_eur,note,status,created_by, modified_by,import_log_id,deleted_by_import_id, prev_status) VALUES (NEW.id,NEW.bu_id,NEW.date_from, NEW.date_to,NEW.lot_turn,NEW.lot_turn_eur, NEW.note,NEW.status,NEW.created_by,NEW.modified_by ,NEW.import_log_id,NEW.deleted_by_import_id,NEW.prev_status);
+END;;
+DELIMITER ;
+DROP TRIGGER IF EXISTS `ordertagInsert`;
+DELIMITER ;;
+CREATE TRIGGER `ordertagInsert` AFTER INSERT ON `imec_settings` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.imec_setting_history (imec_setting_id,site_id,cost_per_lot_turn,wafer_count_value, created_by,modified_by,modified_at) VALUES (NEW.id,NEW.site_id,NEW.cost_per_lot_turn,NEW.wafer_count_value, NEW.created_by,New.modified_by,NEW.modified_at);
+END;;
+DELIMITER ;
+
+
+DROP TRIGGER IF EXISTS `ordertagUpdate`;
+DELIMITER ;;
+CREATE TRIGGER `ordertagUpdate` AFTER UPDATE ON `imec_settings` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.imec_setting_history (imec_setting_id,site_id,cost_per_lot_turn,wafer_count_value, created_by,modified_by,modified_at) VALUES (NEW.id,NEW.site_id,NEW.cost_per_lot_turn,NEW.wafer_count_value, NEW.created_by,NEW.modified_by,New.modified_at);
+END;;
+DELIMITER ;
+
+UPDATE `language_settings` SET `lang_eng` = 'Cost For One Wafer', `lang_jap` = '1枚のウエハーのコスト' WHERE `language_settings`.`language_variable` = 'WAFER_COUNT_VALUE_LABEL';
+
+-- phpMyAdmin SQL Dump
+-- version 5.2.0
+-- https://www.phpmyadmin.net/
+--
+-- Host: localhost
+-- Generation Time: Mar 14, 2023 at 12:48 PM
+-- Server version: 10.4.27-MariaDB
+-- PHP Version: 8.1.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `worldwaferdb1`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `imec_settings`
+--
+DROP TABLE `imec_settings`;
+
+CREATE TABLE `imec_settings` (
+  `id` int(11) NOT NULL,
+  `site_id` int(11) DEFAULT NULL,
+  `cost_per_lot_turn` varchar(100) DEFAULT NULL,
+  `wafer_count_value` varchar(100) DEFAULT NULL,
+  `evu_time` int(100) DEFAULT NULL,
+  `process_duration_wafer` float DEFAULT NULL,
+  `created_by` int(11) DEFAULT NULL,
+  `modified_by` int(11) DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `modified_at` datetime DEFAULT NULL ON UPDATE current_timestamp()
+);
+
+
+--
+-- Triggers `imec_settings`
+--
+DELIMITER $$
+CREATE TRIGGER `ordertagInsert` AFTER INSERT ON `imec_settings` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.imec_setting_history (imec_setting_id,site_id,cost_per_lot_turn,wafer_count_value,
+evu_time,process_duration_wafer, created_by,modified_by,modified_at) VALUES (NEW.id,NEW.site_id,NEW.cost_per_lot_turn,NEW.wafer_count_value,
+NEW.evu_time,NEW.process_duration_wafer, NEW.created_by,New.modified_by,NEW.modified_at);
+END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `ordertagUpdate` AFTER UPDATE ON `imec_settings` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.imec_setting_history (imec_setting_id,site_id,cost_per_lot_turn,wafer_count_value,
+evu_time,process_duration_wafer,created_by,modified_by,modified_at) VALUES (NEW.id,NEW.site_id,NEW.cost_per_lot_turn,NEW.wafer_count_value,
+NEW.evu_time,NEW.process_duration_wafer,NEW.created_by,NEW.modified_by,New.modified_at);
+END
+$$
+DELIMITER ;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `imec_settings`
+--
+ALTER TABLE `imec_settings`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `imec_settings`
+--
+ALTER TABLE `imec_settings`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+ALTER TABLE `imec_settings` ADD `lot_turn_tem` VARCHAR(200) NULL DEFAULT NULL AFTER `process_duration_wafer`;
+
+DROP TRIGGER IF EXISTS `ordertagInsert`;
+
+DELIMITER ;;
+CREATE TRIGGER `ordertagInsert` AFTER INSERT ON `imec_settings` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.imec_setting_history (imec_setting_id,site_id,cost_per_lot_turn,wafer_count_value, evu_time,process_duration_wafer, lot_turn_tem, created_by,modified_by,modified_at) VALUES (NEW.id,NEW.site_id,NEW.cost_per_lot_turn,NEW.wafer_count_value, NEW.evu_time,NEW.process_duration_wafer, New.lot_turn_tem, NEW.created_by,New.modified_by,NEW.modified_at);
+END;;
+DELIMITER ;
+
+
+
+
+DROP TRIGGER IF EXISTS `ordertagUpdate`;
+DELIMITER ;;
+CREATE  TRIGGER `ordertagUpdate` AFTER UPDATE ON `imec_settings` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.imec_setting_history (imec_setting_id,site_id,cost_per_lot_turn,wafer_count_value, evu_time,process_duration_wafer, lot_turn_tem, created_by,modified_by,modified_at) VALUES (NEW.id,NEW.site_id,NEW.cost_per_lot_turn,NEW.wafer_count_value, NEW.evu_time,NEW.process_duration_wafer, New.lot_turn_tem, NEW.created_by,NEW.modified_by,New.modified_at);
+END;;
+DELIMITER ;
+
+
+DROP TRIGGER IF EXISTS `DepartmentInsert`;
+DELIMITER ;;
+CREATE TRIGGER `DepartmentInsert` AFTER INSERT ON `departments` FOR EACH ROW
+BEGIN
+INSERT INTO worldwaferdb_history.department_history (department_id,name,abbreviated_name,business_unit_id,provider_bu,approver_email_id,approver_user_id,sales_person_email,sales_person_id,ship_person_email,ship_person_id,purchase_person_email,purchase_person_id,ship_to_address,ship_from_address,status,last_order_count,successor_flag,created_by,modified_by,import_log_id,count_change_note,dept_merge_unmerge_id,update_note,show_history,history_note)
+
+VALUES (NEW.id,NEW.name,NEW.abbreviated_name,NEW.business_unit_id,NEW.provider_bu,NEW.approver_email_id,NEW.approver_user_id,NEW.sales_person_email,NEW.sales_person_id,NEW.ship_person_email,NEW.ship_person_id,NEW.purchase_person_email,NEW.purchase_person_id,NEW.ship_to_address,NEW.ship_from_address,NEW.status,NEW.last_order_count,NEW.successor_flag,NEW.created_by,NEW.modified_by,NEW.import_log_id,NEW.count_change_note,NEW.dept_merge_unmerge_id,NEW.update_note,NEW.show_history,NEW.history_note);
+
+END;;
+DELIMITER ;
+
+
+
+DROP TRIGGER IF EXISTS `DepartmentUpdate`;
+DELIMITER ;;
+CREATE TRIGGER `DepartmentUpdate` AFTER UPDATE ON `departments` FOR EACH ROW
+BEGIN
+INSERT INTO worldwaferdb_history.department_history (department_id,name,abbreviated_name,business_unit_id,provider_bu,approver_email_id,approver_user_id,sales_person_email,sales_person_id,ship_person_email,ship_person_id,purchase_person_email,purchase_person_id,ship_to_address,ship_from_address,status,last_order_count,successor_flag,created_by,modified_by,created,import_log_id,count_change_note,dept_merge_unmerge_id,update_note,show_history,history_note)
+
+VALUES (NEW.id,NEW.name,NEW.abbreviated_name,NEW.business_unit_id,NEW.provider_bu,NEW.approver_email_id,NEW.approver_user_id,NEW.sales_person_email,NEW.sales_person_id,NEW.ship_person_email,NEW.ship_person_id,NEW.purchase_person_email,NEW.purchase_person_id,NEW.ship_to_address,NEW.ship_from_address,NEW.status,NEW.last_order_count,NEW.successor_flag,NEW.created_by,NEW.modified_by,now(),NEW.import_log_id,NEW.count_change_note,NEW.dept_merge_unmerge_id,NEW.update_note,NEW.show_history,NEW.history_note);
+
+END;;
+DELIMITER ;
+ALTER TABLE `sw_messages` ADD `updated_by` INT NULL DEFAULT NULL AFTER `updated_on`;
+ALTER TABLE `sw_messages` CHANGE `is_read` `is_read` TINYINT NULL DEFAULT '0';
+DROP TRIGGER IF EXISTS `sw_message_insert`;
+DELIMITER ;;
+CREATE TRIGGER `sw_message_insert` AFTER INSERT ON `sw_messages`
+FOR EACH ROW
+BEGIN
+    INSERT INTO worldwaferdb_history.sw_message_history (
+        sw_message_id,
+        sender_id,
+        receiver_id,
+        message,
+        is_read,
+        status,
+        created_on,
+        updated_on,
+        updated_by,
+        sample_id
+    )
+    VALUES (
+        NEW.id,
+        NEW.sender_id,
+        NEW.receiver_id,
+        NEW.message,
+        NEW.is_read,
+        NEW.status,
+        NEW.created_on,
+        NEW.updated_on,
+        NEW.updated_by,
+        NEW.sample_id
+    );
+END ;;
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS `sw_message_update`;
+DELIMITER ;;
+CREATE TRIGGER `sw_message_update` AFTER UPDATE ON `sw_messages`
+FOR EACH ROW
+BEGIN
+    INSERT INTO worldwaferdb_history.sw_message_history (
+        sw_message_id,
+        sender_id,
+        receiver_id,
+        message,
+        is_read,
+        status,
+        created_on,
+        updated_on,
+        updated_by,
+        sample_id
+    )
+    VALUES (
+        NEW.id,
+        NEW.sender_id,
+        NEW.receiver_id,
+        NEW.message,
+        NEW.is_read,
+        NEW.status,
+        NEW.created_on,
+        NEW.updated_on,
+        NEW.updated_by,
+        NEW.sample_id
+    );
+END ;;
+DELIMITER ;
+ALTER TABLE `orders` CHANGE `type_flag` `type_flag` TINYINT NOT NULL DEFAULT '0' COMMENT '\"0\" => add/edit order, \"1\" => reorder,\'2\' => redo';
+
+DROP TRIGGER `DepartmentInsert`;
+DELIMITER ;;
+CREATE TRIGGER `DepartmentInsert` AFTER INSERT ON `departments` FOR EACH ROW
+BEGIN
+INSERT INTO worldwaferdb_history.department_history (department_id,name,abbreviated_name,business_unit_id,provider_bu,approver_email_id,approver_user_id,sales_person_email,sales_person_id,ship_person_email,ship_person_id,purchase_person_email,purchase_person_id,ship_to_address,ship_from_address,status,last_order_count,successor_flag,created_by,modified_by,import_log_id)
+
+VALUES (NEW.id,NEW.name,NEW.abbreviated_name,NEW.business_unit_id,NEW.provider_bu,NEW.approver_email_id,NEW.approver_user_id,NEW.sales_person_email,NEW.sales_person_id,NEW.ship_person_email,NEW.ship_person_id,NEW.purchase_person_email,NEW.purchase_person_id,NEW.ship_to_address,NEW.ship_from_address,NEW.status,NEW.last_order_count,NEW.successor_flag,NEW.created_by,NEW.modified_by,NEW.import_log_id);
+
+END;;
+DELIMITER ;
+
+
+
+DROP TRIGGER `DepartmentUpdate`;
+DELIMITER ;;
+CREATE TRIGGER `DepartmentUpdate` AFTER UPDATE ON `departments` FOR EACH ROW
+BEGIN
+INSERT INTO worldwaferdb_history.department_history (department_id,name,abbreviated_name,business_unit_id,provider_bu,approver_email_id,approver_user_id,sales_person_email,sales_person_id,ship_person_email,ship_person_id,purchase_person_email,purchase_person_id,ship_to_address,ship_from_address,status,last_order_count,successor_flag,created_by,modified_by,created,import_log_id)
+
+VALUES (NEW.id,NEW.name,NEW.abbreviated_name,NEW.business_unit_id,NEW.provider_bu,NEW.approver_email_id,NEW.approver_user_id,NEW.sales_person_email,NEW.sales_person_id,NEW.ship_person_email,NEW.ship_person_id,NEW.purchase_person_email,NEW.purchase_person_id,NEW.ship_to_address,NEW.ship_from_address,NEW.status,NEW.last_order_count,NEW.successor_flag,NEW.created_by,NEW.modified_by,now(),NEW.import_log_id);
+
+END;;
+DELIMITER ;
+
+
+UPDATE `language_settings` SET `lang_eng` = 'Shipping To' WHERE `language_settings`.`language_variable` = 'ORDER_FIELD_SHIPPING_TO';
+
+UPDATE `language_settings` SET `lang_jap` = 'への配送' WHERE `language_settings`.`language_variable` = 'ORDER_FIELD_SHIPPING_TO';
+
+
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SIDEBAR_MENU_CREATE_ORDER_NEW', '0', 'New Create Order', '新規作成オーダー', '', '');
+
+
+ALTER TABLE `orders` ADD `is_addentent_outsider` TINYINT NOT NULL DEFAULT '0' COMMENT '0=no,1=yes' AFTER `address_country`;
+
+
+ALTER TABLE `orders` ADD `outsider_attendent_name` VARCHAR(200) NULL AFTER `is_addentent_outsider`, ADD `outsider_attendent_phone` VARCHAR(200) NULL AFTER `outsider_attendent_name`;
+
+
+ALTER TABLE `orders` ADD `outsider_shipping_to` TEXT NULL DEFAULT NULL AFTER `outsider_attendent_phone`;
+
+
+ALTER TABLE `business_euv_tools` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `business_euv_tools` CHANGE `modified_by` `modified_by` INT(11) NULL DEFAULT NULL;
+ALTER TABLE `business_euv_tools` CHANGE `status` `status` INT(11) NULL DEFAULT '0' COMMENT '\"0\"=>\"active\",\"1\"=>\"inactive\",\"2\"=>\"deleted\",\"3\"=>\"suggested\"';
+
+CREATE TABLE `tool_tags` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `tool_id` int(11) DEFAULT NULL,
+  `tag_id` int(11) DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `modified_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`)
+);
+
+ALTER TABLE `orders` CHANGE `status` `status` ENUM('cancelled_order','complete_processing','customer_hold','denied_order','draft_order','entered_fab','generating_quotation','order_received','pending_manager_approval','pending_po','pending_shipping','pending_start','pending_wafer_service_approval','processing','process_qualification','send_wafer','shipped','transport_shipping') CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL DEFAULT 'draft_order';
+
+CREATE TABLE `user_order_listing` (
+  `id` int NOT NULL,
+  `user_id` int NOT NULL,
+  `fields` varchar(255) NOT NULL,
+  `created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `created_by` int NOT NULL,
+  `modified` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `modified_by` int DEFAULT NULL
+);
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `user_order_listing`
+--
+ALTER TABLE `user_order_listing`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `user_order_listing`
+--
+ALTER TABLE `user_order_listing`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
+COMMIT;
+
+
+ALTER TABLE `business_euv_tools` CHANGE `id` `id` INT(11) NOT NULL AUTO_INCREMENT;
+UPDATE `language_settings` SET `lang_eng` = 'Redo Previous Request ID' WHERE `language_settings`.`language_variable` = 'ORDER_FIELD_REDO_REQUEST';
+
+
+-- Save Flow Quires  TASK number 195
+CREATE TABLE `upload_flow` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) DEFAULT NULL,
+  `order_id` int(11) DEFAULT NULL,
+  `flow_name` varchar(200) DEFAULT NULL,
+  `file_name` varchar(200) DEFAULT NULL,
+  `status` tinyint(4) NOT NULL DEFAULT 1 COMMENT '1=active,2=deleted',
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `created_by` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+);
+
+
+
+CREATE TABLE `upload_flow_lot_details` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `upload_flow_id` int(11) NOT NULL,
+  `lot_id` varchar(256) NOT NULL,
+  `assigned_lotid` varchar(255) DEFAULT NULL,
+  `es1` int(11) DEFAULT 0,
+  `es2` int(11) DEFAULT 0,
+  `es3` int(11) DEFAULT 0,
+  `es4` int(11) DEFAULT 0,
+  `es5` int(11) DEFAULT 0,
+  `es6` int(11) DEFAULT 0,
+  `es7` int(11) DEFAULT 0,
+  `es8` int(11) DEFAULT 0,
+  `es9` int(11) DEFAULT 0,
+  `es10` int(11) DEFAULT 0,
+  `es11` int(11) DEFAULT 0,
+  `es12` int(11) DEFAULT 0,
+  `es13` int(11) DEFAULT 0,
+  `es14` int(11) DEFAULT 0,
+  `es15` int(11) DEFAULT 0,
+  `es16` int(11) DEFAULT 0,
+  `es17` int(11) DEFAULT 0,
+  `es18` int(11) DEFAULT 0,
+  `es19` int(11) DEFAULT 0,
+  `es20` int(11) DEFAULT 0,
+  `es21` int(11) DEFAULT 0,
+  `es22` int(11) DEFAULT 0,
+  `es23` int(11) DEFAULT 0,
+  `es24` int(11) DEFAULT 0,
+  `es25` int(11) DEFAULT 0,
+  `updated` enum('0','1') DEFAULT '0',
+  PRIMARY KEY (`id`)
+);
+
+
+CREATE TABLE `upload_flow_order_details` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `upload_flow_lot_detail_id` int(11) DEFAULT NULL,
+  `upload_flow_id` int(11) NOT NULL,
+  `order_id` int(11) NOT NULL,
+  `recipe_id` int(11) DEFAULT NULL,
+  `previous_recipe_id` int(11) DEFAULT NULL,
+  `flag` enum('0','1') NOT NULL DEFAULT '0',
+  `order_recipe_type` enum('0','1') NOT NULL DEFAULT '0' COMMENT '''0'' => ''normal_recipe'',''1'' =>''transport_site''',
+  `recipe_child_number` varchar(111) DEFAULT NULL,
+  `order_site_id` int(11) DEFAULT NULL,
+  `site_engineer` int(11) DEFAULT NULL,
+  `order_site_status` tinyint(4) DEFAULT NULL,
+  `dependent_before_after` int(11) NOT NULL DEFAULT 0 COMMENT 'Before-1,After-2',
+  `dependent_id` int(11) NOT NULL DEFAULT 0,
+  `note` mediumtext DEFAULT NULL,
+  `s1` int(11) DEFAULT NULL,
+  `s2` int(11) DEFAULT NULL,
+  `s3` int(11) DEFAULT NULL,
+  `s4` int(11) DEFAULT NULL,
+  `s5` int(11) DEFAULT NULL,
+  `s6` int(11) DEFAULT NULL,
+  `s7` int(11) DEFAULT NULL,
+  `s8` int(11) DEFAULT NULL,
+  `s9` int(11) DEFAULT NULL,
+  `s10` int(11) DEFAULT NULL,
+  `s11` int(11) DEFAULT NULL,
+  `s12` int(11) DEFAULT NULL,
+  `s13` int(11) DEFAULT NULL,
+  `s14` int(11) DEFAULT NULL,
+  `s15` int(11) DEFAULT NULL,
+  `s16` int(11) DEFAULT NULL,
+  `s17` int(11) DEFAULT NULL,
+  `s18` int(11) DEFAULT NULL,
+  `s19` int(11) DEFAULT NULL,
+  `s20` int(11) DEFAULT NULL,
+  `s21` int(11) DEFAULT NULL,
+  `s22` int(11) DEFAULT NULL,
+  `s23` int(11) DEFAULT NULL,
+  `s24` int(11) DEFAULT NULL,
+  `s25` int(11) DEFAULT NULL,
+  `tool_cost` decimal(10,2) DEFAULT 0.00,
+  `imec_euv_time` varchar(255) DEFAULT NULL,
+  `imec_tem` varchar(100) DEFAULT NULL,
+  `imec_process_duration_wafer` float DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `order_site_id` (`order_site_id`)
+);
+-- Save Flow Quires TASK number 195 End

@@ -1,0 +1,1 @@
+ALTER TABLE `required_document_history` ADD `tracking_number` VARCHAR(100) NULL AFTER `status`; 

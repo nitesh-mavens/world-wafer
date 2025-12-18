@@ -1,0 +1,1 @@
+ALTER TABLE `synonym_value_history` ADD `synonym_name` VARCHAR(100) NOT NULL AFTER `synonyms_id`; 

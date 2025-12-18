@@ -1,0 +1,231 @@
+<?php
+
+namespace App\Controller;
+
+use App\Controller\AppController;
+
+/**
+ * Documents Controller
+ *
+ * @property \App\Model\Table\DocumentsTable $Documents
+ *
+ * @method \App\Model\Entity\Document[] paginate($object = null, array $settings = [])
+ */
+class DocumentsController extends AppController {
+
+    /**
+     * Index method
+     *
+     * @return \Cake\Http\Response|void
+     */
+    public $components = array(
+        'Auth' => array(
+            'loginRedirect' => array(
+                'controller' => 'dashboard',
+                'action' => 'index'
+            ),
+            'logoutRedirect' => array(
+                'controller' => 'users',
+                'action' => 'login'
+            ),
+            'loginAction' => array(
+                'controller' => 'users',
+                'action' => 'login'
+            ),
+            'authenticate' => array(
+                'Form' => array(
+                    //'passwordHasher' => 'Blowfish',
+                    'fields' => array('username' => 'email',
+                        'password' => 'password'),
+                    'userModel' => 'Users'
+                )
+            ),
+            'storage' => 'Session'
+        ),
+        'Cookie',
+        'Custom'
+    );
+
+    public function index() {
+        $documents = $this->paginate($this->Documents);
+
+        $this->set(compact('documents'));
+        $this->set('_serialize', ['documents']);
+    }
+
+    /**
+     * View method
+     *
+     * @param string|null $id Document id.
+     * @return \Cake\Http\Response|void
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function view($id = null) {
+        $document = $this->Documents->get($id, [
+            'contain' => []
+        ]);
+
+        $this->set('document', $document);
+        $this->set('_serialize', ['document']);
+    }
+
+    /**
+     * Add method
+     *
+     * @return \Cake\Http\Response|null Redirects on successful add, renders view otherwise.
+     */
+    public function add() {
+        $document = $this->Documents->newEntity();
+
+        if ($this->request->is('post')) {
+            $fileUploaded = 0;
+
+            $document_file = $this->request->data['file'];
+            $allowed = array('png', 'pdf', 'jpg', 'jpeg', 'gif', 'doc', 'docx', 'txt','xls');
+            $filename = $this->request->data['file']['name'];
+            $ext = pathinfo($filename, PATHINFO_EXTENSION);
+            if (!empty($filename)) {
+                if (in_array($ext, $allowed)) {
+                    if ($document_file['error'] == 0) {
+                        $randomString = substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, 20);
+
+                        if (move_uploaded_file($document_file['tmp_name'], WWW_ROOT . 'uploads/documents/' . time() . $randomString . $document_file['name'])) {
+                            $fileUploaded = 1;
+                        }
+                        $this->request->data['document'] = time() . $randomString . $document_file['name'];
+                    } else {
+                        $this->request->data['document'] = '';
+                    }
+                }
+            }
+            $document = $this->Documents->patchEntity($document, $this->request->getData());
+            //$document->created_by = $userid;
+
+            if ($fileUploaded == 1) {
+                if ($this->Documents->save($document)) {
+
+                    $this->Flash->success(__('The document has been saved.'));
+                    return $this->redirect(['action' => 'index']);
+                } else {
+                    $this->Flash->error(__('The document could not be saved. Please, try again.'));
+                }
+            } else {
+                $this->Flash->error(__('The document could not be saved. Please, try again.'));
+            }
+        }
+
+
+        $this->set(compact('document'));
+        $this->set('_serialize', ['document']);
+    }
+
+    /**
+     * Edit method
+     *
+     * @param string|null $id Document id.
+     * @return \Cake\Http\Response|null Redirects on successful edit, renders view otherwise.
+     * @throws \Cake\Network\Exception\NotFoundException When record not found.
+     */
+    public function edit($id = null) {
+        $document = $this->Documents->get($id, [
+            'contain' => []
+        ]);
+        
+        if ($this->request->is(['patch', 'post', 'put'])) {
+
+            /* for uploading section    */
+            $fileUploaded = 0;
+            $document_file = $this->request->data['file'];
+            if ($document_file['name'] == '') {
+                $document->document = $this->request->data['prev_document'];
+            } else {
+                $allowed = array('png', 'pdf', 'jpg', 'jpeg', 'gif', 'doc', 'docx', 'txt','xls');
+                $filename = $this->request->data['file']['name'];
+                $ext = pathinfo($filename, PATHINFO_EXTENSION);
+                if (in_array($ext, $allowed)) {
+                    $randomString = substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, 20);
+                    if (move_uploaded_file($document_file['tmp_name'], WWW_ROOT . 'uploads/documents/' . time() . $randomString . $document_file['name'])) {
+                        $fileUploaded = 1;
+                    }
+                    $document->document = time() . $randomString . $document_file['name'];
+                } else {
+                    $this->Flash->error(__('Extension not allowed. please select valid extension'));
+                    return $this->redirect(['action' => 'edit/' . $id]);
+                }
+            }
+
+            if ($fileUploaded == 1) {
+
+                if ($this->Documents->save($document)) {
+
+                    $this->Flash->success(__('Document has been updated successfully.'));
+
+                    return $this->redirect(['action' => 'index']);
+                } else {
+                    $this->Flash->error(__('Document could not be updated. Please, try again.'));
+                }
+            } else {
+        
+                    $this->Flash->error(__('Document could not be updated. Please, try again.'));
+                }
+        }        
+        
+ 
+        $this->set(compact('document'));
+        $this->set('_serialize', ['document']);
+    }
+    
+     public function download($filename) {
+
+        $filename = WWW_ROOT . 'uploads/documents' . DS . $filename;
+        if (!empty($filename)) {
+            // Specify file path.
+            $path = ''; // '/uplods/'
+            $download_file = $path . $filename;
+
+            // Check file is exists on given path.
+            if (file_exists($download_file)) {
+                // Getting file extension.
+                $extension = explode('.', $filename);
+                $extension = $extension[count($extension) - 1];
+                // For Gecko browsers
+                header('Content-Transfer-Encoding: binary');
+                header('Last-Modified: ' . gmdate('D, d M Y H:i:s', filemtime($path)) . ' GMT');
+                // Supports for download resume
+                header('Accept-Ranges: bytes');
+                // Calculate File size
+                header('Content-Length: ' . filesize($download_file));
+                header('Content-Encoding: none');
+                // Change the mime type if the file is not PDF
+                header('Content-Type: application/' . $extension);
+                // Make the browser display the Save As dialog
+                header('Content-Disposition: attachment; filename=' . $filename);
+                readfile($download_file);
+                exit;
+            } else {
+                $this->Flash->error(__('File does not exists on given path'));
+                return $this->redirect(['action' => 'index']);
+            }
+        }
+    }
+
+    /**
+     * Delete method
+     *
+     * @param string|null $id Document id.
+     * @return \Cake\Http\Response|null Redirects to index.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function delete($id = null) {
+        $this->request->allowMethod(['post', 'delete']);
+        $document = $this->Documents->get($id);
+        if ($this->Documents->delete($document)) {
+            $this->Flash->success(__('The document has been deleted.'));
+        } else {
+            $this->Flash->error(__('The document could not be deleted. Please, try again.'));
+        }
+
+        return $this->redirect(['action' => 'index']);
+    }
+
+}

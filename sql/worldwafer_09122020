@@ -1,0 +1,1 @@
+ALTER TABLE `order_details` ADD `order_recipe_type` ENUM('0','1') NOT NULL DEFAULT '0' COMMENT '\'0\' => \'normal_recipe\',\'1\' =>\'transport_site\'' AFTER `recipe_id`; 

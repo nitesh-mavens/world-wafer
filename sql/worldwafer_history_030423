@@ -1,0 +1,4 @@
+ALTER TABLE `order_history` ADD `lot_turn_value` VARCHAR(100) NULL DEFAULT NULL AFTER `order_flag`;
+ALTER TABLE `order_history` ADD `wafer_count_value` INT(11) NULL DEFAULT NULL AFTER `lot_turn_value`;
+ALTER TABLE `order_history` ADD `euv_time` VARCHAR(100) NULL DEFAULT NULL AFTER `wafer_count_value`;
+

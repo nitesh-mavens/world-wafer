@@ -1,0 +1,2 @@
+UPDATE `language_settings` SET `lang_eng` = 'Tool Hex ID / EUV Time', `lang_jap` = 'ツール Hex ID / EVU 時間' WHERE `language_settings`.`language_variable` = 'RECIPE_FIELD_TOOL_HEX_ID';
+

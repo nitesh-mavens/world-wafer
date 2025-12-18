@@ -1,0 +1,17 @@
+UPDATE `cost_calculator_details` SET `recipe_id` = '5525' WHERE `cost_calculator_details`.`id` = 969;
+UPDATE `cost_calculator_details` SET `recipe_id` = '7252' WHERE `cost_calculator_details`.`id` = 938;
+UPDATE `cost_calculator_details` SET `recipe_id` = '6016' WHERE `cost_calculator_details`.`id` = 939;
+UPDATE `cost_calculator_details` SET `recipe_id` = '7252' WHERE `cost_calculator_details`.`id` = 950;
+UPDATE `cost_calculator_details` SET `recipe_id` = '6016' WHERE `cost_calculator_details`.`id` = 951;
+UPDATE `cost_calculator_details` SET `recipe_id` = '7187' WHERE `cost_calculator_details`.`id` = 962;
+UPDATE `cost_calculator_details` SET `recipe_id` = '6654' WHERE `cost_calculator_details`.`id` = 941;
+UPDATE `cost_calculator_details` SET `recipe_id` = '5958' WHERE `cost_calculator_details`.`id` = 963;
+UPDATE `cost_calculator_details` SET `recipe_id` = '5746' WHERE `cost_calculator_details`.`id` = 943;
+UPDATE `cost_calculator_details` SET `recipe_id` = '5821' WHERE `cost_calculator_details`.`id` = 944;
+UPDATE `cost_calculator_details` SET `recipe_id` = '5525' WHERE `cost_calculator_details`.`id` = 945;
+UPDATE `cost_calculator_details` SET `recipe_id` = '5746' WHERE `cost_calculator_details`.`id` = 955;
+UPDATE `cost_calculator_details` SET `recipe_id` = '5525' WHERE `cost_calculator_details`.`id` = 957;
+UPDATE `cost_calculator_details` SET `recipe_id` = '5821' WHERE `cost_calculator_details`.`id` = 956;
+UPDATE `cost_calculator_details` SET `recipe_id` = '5746' WHERE `cost_calculator_details`.`id` = 967;
+UPDATE `cost_calculator_details` SET `recipe_id` = '5820' WHERE `cost_calculator_details`.`id` = 968;
+UPDATE `cost_calculator_details` SET `recipe_id` = '7186' WHERE `cost_calculator_details`.`id` = 936;

@@ -1,0 +1,3 @@
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('ADD_DOCUMENT_NAME', '0', 'Add Document Name', 'ドキュメント名を追加', '', '');

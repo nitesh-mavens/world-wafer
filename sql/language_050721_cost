@@ -1,0 +1,1 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Estimate Name' , `lang_jap` = '名前の見積もり' WHERE language_variable = 'COST_CALCULATOR_TITLE';

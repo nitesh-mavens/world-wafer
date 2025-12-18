@@ -1,0 +1,1 @@
+ALTER TABLE `order_history` ADD `current_orders` VARCHAR(255) NULL DEFAULT NULL AFTER `dept_code`; 

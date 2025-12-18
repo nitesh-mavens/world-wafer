@@ -1,0 +1,6 @@
+ALTER TABLE user_history
+ADD COLUMN changed_manually TINYINT DEFAULT 0 AFTER can_change_active_directory;
+
+
+ALTER TABLE user_history
+ADD COLUMN changed_manually_date DATE DEFAULT NULL AFTER changed_manually;

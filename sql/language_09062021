@@ -1,0 +1,12 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Add Synonym Process Parameter Value' , `lang_jap` = 'シノニム プロセス パラメータ値の追加' WHERE language_variable = 'SIDEBAR_MENU_PROCESS_PARAMETER_VALUES_SYNONYMS_ADD';
+
+
+UPDATE `language_settings` SET  `lang_eng` = 'Manage Synonyms Process Parameter Values' , `lang_jap` = 'シノニム プロセス パラメータ値の管理' WHERE language_variable = 'SIDEBAR_MENU_PROCESS_PARAMETER_VALUES_SYNONYMS_MANAGE';
+
+
+UPDATE `language_settings` SET  `lang_eng` = 'Synonyms Process Parameter Value' , `lang_jap` = 'シノニム プロセス パラメータ値' WHERE language_variable = 'SIDEBAR_MENU_PARAMETER_VALUES_SYNONYMS';
+
+
+UPDATE `language_settings` SET  `lang_eng` = 'Save Estimate' , `lang_jap` = '見積もりを保存' WHERE language_variable = 'SAVE_COST_BUTTON';
+
+

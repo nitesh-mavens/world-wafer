@@ -1,0 +1,25 @@
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'SIDEBAR_MENU_TAGS', '0', 'Tags', 'タグ', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'SIDEBAR_MENU_TAGS_ADD', '0', 'Tags', 'タグ追加', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'SIDEBAR_MENU_TAGS_MANAGE', '0', 'Tags Manage', 'タグ管理', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'TAG_FIELD_DESCRIPTION', '0', 'Description', '説明', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'ADD_TAG_BUTTON', '0', 'Add', '追加', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'TAGS_LISTING', '0', 'Tags Listing', 'タグリスト', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'TAGS_CREATE_TITLE', '0', 'Add Tags', 'タグを追加する', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'TAG_NAME_FIELD_TYPE', '0', 'Tag Name', 'タグ名', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'UPDATE_TAG_BUTTON', '0', 'Update', 'アップデート', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'TAG_NAME', '0', 'Tag Name', 'タグ名', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'EDIT_TAG_NAME', '0', 'Edit Tag', 'タグを編集', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+UPDATE `language_settings` SET `lang_eng` = 'Manage Tags' , `lang_jap` = 'タグの管理' WHERE `language_settings`.`language_variable` = 'SIDEBAR_MENU_TAGS_MANAGE';
+

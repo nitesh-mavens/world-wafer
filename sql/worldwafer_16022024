@@ -1,0 +1,40 @@
+
+DROP TABLE IF EXISTS `db_update_days`;
+
+CREATE TABLE `db_update_days` (
+  `id` int(11) NOT NULL,
+  `db_update_date` date DEFAULT NULL,
+  `is_enabled` tinyint(4) NOT NULL DEFAULT 1 COMMENT '0=no,1=yes',
+  `created` datetime DEFAULT current_timestamp(),
+  `modified` datetime NOT NULL DEFAULT current_timestamp(),
+  `modified_by` int(11) DEFAULT NULL
+);
+
+
+DELIMITER $$
+CREATE TRIGGER `testserver_update_days` AFTER INSERT ON `db_update_days` FOR EACH ROW BEGIN
+INSERT INTO worldwaferdb_history.db_update_day_history
+(db_update_days_id,db_update_date,is_enabled,created,modified,modified_by)
+ VALUES (NEW.id,NEW.db_update_date,NEW.is_enabled,now(),now(),New.modified_by);
+END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `testserver_update_days_update` AFTER UPDATE ON `db_update_days` FOR EACH ROW BEGIN
+
+INSERT INTO worldwaferdb_history.db_update_day_history
+(db_update_days_id,db_update_date,created,modified,modified_by) VALUES
+(NEW.id,NEW.db_update_date,now(),now(),New.modified_by);
+END
+$$
+DELIMITER ;
+
+
+ALTER TABLE `db_update_days`
+  ADD PRIMARY KEY (`id`);
+
+
+ALTER TABLE `db_update_days`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+COMMIT;
+

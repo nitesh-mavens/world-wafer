@@ -1,0 +1,3 @@
+UPDATE `language_settings` SET `lang_eng` = 'Shipping To' WHERE `language_settings`.`language_variable` = 'ORDER_FIELD_SHIPPING_TO';
+
+UPDATE `language_settings` SET `lang_jap` = 'への配送' WHERE `language_settings`.`language_variable` = 'ORDER_FIELD_SHIPPING_TO';

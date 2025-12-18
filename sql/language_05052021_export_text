@@ -1,0 +1,7 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Cancelled Order (Export)' , `lang_jap` = 'キャンセルされた注文（エクスポート）' WHERE language_variable = 'ORDER_MANAGE_TITLE_CANCELLED_EXPORT';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Completed Order (Export)' , `lang_jap` = '完了した注文（エクスポート）' WHERE language_variable = 'ORDER_MANAGE_TITLE_COMPLETED_EXPORT';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Processing Order (Export)' , `lang_jap` = '注文の処理（エクスポート）' WHERE language_variable = 'ORDER_MANAGE_TITLE_PROCESSING_EXPORT';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Pending Order (Export)' , `lang_jap` = '保留中の注文（エクスポート）' WHERE language_variable = 'ORDER_MANAGE_TITLE_PENDING_EXPORT';

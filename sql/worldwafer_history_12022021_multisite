@@ -1,0 +1,9 @@
+ALTER TABLE `order_history`
+ADD `is_transport_order` tinyint(4) NOT NULL DEFAULT '0' AFTER `site_id`;
+
+ALTER TABLE `order_history`
+ADD `current_site_id` tinyint NULL DEFAULT '0' AFTER `status`,
+ADD `status_of_current_site_id` varchar(255) COLLATE 'utf8_general_ci' NULL AFTER `current_site_id`,
+ADD `transport_level` tinyint NULL DEFAULT '0' AFTER `status_of_current_site_id`;
+ALTER TABLE `order_history`
+CHANGE `status` `status` enum('draft_order','pending_manager_approval','pending_wafer_service_approval','generating_quotation','pending_po','pending_start','entered_fab','send_wafer','processing','complete_processing','pending_shipping','shipped','order_received','denied_order','cancelled_order','transport_shipping') COLLATE 'utf8_general_ci' NOT NULL DEFAULT 'draft_order' AFTER `route`;

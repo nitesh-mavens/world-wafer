@@ -1,0 +1,1 @@
+UPDATE `orders` SET `status` = 'pending_wafer_service_approval' WHERE `orders`.`status` = 'draft_order';

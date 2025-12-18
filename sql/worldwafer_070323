@@ -1,0 +1,16 @@
+CREATE TABLE `business_lot_turn` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `bu_id` int(11) DEFAULT NULL,
+  `date_from` date DEFAULT NULL,
+  `date_to` date DEFAULT NULL,
+  `lot_turn` int(111) DEFAULT NULL,
+  `lot_turn_eur` varchar(200) DEFAULT NULL,
+  `note` text DEFAULT NULL,
+  `status` int(11) NOT NULL DEFAULT 0 COMMENT '"0"=>"active","1"=>"inactive","2"=>"deleted","3"=>"suggested"',
+  `import_log_id` int(11) DEFAULT NULL,
+  `created_by` int(11) DEFAULT NULL,
+  `modified_by` int(11) DEFAULT NULL,
+  `created` datetime DEFAULT NULL,
+  `modified` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+);

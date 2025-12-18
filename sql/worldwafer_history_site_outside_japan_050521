@@ -1,0 +1,5 @@
+ALTER TABLE `site_history` ADD `is_outside_japan_shipping` ENUM('0','1') NOT NULL DEFAULT "1" COMMENT '0 not allowed, 1 Allowed' AFTER `country`;
+
+
+
+

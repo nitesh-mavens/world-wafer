@@ -1,0 +1,2 @@
+INSERT INTO `order_transport_status` (`id`, `status_for_site`, `status`, `status_name`, `sequence`) VALUES (NULL, '0', 'cancelled_order', 'Cancelled Order', '4');
+UPDATE `order_transport_status` SET `sequence` = '5' WHERE `order_transport_status`.`id` = 4;

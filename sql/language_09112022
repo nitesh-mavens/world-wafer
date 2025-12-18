@@ -1,0 +1,1 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Order Status Graph' , `lang_jap` = '注文状況グラフ' WHERE language_variable = 'ORDERS_STATUS_GRAPH';

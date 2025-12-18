@@ -1,0 +1,23 @@
+
+DROP TABLE IF EXISTS `db_update_day_history`;
+
+CREATE TABLE `db_update_day_history` (
+  `id` int(11) NOT NULL,
+  `db_update_days_id` varchar(100) DEFAULT NULL,
+  `db_update_date` date DEFAULT NULL,
+  `is_enabled` tinyint(4) DEFAULT 1 COMMENT '0=no,1=yes',
+  `created` datetime DEFAULT current_timestamp(),
+  `modified` datetime NOT NULL DEFAULT current_timestamp(),
+  `modified_by` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+
+
+
+ALTER TABLE `db_update_day_history`
+  ADD PRIMARY KEY (`id`);
+
+ALTER TABLE `db_update_day_history`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+
+

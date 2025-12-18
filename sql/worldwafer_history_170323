@@ -1,0 +1,1 @@
+ALTER TABLE `order_history` ADD `is_redo` TINYINT NOT NULL DEFAULT '0' AFTER `redo_request_id`;

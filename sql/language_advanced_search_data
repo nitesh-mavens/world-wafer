@@ -1,0 +1,8 @@
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('ORDERS_LISTING_SAVE_SEARCH_BUTTON', '0', 'Save Search', '検索を保存', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('ADVANCE_SEARCH_LISTING', '0', 'Advanced Search Listing', '高度な検索リスト', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('ORDERS_SEARCH_HISTORY_BUTTON', '0', 'Search History', '検索履歴', '', '');

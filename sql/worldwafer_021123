@@ -1,0 +1,12 @@
+
+CREATE TABLE `tool_tags` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `tool_id` int(11) DEFAULT NULL,
+  `tag_id` int(11) DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `modified_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`)
+);
+
+ALTER TABLE `orders` CHANGE `status` `status` ENUM('cancelled_order','complete_processing','customer_hold','denied_order','draft_order','entered_fab','generating_quotation','order_received','pending_manager_approval','pending_po','pending_shipping','pending_start','pending_wafer_service_approval','processing','process_qualification','send_wafer','shipped','transport_shipping') CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci NOT NULL DEFAULT 'draft_order';
+

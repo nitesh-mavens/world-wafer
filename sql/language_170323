@@ -1,0 +1,1 @@
+UPDATE `language_settings` SET `lang_eng` = 'EUV time per hour' WHERE `language_settings`.`language_variable` = 'IMEC_EVU_TIME';

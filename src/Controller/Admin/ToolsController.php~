@@ -1,0 +1,178 @@
+<?php
+namespace App\Controller;
+use Cake\ORM\TableRegistry;
+use App\Controller\AppController;
+
+/**
+ * Tools Controller
+ *
+ * @property \App\Model\Table\ToolsTable $Tools
+ *
+ * @method \App\Model\Entity\Tool[] paginate($object = null, array $settings = [])
+ */
+class ToolsController extends AppController
+{
+
+    public $components = array(
+        'Auth' => array(
+            'loginRedirect' => array(
+                'controller' => 'dashboard',
+                'action' => 'index'
+            ),
+            'logoutRedirect' => array(
+                'controller' => 'users',
+                'action' => 'login'
+            ),
+            'loginAction' => array(
+                'controller' => 'users',
+                'action' => 'login'
+            ),
+            'authenticate' => array(
+                'Form' => array(
+                    //'passwordHasher' => 'Blowfish',
+                    'fields' => array('username' => 'email',
+                        'password' => 'password'),
+                    'userModel' => 'Users'
+                )
+            ),
+            'storage' => 'Session'
+        ),
+        'Cookie',
+        'Custom'
+    );
+
+    /**
+     * Index method
+     *
+     * @return \Cake\Http\Response|void
+     */
+    
+    public function index()
+    {
+        $this->paginate = [
+            'limit'  => 10,
+            'contain' => ['ProcessType', 'BusinessUnits']
+        ];
+        $tools = $this->paginate($this->Tools);
+
+        $this->set(compact('tools'));
+        $this->set('_serialize', ['tools']);
+    }
+
+    /**
+     * View method
+     *
+     * @param string|null $id Tool id.
+     * @return \Cake\Http\Response|void
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function view($id = null)
+    {
+        $tool = $this->Tools->get($id, [
+            'contain' => ['ProcessType', 'BusinessUnits']
+        ]);
+
+        $this->set('tool', $tool);
+        $this->set('_serialize', ['tool']);
+    }
+
+    /**
+     * Add method
+     *
+     * @return \Cake\Http\Response|null Redirects on successful add, renders view otherwise.
+     */
+    public function add()
+    {
+        $tool = $this->Tools->newEntity();
+        $userid = $this->Auth->user('id');
+        if ($this->request->is('post')) {
+            $tool = $this->Tools->patchEntity($tool, $this->request->getData());
+            $tool->created_by = $userid;
+            $inserted_tool = $this->Tools->save($tool);
+            if ($inserted_tool->id) {
+                 $equi_tools = $this->request->data['equivalent_tools'];
+                 $this->loadModel('ToolEquivalentIds');
+                 $equivalent_types = $this->ToolEquivalentIds->find('all');
+          
+                 foreach ($equi_tools as $tools)
+                 {
+                     $tool_equ = $this->ToolEquivalentIds->newEntity();
+                     $tool_equivalent_add = $this->ToolEquivalentIds->patchEntity($tool_equ, $this->request->getData());
+                     $tool_equivalent_add->tools_id = $inserted_tool->id;
+                     $tool_equivalent_add->tools_equivalent_id = $tools;
+                     $tool_equivalent_add->created_by = $userid;
+                     //debug($tool_equivalent_add); die;
+
+
+                        $this->ToolEquivalentIds->save($tool_equivalent_add);
+                 }
+                 pr($equivalent_types->hydrate(false)->toArray()); die;
+                $this->Flash->success(__('The tool has been saved.'));
+
+                return $this->redirect(['action' => 'index']);
+            }
+            $this->Flash->error(__('The tool could not be saved. Please, try again.'));
+        }
+        //$processTypes = $this->Tools->ProcessType->find('list', ['limit' => 200]);
+        $ptypes = $this->Tools->ProcessType->find('all'); // Get all roles realted to users.
+        $processTypes = array();
+        foreach ($ptypes as $key => $value) {
+            $processTypes[$value['id']] = $value['process_type'];
+        }
+        $tools = $this->Tools->find('all');
+        $equi_tools = array();
+        foreach ($tools as $key => $value) {
+            $equi_tools[$value['id']] = $value['tool_name'];
+        }
+        $businessUnits = $this->Tools->BusinessUnits->find('list', ['limit' => 200]);
+        $this->set(compact('tool','equi_tools','processTypes', 'businessUnits'));
+        $this->set('_serialize', ['tool']);
+    }
+
+    /**
+     * Edit method
+     *
+     * @param string|null $id Tool id.
+     * @return \Cake\Http\Response|null Redirects on successful edit, renders view otherwise.
+     * @throws \Cake\Network\Exception\NotFoundException When record not found.
+     */
+    public function edit($id = null)
+    {
+        $tool = $this->Tools->get($id, [
+            'contain' => []
+        ]);
+        if ($this->request->is(['patch', 'post', 'put'])) {
+            $tool = $this->Tools->patchEntity($tool, $this->request->getData());
+            if ($this->Tools->save($tool)) {
+                $this->Flash->success(__('The tool has been saved.'));
+
+                return $this->redirect(['action' => 'index']);
+            }
+            $this->Flash->error(__('The tool could not be saved. Please, try again.'));
+        }
+        $processTypes = $this->Tools->ProcessType->find('list', ['limit' => 200]);
+        $businessUnits = $this->Tools->BusinessUnits->find('list', ['limit' => 200]);
+        $this->set(compact('tool', 'processTypes', 'businessUnits'));
+        $this->set('_serialize', ['tool']);
+    }
+
+    /**
+     * Delete method
+     *
+     * @param string|null $id Tool id.
+     * @return \Cake\Http\Response|null Redirects to index.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function delete($id = null)
+    {
+        $this->request->allowMethod(['post', 'delete']);
+        $tool = $this->Tools->get($id);
+        if ($this->Tools->delete($tool)) {
+            $this->Flash->success(__('The tool has been deleted.'));
+        } else {
+            $this->Flash->error(__('The tool could not be deleted. Please, try again.'));
+        }
+
+        return $this->redirect(['action' => 'index']);
+    }
+}

@@ -1,0 +1,6 @@
+ALTER TABLE users
+ADD COLUMN org_changed_manually TINYINT DEFAULT 0 AFTER can_change_active_directory;
+
+
+ALTER TABLE users
+ADD COLUMN org_changed_manually_date DATE DEFAULT NULL AFTER org_changed_manually;

@@ -1,0 +1,1 @@
+ALTER TABLE `orders` ADD `wafer_count_value` INT(11) NULL DEFAULT NULL AFTER `lot_turn_value`;

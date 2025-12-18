@@ -1,0 +1,1 @@
+ALTER TABLE `import_logs` ADD `comments` VARCHAR(255) NULL AFTER `status`;

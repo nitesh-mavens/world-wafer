@@ -1,0 +1,1 @@
+ALTER TABLE `documents_category_history` ADD `document` VARCHAR(255) NULL AFTER `organization`;

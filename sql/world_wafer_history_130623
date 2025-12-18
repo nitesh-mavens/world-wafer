@@ -1,0 +1,15 @@
+CREATE TABLE `db_update_day_history` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `db_update_days_id` varchar(100) DEFAULT NULL,
+  `days` varchar(100) DEFAULT NULL,
+  `created` datetime DEFAULT current_timestamp(),
+  `modified` datetime NOT NULL DEFAULT current_timestamp(),
+  `modified_by` int(11) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) 
+
+CREATE TABLE `testserver_db_history` (
+  `id` int(11) NOT NULL,
+  `created` datetime NOT NULL DEFAULT current_timestamp()
+)
+

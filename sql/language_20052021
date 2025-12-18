@@ -1,0 +1,5 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Project Number or WBS or (None)' , `lang_jap` = 'プロジェクト番号またはWBSまたは（なし）' , `help_eng` = 'Input "Project Number" or "WBS" for expense.  If you are TEL, please input "原価センタ"' , `help_japp` = '費用は「プロジェクト番号」または「WBS」と入力してください。 TELの方は「原価記入」を入力してください' WHERE language_variable = 'PROJECT_NUMBER';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Department Code (原価センタ)' , `lang_jap` = '部門コード' WHERE language_variable = 'ORDER_FIELD_DEPT_CODE';
+
+

@@ -1,0 +1,8 @@
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('BONDING_RECIPES_EXPORT', '0', 'Bonding Recipes Export', 'ボンディングレシピのエクスポート', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('GRINDING_RECIPES_EXPORT', '0', 'Grinding Recipes Export', '粉砕レシピのエクスポート', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('LOGISTICS_RECIPES_EXPORT', '0', 'Logistics Recipes Export', 'ロジスティクスレシピのエクスポート', '', '');

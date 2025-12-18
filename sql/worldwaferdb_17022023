@@ -1,0 +1,1 @@
+ALTER TABLE `order_details` ADD `site_engineer` INT NULL DEFAULT NULL AFTER `order_site_id`;

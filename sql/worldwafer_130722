@@ -1,0 +1,26 @@
+ALTER TABLE `order_documents` ADD `order_status` VARCHAR(300) NOT NULL DEFAULT 'pending_wafer_service_approval,process_qualification,generating_quotation,pending_manager_approval,send_wafer,pending_po,pending_start,processing,complete_processing,pending_shipping,shipped,order_received,cancelled_order' AFTER `status`;
+
+ALTER TABLE `order_documents` ADD `import_log_id` INT NULL DEFAULT NULL AFTER `created_by`;
+ALTER TABLE `order_documents` ADD `deleted_by_import_id` INT NULL AFTER `import_log_id`;
+ALTER TABLE `order_documents` ADD `prev_status` INT NULL AFTER `deleted_by_import_id`;
+ALTER TABLE `order_documents` ADD `comments` VARCHAR(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL AFTER `prev_status`;
+
+
+DELIMITER $$
+
+CREATE TRIGGER `OrderDocumentsInsert` AFTER INSERT ON `order_documents` FOR EACH ROW BEGIN
+ INSERT INTO worldwaferdb_history.order_document_history (order_document_id,document_name,user_role,status,order_status,created,created_by, import_log_id,deleted_by_import_id,prev_status,comments,modified,modified_by) 
+ VALUES
+(NEW.id,NEW.document_name,NEW.user_role,NEW.status,NEW.order_status,now(),NEW.created_by,NEW.import_log_id,NEW.deleted_by_import_id,NEW.prev_status,NEW.comments,now(),NEW.modified_by);
+END
+$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE TRIGGER `OrderDocumentsUpdate` AFTER UPDATE ON `order_documents` FOR EACH ROW BEGIN 
+INSERT INTO worldwaferdb_history.order_document_history (order_document_id,document_name,user_role,status,order_status,created,created_by, import_log_id,deleted_by_import_id,prev_status,comments,modified,modified_by)
+ VALUES (NEW.id,NEW.document_name,NEW.user_role,NEW.status,NEW.order_status,now(),NEW.created_by,NEW.import_log_id,NEW.deleted_by_import_id,NEW.prev_status,NEW.comments,now(),NEW.modified_by);
+
+END
+$$
+DELIMITER ;

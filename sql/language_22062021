@@ -1,0 +1,3 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Cost Estimate' , `lang_jap` = '原価見積もり' WHERE language_variable = 'COST_CALCULATOR_ADD';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Cost Estimate' , `lang_jap` = '原価見積もり' WHERE language_variable = 'SIDEBAR_MENU_COST_CALCULATOR_ADD';

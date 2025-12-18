@@ -1,0 +1,3 @@
+ALTER TABLE synonym_history ADD `process_type_id` INT(11) NOT NULL AFTER `name`;
+ALTER TABLE synonym_history ADD `parameter_id` INT(11) NOT NULL AFTER `process_type_id`;
+ALTER TABLE synonym_value_history ADD `process_type_id` INT(11) NOT NULL AFTER `synonyms_id`;

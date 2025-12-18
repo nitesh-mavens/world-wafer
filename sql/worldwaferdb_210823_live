@@ -1,0 +1,15 @@
+
+
+
+ALTER TABLE `orders` ADD `wafer_count_value` INT(11) NULL DEFAULT NULL AFTER `lot_turn_value`;
+
+ALTER TABLE `orders` ADD `euv_time` VARCHAR(100) NULL DEFAULT NULL AFTER `wafer_count_value`;
+ALTER TABLE `orders` ADD `imec_lot_turn_tem` VARCHAR(100) NULL DEFAULT NULL AFTER `wafer_count_value`;
+ALTER TABLE `orders` ADD `imec_recipe_file` VARCHAR(100) NULL DEFAULT NULL AFTER `lot_turn_value`;
+ALTER TABLE `orders` ADD `imec_recipe_file_real_name` VARCHAR(100) NULL DEFAULT NULL AFTER `imec_recipe_file`;
+
+
+ALTER TABLE `order_details` ADD `euv_time` VARCHAR(255) NULL DEFAULT NULL AFTER `tool_cost`;
+ALTER TABLE `order_details` CHANGE `euv_time` `imec_euv_time` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL;
+ALTER TABLE `order_details` ADD `imec_process_duration_wafer` FLOAT NULL DEFAULT NULL AFTER `imec_euv_time`;
+ALTER TABLE `order_details` ADD `imec_tem` VARCHAR(100) NULL DEFAULT NULL AFTER `imec_euv_time`;

@@ -1,0 +1,41 @@
+
+DROP TABLE IF EXISTS `monthly_report_manage`;
+CREATE TABLE `monthly_report_manage` (
+  `id` int(11) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `auto_send_email` enum('0','1') NOT NULL DEFAULT '1' COMMENT '"0"=>"off","1"=>"on"',
+  `date` int(2) NOT NULL DEFAULT '1',
+  `created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `created_by` int(11) NOT NULL,
+  `modified` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `modified_by` int(11) DEFAULT NULL,
+  `report_type` enum('0','1') NOT NULL DEFAULT '0' COMMENT '''0'' => ''bill-back'',''1'' =>''PO'''
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `monthly_report_manage`
+--
+
+INSERT INTO `monthly_report_manage` (`id`, `email`, `auto_send_email`, `date`, `created`, `created_by`, `modified`, `modified_by`, `report_type`) VALUES
+(1, 'kanako.suzuki@tel.com,mamoru.iwabuchi@tel.com,hisatugu.sato@tel.com,manabu.oikawa@tel.com,masako.fujii@tel.com,namiko.sato@tel.com,michiyo.hidaka@tel.com,chieko.kogamori@tel.com', '1', 7, '2020-06-03 23:40:50', 0, '2020-12-07 11:06:05', 222, '0'),
+(2, 'kanako.suzuki@tel.com,mamoru.iwabuchi@tel.com,hisatugu.sato@tel.com,manabu.oikawa@tel.com,masako.fujii@tel.com,namiko.sato@tel.com,michiyo.hidaka@tel.com,chieko.kogamori@tel.com', '1', 7, '2020-12-07 12:01:22', 0, '2020-12-07 11:06:23', 222, '1');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `monthly_report_manage`
+--
+ALTER TABLE `monthly_report_manage`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `monthly_report_manage`
+--
+ALTER TABLE `monthly_report_manage`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;

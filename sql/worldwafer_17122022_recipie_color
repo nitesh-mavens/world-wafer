@@ -1,0 +1,3 @@
+ALTER TABLE `order_details` ADD `recipe_child_number` VARCHAR(111) NULL DEFAULT NULL AFTER `order_recipe_type`;
+ALTER TABLE `recipes` ADD `operation_number` VARCHAR(200) NULL DEFAULT NULL AFTER `operation_name`;
+

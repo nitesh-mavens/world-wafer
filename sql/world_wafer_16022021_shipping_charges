@@ -1,0 +1,30 @@
+ALTER TABLE `shipping_charges`
+ADD `import_log_id` int NULL;
+
+DROP TRIGGER `ShippingChargeInsert`;
+DELIMITER ;;
+CREATE TRIGGER `ShippingChargeInsert` AFTER INSERT ON `shipping_charges` FOR EACH ROW
+BEGIN
+INSERT INTO worldwaferdb_history.shipping_charge_history (shipping_charge_id, charge, organization, status, created_by, created,import_log_id)
+
+VALUES (NEW.id, NEW.charge, NEW.organization, NEW.status, NEW.created_by, now(), NEW.import_log_id);
+
+END;;
+DELIMITER ;
+
+
+
+
+DROP TRIGGER `ShippingChargeUpdate`;
+DELIMITER ;;
+CREATE TRIGGER `ShippingChargeUpdate` AFTER UPDATE ON `shipping_charges` FOR EACH ROW
+BEGIN
+INSERT INTO worldwaferdb_history.shipping_charge_history (shipping_charge_id, charge, organization, status, created_by, created, import_log_id)
+
+VALUES (NEW.id, NEW.charge, NEW.organization, NEW.status, NEW.created_by, now(), NEW.import_log_id);
+
+END;;
+DELIMITER ;
+
+
+

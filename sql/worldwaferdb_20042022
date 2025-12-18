@@ -1,0 +1,25 @@
+ALTER TABLE `bu` ADD `deleted_by_import_id` INT NULL AFTER `import_log_id`;
+ALTER TABLE `bu` ADD `prev_status` INT NULL AFTER `deleted_by_import_id`;
+
+DROP TRIGGER `BuInsert`;
+DELIMITER ;;
+CREATE TRIGGER `BuInsert` AFTER INSERT ON `bu` FOR EACH ROW
+BEGIN
+
+INSERT INTO worldwaferdb_history.bu_history (bu_id,name,business_unit_id,status,created_by,created,modified_by,modified,import_log_id,deleted_by_import_id,prev_status)
+
+VALUES (NEW.id,NEW.name,NEW.business_unit_id,NEW.status,NEW.created_by,now(),NEW.modified_by,now(),NEW.import_log_id,NEW.deleted_by_import_id,NEW.prev_status);
+
+END;;
+DELIMITER ;
+
+
+DROP TRIGGER `BuUpdate`;
+DELIMITER ;;
+CREATE TRIGGER `BuUpdate` AFTER UPDATE ON `bu` FOR EACH ROW
+BEGIN
+INSERT INTO worldwaferdb_history.bu_history (bu_id,name,business_unit_id,status,created_by,created,modified_by,modified,import_log_id,deleted_by_import_id,prev_status)
+
+VALUES (NEW.id,NEW.name,NEW.business_unit_id,NEW.status,NEW.created_by,now(),NEW.modified_by,now(),NEW.import_log_id,NEW.deleted_by_import_id,NEW.prev_status);
+END;;
+DELIMITER ;

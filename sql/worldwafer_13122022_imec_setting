@@ -1,0 +1,19 @@
+ALTER TABLE `imec_settings` ADD `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER `modified_by`, ADD `modified_at` DATETIME on update CURRENT_TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER `created_at`;
+
+DROP TRIGGER IF EXISTS `ordertagInsert`;
+
+DELIMITER ;;
+CREATE TRIGGER `ordertagInsert` AFTER INSERT ON `imec_settings` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.imec_setting_history (imec_setting_id,site_id,cost_per_lot_turn,wafer_count_value,created_by,modified_by) VALUES (NEW.id,NEW.site_id,NEW.cost_per_lot_turn,NEW.wafer_count_value,NEW.created_by,NEW.modified_by);
+END;;
+DELIMITER ;
+
+
+
+
+DROP TRIGGER IF EXISTS `ordertagUpdate`;
+DELIMITER ;;
+CREATE TRIGGER `ordertagUpdate` AFTER UPDATE ON `imec_settings` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.imec_setting_history (imec_setting_id,site_id,cost_per_lot_turn,wafer_count_value,created_by,modified_by) VALUES (NEW.id,NEW.site_id,NEW.cost_per_lot_turn,NEW.wafer_count_value,NEW.created_by,NEW.modified_by);
+END;;
+DELIMITER ;
+
+

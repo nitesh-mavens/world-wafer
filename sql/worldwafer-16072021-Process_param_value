@@ -1,0 +1,28 @@
+ALTER TABLE `process_parameter_values` ADD `deleted_by_import_id` INT NULL AFTER `import_log_id`;
+ALTER TABLE `process_parameter_values` ADD `prev_status` INT NULL AFTER `deleted_by_import_id`;
+
+ALTER TABLE `import_logs` ADD `is_rolled_back` TINYINT(2) NULL AFTER `template_type`, ADD `rolled_back_by` INT NULL AFTER `is_rolled_back`, ADD `rolled_back_at` DATETIME NULL AFTER `rolled_back_by`;
+
+ DROP TRIGGER `ProcessParameterValueInsert`;
+DELIMITER ;;
+CREATE TRIGGER `ProcessParameterValueInsert` AFTER INSERT ON `process_parameter_values` FOR EACH ROW
+BEGIN
+INSERT INTO worldwaferdb_history.process_parameter_value_history (process_parameter_value_id,process_parameter_id,parameter_value,measurement_unit,common_measurement,description,organization,status,created_by,modified_by,created,modified,import_log_id,deleted_by_import_id,prev_status)
+
+VALUES (NEW.id,NEW.process_parameter_id,NEW.parameter_value,NEW.measurement_unit,NEW.common_measurement,NEW.description,NEW.organization,NEW.status,NEW.created_by,NEW.modified_by,now(),now(),NEW.import_log_id,NEW.deleted_by_import_id,NEW.prev_status);
+
+END;;
+DELIMITER ;
+
+
+DROP TRIGGER `ProcessParameterValueUpdate`;
+DELIMITER ;;
+CREATE TRIGGER `ProcessParameterValueUpdate` AFTER UPDATE ON `process_parameter_values` FOR EACH ROW
+BEGIN
+IF (NEW.common_measurement = OLD.common_measurement) THEN 
+INSERT INTO worldwaferdb_history.process_parameter_value_history (process_parameter_value_id,process_parameter_id,parameter_value,measurement_unit,common_measurement,description,organization,status,created_by,modified_by,created,modified,import_log_id,deleted_by_import_id,prev_status)
+
+VALUES (NEW.id,NEW.process_parameter_id,NEW.parameter_value,NEW.measurement_unit,NEW.common_measurement,NEW.description,NEW.organization,NEW.status,NEW.created_by,NEW.modified_by,now(),now(),NEW.import_log_id,NEW.deleted_by_import_id,NEW.prev_status);
+END IF;
+END;;
+DELIMITER ;

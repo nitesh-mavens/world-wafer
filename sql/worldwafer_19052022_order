@@ -1,0 +1,1 @@
+ALTER TABLE `orders` ADD `is_new_or_repeat` ENUM('0','1') NOT NULL DEFAULT '0' COMMENT '\'0\' => \'New\',\'1\'=>\'Repeat\'' AFTER `is_hidden`;

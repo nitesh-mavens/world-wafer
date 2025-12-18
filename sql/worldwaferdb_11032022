@@ -1,0 +1,9 @@
+ALTER TABLE `user_roles` CHANGE `role` `role` ENUM('super_admin','admin','wafer_service_engineer','internal_registrant','accountant','sales','shipping','purchasing','sample_admin','sample_engineer','sample_internal_registrant','production_sample_registrant');
+
+
+INSERT INTO `user_roles` (`id`, `role`, `status`, `role_type`, `created_by`, `created`, `modified`) VALUES (NULL, 'sample_internal_registrant', 'active', '3', '222', current_timestamp(), NULL);
+
+INSERT INTO `user_roles` (`id`, `role`, `status`, `role_type`, `created_by`, `created`, `modified`) VALUES (NULL, 'production_internal_registrant', 'active', '2', '222', current_timestamp(), NULL);
+
+
+

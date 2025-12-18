@@ -1,0 +1,2 @@
+ALTER TABLE user_history
+ADD COLUMN org_changed_manually_date DATE DEFAULT NULL AFTER org_changed_manually;

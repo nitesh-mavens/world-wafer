@@ -1,0 +1,13 @@
+CREATE TABLE `tag_history` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `tag_id` int(11) DEFAULT NULL,
+ `tag_name` varchar(100) DEFAULT NULL,
+ `site_id` int(11) DEFAULT NULL,
+ `description` text DEFAULT NULL,
+ `status` tinyint(4) NOT NULL DEFAULT 0 COMMENT ' "0"=>"active","1"=>"inactive","2"=>"deleted" ',
+ `created_by` int(11) DEFAULT NULL,
+ `created_at` datetime DEFAULT current_timestamp(),
+ `modified_by` int(11) DEFAULT NULL,
+ `modfied_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+ PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4

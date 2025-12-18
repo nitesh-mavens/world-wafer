@@ -1,0 +1,46 @@
+
+ALTER TABLE `orders`
+ADD `is_transport_order` tinyint(4) NOT NULL DEFAULT '0' AFTER `site_id`;
+
+
+
+CREATE TABLE `order_transport_status` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `status_for_site` int(11) NOT NULL COMMENT '0 - default,1 - TIA to CRD japan',
+  `status` varchar(255) NOT NULL,
+  `status_name` varchar(255) NOT NULL,
+  `sequence` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+INSERT INTO `order_transport_status` (`id`, `status_for_site`, `status`, `status_name`, `sequence`) VALUES
+(1,	0,	'pending_start',	'Pending Start',	1),
+(2,	0,	'processing',	'Processing',	2),
+(3,	0,	'complete_processing',	'Complete Processing',	3),
+(4,	0,	'transport_shipping',	'Transport Shipping to',	4),
+(5,	1,	'transport_back_from_tia',	'Transport Back from',	1),
+(6,	1,	'transport_shipping',	'Transport Shipping to',	2);
+
+ALTER TABLE `orders`
+ADD `current_site_id` tinyint NULL DEFAULT '0' AFTER `status`,
+ADD `status_of_current_site_id` varchar(255) COLLATE 'utf8_general_ci' NULL AFTER `current_site_id`,
+ADD `transport_level` tinyint NULL DEFAULT '0' AFTER `status_of_current_site_id`;
+
+
+
+
+
+ALTER TABLE `orders`
+CHANGE `status` `status` enum('draft_order','pending_manager_approval','pending_wafer_service_approval','generating_quotation','pending_po','pending_start','entered_fab','send_wafer','processing','complete_processing','pending_shipping','shipped','order_received','denied_order','cancelled_order','transport_shipping') COLLATE 'utf8_general_ci' NOT NULL DEFAULT 'draft_order' AFTER `route`;
+
+
+
+
+
+
+
+
+
+
+
+

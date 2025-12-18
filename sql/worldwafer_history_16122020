@@ -1,0 +1,3 @@
+
+ALTER TABLE `order_history`
+ADD `order_site_status` tinyint NOT NULL DEFAULT '0' AFTER `site_id`;

@@ -1,0 +1,1 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Save Order' , `lang_jap` = '注文を保存' WHERE language_variable = 'SAVE_COST_BUTTON';

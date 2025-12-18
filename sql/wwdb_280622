@@ -1,0 +1,2 @@
+ALTER TABLE `order_details` ADD `previous_recipe_id` INT NULL DEFAULT NULL AFTER `recipe_id`;
+ALTER TABLE `order_details` ADD `flag` ENUM('0','1') NOT NULL DEFAULT '0' AFTER `previous_recipe_id`;

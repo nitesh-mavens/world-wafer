@@ -1,0 +1,2 @@
+ALTER TABLE `required_documents` ADD `tracking_number` VARCHAR(100) NULL AFTER `status`; 
+

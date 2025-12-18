@@ -1,0 +1,4 @@
+ALTER TABLE `recipe_history` ADD `spec_temp_name` VARCHAR(200) NULL DEFAULT NULL AFTER `recipe_count`, ADD `operation_name` VARCHAR(200) NULL DEFAULT NULL AFTER `spec_temp_name`
+
+
+

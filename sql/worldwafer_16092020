@@ -1,0 +1,52 @@
+
+
+CREATE TABLE `change_permission` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `bu_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `departments_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `document_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `docs_category_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `export_menu_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `language_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `measurement_type_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `measurement_type_values_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `manage_permission_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `monthly_report_access` varchar(11) DEFAULT '0' COMMENT '''0''=>"no",''1''=>"yes"',
+  `monthly_report_manage_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `add_news_announcement_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `bu_manage_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `process_type_manage_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `process_flow_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `process_params_manage_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `process_values_manage_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `recipes_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `shipping_menu_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `sites_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `smtp_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `tools_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `tool_area_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `testserver_emails_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `user_manage_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `wafer_type_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `wafer_type_view_access` varchar(11) DEFAULT '0' COMMENT '"0" => ''no'', "1" => "yes"',
+  `created` int(11) NOT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `modified` int(11) NOT NULL,
+  `modified_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+
+
+ALTER TABLE `change_permission`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `change_permission`
+--
+ALTER TABLE `change_permission`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;

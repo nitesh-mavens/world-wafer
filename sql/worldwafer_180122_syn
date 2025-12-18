@@ -1,0 +1,3 @@
+ALTER TABLE `synonyms` ADD `deleted_by_import_id` INT(11) NULL AFTER `import_log_id`, ADD `prev_status` INT(11) NULL AFTER `deleted_by_import_id`;
+
+ALTER TABLE `synonyms` ADD `comments` VARCHAR(100) NULL AFTER `prev_status`; 

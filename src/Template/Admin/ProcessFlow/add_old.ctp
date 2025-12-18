@@ -1,0 +1,408 @@
+<?php
+/**
+ * @var \App\View\AppView $this
+ * @var \App\Model\Entity\ProcessFlow $processFlow
+ */
+?>
+<div class="wrapper-content-inner animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5><?= $this->Custom->langSettings('PROCESS_FLOW_CREATE_TITLE',$setlanguage) ?> <small></small></h5>
+                </div>
+                <div class="ibox-content">
+                    <?= $this->Form->create($processFlow, ['type' => 'file','class' => 'form-horizontal','id' => 'addprocessflow']) ?>
+                        <div class="row">
+                            <div class="col-md-4 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label class="col-lg-12 control-label"><?= $this->Custom->langSettings('PROCESS_FLOW_NAME',$setlanguage) ?><span class="star">*</span>
+                                        <?= $this->Custom->langtextSettings('PROCESS_FLOW_NAME', $setlanguage) ?>
+                                    </label>
+                                    <div class="col-lg-12">
+                                        <?php echo $this->Form->control('name', ['required' => 'false','class' => 'form-control', 'label' => false]); ?>
+                                    </div>
+                                </div>
+                            </div>                    
+                            <div class="col-md-4 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label class="col-lg-12 control-label">
+                                        <?= $this->Custom->langSettings('PROCESS_FLOW_DOCUMENT',$setlanguage) ?><span class="star">*</span>
+                                        <?= $this->Custom->langtextSettings('PROCESS_FLOW_DOCUMENT', $setlanguage) ?>
+                                    </label>
+                                    <div class="col-lg-12">
+                                        <div class="file-up">
+                                            <span class="btn btn-default select_image" id="select_doc">Select Document</span> 
+                                            <span class="document_name"></span>
+                                            <?php echo $this->Form->control('document', ['required' => 'false','id' => 'get_document','type'=>'file','class' => 'form-control', 'label' => false,'style' => 'display:none;']); ?>
+                                        </div> 
+                                    </div>
+                                </div>
+                            </div>                    
+                            <div class="col-md-4 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label class="col-lg-12 control-label">
+                                        <?= $this->Custom->langSettings('PROCESS_FLOW_IMAGE',$setlanguage) ?><span class="star">*</span>
+                                        <?= $this->Custom->langtextSettings('PROCESS_FLOW_IMAGE', $setlanguage) ?>
+                                    </label>
+                                    <div class="col-lg-12">
+                                        <div class="file-up">
+                                            <span class="btn btn-default select_image" id="select_img">Select Image</span> 
+                                            <span class="image_name"></span>
+                                            <?php echo $this->Form->control('image', ['required' => 'false','id' => 'get_image','type'=>'file','class' => 'form-control', 'label' => false,'style' => 'display:none;']); ?>
+                                            <img id="uploadingimg" src="#" width="200" alt="your image" style="display:none;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label class="col-lg-12 control-label">
+                                        <?= $this->Custom->langSettings('UPLOAD_HTM_FLOW',$setlanguage) ?><span class="star">*</span>
+                                        <?= $this->Custom->langtextSettings('UPLOAD_HTM_FLOW', $setlanguage) ?>
+                                    </label>
+                                    <div class="col-lg-12">
+                                        <div class="file-up">
+                                            <span class="btn btn-default select_htm" id="select_htm">Select file</span> 
+                                            <span class="htm_name"></span>
+                                            <?php echo $this->Form->control('htm', ['required' => 'false','id' => 'get_htm','type'=>'file','class' => 'form-control', 'label' => false,'style' => 'display:none;']); ?>    
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label class="col-lg-12 control-label">
+                                        <?= $this->Custom->langSettings('PROCESS_FLOW_INFO',$setlanguage) ?>
+                                        <?= $this->Custom->langtextSettings('PROCESS_FLOW_INFO', $setlanguage) ?>
+                                    </label>
+                                    <div class="col-lg-12">
+                                        <?php echo $this->Form->control('info', ['required' => 'false','class' => 'form-control', 'type'=>'textarea','label' => false]); ?>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 col-sm-12 col-xs-12 tableclass" style="display:none">
+                                <label class="control-label">
+                                    
+                                    <?= $this->Custom->langSettings('RECIPE_INCLUDED',$setlanguage) ?>
+                                        <?= $this->Custom->langtextSettings('RECIPE_INCLUDED', $setlanguage) ?>
+                                </label>
+                                <table id="detailprocess" class="table table-striped table-bordered table-hover dataTables-example">
+                                    <thead>
+                                        <th><?= $this->Custom->langSettings('RECIPE_FIELD_ID',$setlanguage) ?>
+                                        <?= $this->Custom->langtextSettings('RECIPE_FIELD_ID', $setlanguage) ?></th>
+                                        <th><?= $this->Custom->langSettings('TOOL_FIELD_TOOL_NAME',$setlanguage) ?>
+                                        <?= $this->Custom->langtextSettings('TOOL_FIELD_TOOL_NAME', $setlanguage) ?></th>
+                                        <th><?= $this->Custom->langSettings('ORDER_CREATE_TOOL_COST',$setlanguage) ?>
+                                        <?= $this->Custom->langtextSettings('ORDER_CREATE_TOOL_COST', $setlanguage) ?></th>
+                                        <th><?= $this->Custom->langSettings('COMMON_ACTIONS',$setlanguage) ?>
+                                        <?= $this->Custom->langtextSettings('COMMON_ACTIONS', $setlanguage) ?></th>                                        
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    <div class="col-md-12">
+                        <div class="row">
+                        <div class="text-right m-t-xs">
+                        <?php echo $this->Html->link($this->Custom->langSettings('ADD_PROCESS_FLOW_CANCEL_BUTTON',$setlanguage), array('controller' => 'processFlow', 'action' => 'index'), array('class' => 'btn btn-white','title' =>  $this->Custom->getLangHelpTextSettings('ADD_PROCESS_FLOW_CANCEL_BUTTON', $setlanguage)));?>
+                        <?php echo $this->Form->button($this->Custom->langSettings('ADD_PROCESS_FLOW_BUTTON',$setlanguage), ['class' => 'btn btn-primary','title' =>  $this->Custom->getLangHelpTextSettings('ADD_PROCESS_FLOW_BUTTON', $setlanguage)]); ?>
+                            <?php /* echo $this->Html->link('Cancel', array('controller' => 'processFlow', 'action' => 'index'), array('class' => 'btn btn-white'));?>
+                            <?php echo $this->Form->button('Save Process Flow', ['class' => 'btn btn-primary']); */ ?>
+                        </div>
+                        </div>
+                        </div>
+                    <?= $this->Form->end() ?>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<?= $this->Html->script('jquery.validate.js') ?>
+<script type="text/javascript">
+
+    $(document).on('change', 'select.recipes_changes', function(){
+        var tooldId = $(this).find(':selected').data('tool');        
+        var nextTd = $(this).closest('td').next('td');
+        nextTd.find('select option[value="'+tooldId+'"]').attr("selected","selected");
+        nextTd.find('input').val(tooldId);
+    });
+
+    $(document).on('click', 'a i.addprocessflowData', function(){
+        var parentDiv = $(this).parent().parent().parent();
+        var cloneData = parentDiv.clone();
+        cloneData.find('select option[value=""]').attr("selected","selected");
+        parentDiv.after(cloneData);
+
+    });
+
+        $(document).on("click","#select_doc",function(){
+        $("#get_document").trigger("click");
+        
+        });
+        $(document).on("click","#select_img",function(){
+        $("#get_image").trigger("click");
+        
+        });
+
+    $(document).on("change","#get_document",function(){
+        
+        var doc = $("#get_document")[0].files[0];
+        if (doc != null && typeof doc != 'undefined') {
+            var size = parseFloat(document.size / 1024).toFixed(2);
+            var document_name = doc.name;
+            var document_type = doc.type.split("/");
+            var extension = document_name.substr( (document_name.lastIndexOf('.') +1) );
+            var extension = extension.toLowerCase();
+            
+            if (extension !== "pdf" && extension !== "doc" && extension !== "docx" && extension !== "txt" && extension !== "xls" && extension !== "xlsx" && extension !== "ppt" && extension !== "pptx" ) {
+                //alert("Invalid Format. Allowed Format: PDF, DOC, DOCX, TXT, XLS, XLSX");
+                swal({
+                    text: "Invalid Format. Allowed Format: pdf, doc, docx, txt, xls, xlsx, ppt, pptx",
+                    icon: "warning",
+                });
+                
+                return false;
+            }
+            else if(size > (1024*1024*5) ){
+                //alert("Invalid Document Size. Document size must be less than 1 MB");
+                swal({
+                    text: "Invalid Document Size. Document size must be less than 5 MB",
+                    icon: "warning",
+                });
+                return false;
+            }
+            else {
+                $(document).find(".document_name").html(document_name+" <span class='remove_document' style='cursor:pointer;'>x</span>");
+                $(document).find("#select_doc").html("Change");
+                
+            }
+        }
+    });
+    $(document).on("change","#get_image",function(){
+        
+        var image = $("#get_image")[0].files[0];
+       if (image != null && typeof image != 'undefined') {
+        var size = parseFloat(image.size / 1024).toFixed(2);
+        var image_name = image.name;
+        var image_type = image.type.split("/");
+        var extension = image_name.substr( (image_name.lastIndexOf('.') +1) );
+        var extension = extension.toLowerCase();
+       '','', '', '', '','','',''
+        if (extension !== "jpg" && extension !== "jpeg" && extension !== "png") {
+            //alert("Invalid Format. Allowed Format: JPG, JPEG, PNG, PDF, GIF, DOC, DOCX, TXT, XLS, XLSX");
+            swal({
+                text: "Invalid Format. Allowed Format: JPG, JPEG, PNG",
+                icon: "warning",
+            });
+            
+            return false;
+        }
+        else if(size > (1024*1024*5) ){
+            //alert("Invalid Document Size. Document size must be less than 1 MB");
+            swal({
+                text: "Invalid Document Size. Document size must be less than 5 MB",
+                icon: "warning",
+            });
+            return false;
+        }
+        else {
+            $(document).find(".image_name").html(image_name+" <span class='remove_image' style='cursor:pointer;'>x</span>");
+            $(document).find("#select_img").html("Change");
+            readURL(this);
+        }
+    }
+    });
+    $(document).on("click",".remove_image",function(){
+        $(document).find(".image_name").html('');
+        $(document).find("#select_img").html("Select file");
+        $(document).find("input[type=file]").val('');
+    });
+    $(document).on("click",".remove_document",function(){
+        
+        $(document).find(".document_name").html('');
+        $(document).find("#select_doc").html("Select file");
+        $(document).find("input[type=file]").val('');
+    });
+
+    /** Upload Htm */
+
+    var Upload = function (file) {
+        this.file = file;
+    };
+
+    Upload.prototype.getType = function() {
+        return this.file.type;
+    };
+    Upload.prototype.getSize = function() {
+        return this.file.size;
+    };
+    Upload.prototype.getName = function() {
+        return this.file.name;
+    };
+    Upload.prototype.doUpload = function () {
+        var that = this;
+        var formData = new FormData();
+
+        // add assoc key values, this will be posts values
+        var image_name = this.getName();
+        var file_type = this.getType();
+        var csv_type = file_type.split("/");
+           
+        var doc_type = csv_type[1];
+        formData.append("file", this.file, this.getName());
+        formData.append("upload_file", true);
+        $('#loading').show();
+        $.ajax({
+            type: "POST",
+            url: base_url + "/admin/process-flow/upload-recipe-csv/" + doc_type,
+            data: formData,
+            dataType:'json',
+            contentType: false,
+            cache: false,
+            processData: false,
+            success: function (data) {
+                if(data.status == "success"){
+                    $(document).find('.tableclass').show();
+                    $(document).find(".htm_name").html(image_name+" <span class='remove_image' style='cursor:pointer;'>x</span>");
+                    $('table#detailprocess tbody').html(data.recipes);
+                } else{
+                    // alert('3');
+                }
+                $('#loading').hide();
+            },
+            error: function (error) {
+                swal({
+                    text: "Something wrong with your file. Please try again later!",
+                    icon: "warning",
+                });
+                $('#loading').hide();
+                return false;
+            },
+        });
+    };
+
+    Upload.prototype.progressHandling = function (event) {
+        var percent = 0;
+        var position = event.loaded || event.position;
+        var total = event.total;
+        var progress_bar_id = "#progress-wrp";
+        if (event.lengthComputable) {
+            percent = Math.ceil(position / total * 100);
+        }
+        // update progressbars classes so it fits your code
+        $(progress_bar_id + " .progress-bar").css("width", +percent + "%");
+        $(progress_bar_id + " .status").text(percent + "%");
+    };
+
+    $(document).on("click","#select_htm",function(){
+       $("#get_htm").trigger("click");
+    });
+
+    $(document).on('change', '#get_htm', function(){
+
+        var file = $(this)[0].files[0];
+        if (file != null && typeof file != 'undefined') {
+            var size = parseFloat(file.size);
+            var max_size = parseFloat(1024 * 1024 * 10);
+            // alert(size);
+            var file_name = file.name;
+            var file_type = file.type.split("/");
+            var extension = file_name.substr( (file_name.lastIndexOf('.') +1) );
+            var extension = extension.toLowerCase();
+            if (extension !== "htm" && extension !== "csv") {
+                //alert("Invalid Format. Allowed Format: JPG, JPEG, PNG, PDF, GIF, DOC, DOCX, TXT, XLS, XLSX");
+                swal({
+                    text: "Invalid Format. Allowed Format: htm/csv",
+                    icon: "warning",
+                });
+
+                return false;
+            }
+            if (size > max_size) {
+               
+                swal({
+                    text: "Invalid File Size. Maximum Allowed Size: 10MB",
+                    icon: "warning",
+                });
+
+                return false;
+            }
+        }
+        var upload = new Upload(file);
+        // maby check size or type here with upload.getSize() and upload.getType()
+
+        // execute upload
+        upload.doUpload();
+
+    });
+    /** Upload Htm End */
+
+    $(document).on('click', '.removeRecipeRow', function(){
+        $(this).parent().parent().parent().remove();
+    });
+
+    /** Validate */
+    $(document).ready(function () {
+        $.validator.addMethod(
+            "checkName", 
+            function(value, element) {
+                if(value){
+                    // alert('value');
+                    $.ajax({
+                        type: "POST",
+                        url: base_url + "admin/process-flow/check-name-exist-or-not/"+value,
+                        data: "name="+value,
+                        success: function(msg)
+                        {
+                            if(msg == 'exist')
+                            {
+                                response = false;
+                            }else
+                            {
+                                 // alert(response);
+                                response = true;
+                            }
+                        }
+                    });
+                }else
+                {
+                    response = true;
+                }
+                
+                return response;
+            }
+        );
+        $.validator.setDefaults({ ignore: '.ignore' });
+        $("#addprocessflow").validate({
+            rules: {
+                name: {
+                    required: function (element) {
+                        return true;
+                    },
+                    checkName: function (element) {
+                        return true;
+                    }
+                },
+                htm: "required",
+                document: "required",
+            
+            image: "required",
+            },
+            messages: {
+                //recipe_name: "Please enter a recipe name",
+                name: {
+                    required: "Please enter Process Flow Name",
+                    checkName: "Process Flow Name already exist",
+                },
+                htm : "Please upload Process flow file.",
+                document : "Please upload Document.",
+                image : "Please upload Image.",
+                
+            }
+        });
+    });
+</script>

@@ -1,0 +1,20 @@
+ALTER TABLE `measurement_type` ADD `prev_status` INT(11) NULL DEFAULT NULL AFTER `status`, ADD `deleted_by_import_id` INT(11) NULL DEFAULT NULL AFTER `prev_status`, ADD `comments` VARCHAR(100) NULL DEFAULT NULL AFTER `deleted_by_import_id`;
+
+ALTER TABLE `measurement_type` CHANGE `status` `status` INT(11) NULL DEFAULT '0' COMMENT ' \"0\"=>\"active\",\"1\"=>\"inactive\",\"2\"=>\"deleted\"';
+
+DROP TRIGGER IF EXISTS `MeasurementTypeUpdate`;
+DELIMITER ;;
+CREATE TRIGGER `MeasurementTypeUpdate` AFTER UPDATE ON `measurement_type` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.measurement_type_history (measurement_type_id, measurement_type_name,organization, status,prev_status,deleted_by_import_id,comments, created, created_by, modified, modified_by, import_log_id) VALUES (NEW.id,NEW.measurement_type_name,NEW.organization, NEW.status, NEW.prev_status,NEW.deleted_by_import_id, NEW.comments, now(), NEW.created_by, NEW.modified, NEW.modified_by, NEW.import_log_id);
+END;;
+DELIMITER ;
+
+
+
+DROP TRIGGER IF EXISTS `measurement_type_ai`;
+DELIMITER ;;
+CREATE TRIGGER `measurement_type_ai` AFTER INSERT ON `measurement_type` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.measurement_type_history (measurement_type_id, measurement_type_name, organization, status, prev_status, deleted_by_import_id, comments, created, created_by, modified, modified_by, import_log_id) VALUES (NEW.id,NEW.measurement_type_name,NEW.organization, NEW.status,NEW.prev_status,NEW.deleted_by_import_id, NEW.comments, now(), NEW.created_by, NEW.modified, NEW.modified_by, NEW.import_log_id); 
+END;;
+DELIMITER ;
+
+
+

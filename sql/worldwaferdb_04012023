@@ -1,0 +1,2 @@
+UPDATE `language_settings` SET `lang_eng` = 'Add Tag To Multiple Orders', `lang_jap` = '複数の注文にタグを追加' WHERE `language_variable` = 'SIDEBAR_MENU_TAG_ADD_ORDERS';
+UPDATE `language_settings` SET `lang_eng` = 'Add Tags To Multiple Orders', `lang_jap` = '複数の注文にタグを追加する' WHERE `language_variable` = 'TAGS_CREATE_TITLE';

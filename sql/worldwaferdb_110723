@@ -1,0 +1,2 @@
+ALTER TABLE `orders` ADD `address_attendent` INT(11) NULL DEFAULT NULL AFTER `shipping_to`, ADD `address_department` INT(11) NULL DEFAULT NULL AFTER `address_attendent`, ADD `address_country` INT(11) NULL DEFAULT NULL AFTER `address_department`;
+

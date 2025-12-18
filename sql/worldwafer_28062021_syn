@@ -1,0 +1,1 @@
+ALTER TABLE `synonym_values` ADD `synonym_name` VARCHAR(100) NOT NULL AFTER `synonym_id`; 

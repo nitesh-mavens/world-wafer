@@ -1,0 +1,1 @@
+ALTER TABLE `department_history` ADD `dept_merge_unmerge_id` INT(11) NULL AFTER `count_change_note`;

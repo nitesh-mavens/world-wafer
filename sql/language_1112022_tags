@@ -1,0 +1,3 @@
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'IMPORT_TAGS', '0', 'Import Tags', 'タグのインポート', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);
+
+INSERT INTO `language_settings` (`id`, `language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`, `created_by`, `modified_by`, `created`, `modified`, `import_log_id`) VALUES (NULL, 'SIDEBAR_MENU_TAG_EXPORT', '0', 'Export Tags', 'タグのエクスポート', '', '', NULL, NULL, '2021-01-21 05:41:14', NULL, NULL);

@@ -1,0 +1,1 @@
+ALTER TABLE `orders` ADD `sorting_order` int NULL;

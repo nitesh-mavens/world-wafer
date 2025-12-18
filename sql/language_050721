@@ -1,0 +1,1 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Previously Ordered ?' , `lang_jap` = '以前に注文しましたか？' WHERE language_variable = 'ORDER_FIELD_DUPLICATE_ORDER';

@@ -1,0 +1,19 @@
+# Uncomment the following to prevent the httpoxy vulnerability
+# See: https://httpoxy.org/
+#<IfModule mod_headers.c>
+#    RequestHeader unset Proxy
+#</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine on
+    RewriteRule    ^$    webroot/    [L]
+    RewriteRule    (.*) webroot/$1    [L]
+</IfModule>
+
+<IfModule mod_php.c>
+php_value memory_limit 1024M
+php_value post_max_size 1024M
+php_value max_input_vars 100000
+php_value upload_max_filesize 10M
+php_value max_execution_time 100
+</IfModule> 

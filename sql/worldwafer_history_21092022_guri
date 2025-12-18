@@ -1,0 +1,7 @@
+ALTER TABLE `process_parameter_history` ADD `deleted_by_import_id` INT NOT NULL AFTER `status`;
+ALTER TABLE `process_parameter_history` ADD `prev_status` INT NOT NULL AFTER `deleted_by_import_id`;
+ALTER TABLE `process_parameter_history` ADD `comments` VARCHAR(200) NULL DEFAULT NULL AFTER `prev_status`;
+ALTER TABLE `process_parameter_history` CHANGE `deleted_by_import_id` `deleted_by_import_id` INT(11) NULL DEFAULT NULL;
+ALTER TABLE `process_parameter_history` CHANGE `prev_status` `prev_status` INT(11) NULL DEFAULT NULL;
+
+

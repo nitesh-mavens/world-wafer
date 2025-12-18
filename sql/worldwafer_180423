@@ -1,0 +1,12 @@
+ALTER TABLE `users` ADD `can_change_active_directory` INT NOT NULL DEFAULT '1' AFTER `sso_user`;
+
+
+ALTER TABLE users
+ADD COLUMN changed_manually TINYINT DEFAULT 0 AFTER can_change_active_directory;
+
+
+ALTER TABLE users
+ADD COLUMN changed_manually_date DATE DEFAULT NULL AFTER changed_manually;
+
+
+

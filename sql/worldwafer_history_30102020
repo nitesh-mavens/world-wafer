@@ -1,0 +1,1 @@
+ALTER TABLE `roleusers_history` CHANGE `created` `created_by` INT(11) NOT NULL, CHANGE `created_at` `created` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, CHANGE `modified` `modified_by` INT(11) NULL DEFAULT NULL, CHANGE `modified_at` `modified` TIMESTAMP on update CURRENT_TIMESTAMP NULL DEFAULT NULL;

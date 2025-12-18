@@ -1,0 +1,1 @@
+ALTER TABLE `department_history` ADD `count_change_note` VARCHAR(100) NULL DEFAULT NULL AFTER `import_log_id`; 

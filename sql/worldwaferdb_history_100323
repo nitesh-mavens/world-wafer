@@ -1,0 +1,1 @@
+ALTER TABLE `order_history` ADD `redo_reason` VARCHAR(255) NULL DEFAULT NULL AFTER `is_new_or_repeat`, ADD `redo_request_id` VARCHAR(255) NULL DEFAULT NULL AFTER `redo_reason`;

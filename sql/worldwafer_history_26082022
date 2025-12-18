@@ -1,0 +1,9 @@
+ALTER TABLE `order_history` ADD `is_rolled_back` TINYINT NULL DEFAULT NULL AFTER `is_new_or_repeat`;
+
+ALTER TABLE `order_history` ADD `rolled_back_by` INT(11) NULL DEFAULT NULL AFTER `is_rolled_back`, ADD `rolled_back_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER `rolled_back_by`;
+
+ALTER TABLE `order_history` ADD `rollback_comments` TEXT NULL DEFAULT NULL AFTER `rolled_back_at`;
+
+
+
+

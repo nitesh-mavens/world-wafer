@@ -1,0 +1,9 @@
+ALTER TABLE `user_roles` ADD `internal_priority` TINYINT(4) NOT NULL AFTER `role_type`;
+UPDATE `user_roles` SET `internal_priority` = '1' WHERE `user_roles`.`id` = 5;
+UPDATE `user_roles` SET `internal_priority` = '2' WHERE `user_roles`.`id` = 1;
+UPDATE `user_roles` SET `internal_priority` = '3' WHERE `user_roles`.`id` = 2;
+UPDATE `user_roles` SET `internal_priority` = '4' WHERE `user_roles`.`id` = 4;
+UPDATE `user_roles` SET `internal_priority` = '5' WHERE `user_roles`.`id` = 6;
+UPDATE `user_roles` SET `internal_priority` = '6' WHERE `user_roles`.`id` = 7;
+UPDATE `user_roles` SET `internal_priority` = '7' WHERE `user_roles`.`id` = 8;
+UPDATE `user_roles` SET `internal_priority` = '8' WHERE `user_roles`.`id` = 3;

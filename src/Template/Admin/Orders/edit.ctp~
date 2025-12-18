@@ -1,0 +1,234 @@
+<?php
+/**
+ * @var \App\View\AppView $this
+ * @var \App\Model\Entity\Order $order
+ */
+?>
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Edit Order <small></small></h5>
+                    <?php $user = $this->request->session()->read('Auth.User'); ?>
+                </div>
+                <div class="ibox-content">
+                    <?= $this->Form->create($order, ['type' => 'file', 'class' => 'form-horizontal', 'id' => 'create-order-form']) ?>
+                    <div class="row">                  
+                        <div class="col-md-6">
+                            <div class="form-group"><label class="col-lg-12 control-label">Wafer Count</label>
+                                <div class="col-lg-12"><?php echo $this->Form->control('wafer_count', ['class' => 'form-control', 'label' => false]); ?></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group"><label class="col-lg-12 control-label">Program</label>
+                                <div class="col-lg-12"><?php echo $this->Form->control('program', ['class' => 'form-control', 'label' => false]); ?></div>
+                            </div>
+                        </div>                    
+                    </div>
+
+                    <div class="hr-line-dashed"></div>
+
+                    <div class="row">                  
+                        <div class="col-md-6">
+                            <div class="form-group"><label class="col-lg-12 control-label">Project</label>
+                                <div class="col-lg-12"><?php echo $this->Form->control('project', ['class' => 'form-control', 'label' => false]); ?></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <?php
+                            $accessLevel = array(
+                                '1' => 'Individual Level',
+                                '2' => 'Department Level',
+                                '3' => 'Business Unit Level',
+                                '4' => 'TEL Level',
+                                '5' => 'External Level'
+                            );
+                            ?>
+                            <div class="form-group"><label class="col-lg-12 control-label">Access Level</label>
+                                <div class="col-lg-12"><?php echo $this->Form->control('priority_class', ['options' => $accessLevel, 'class' => 'form-control', 'label' => false, 'empty' => 'Please Select']); ?></div>
+                            </div>
+                        </div>                    
+                    </div>
+
+                    <?php if ($user['user_role_id'] == 5): ?>
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="row">                  
+                            <div class="col-md-6">
+                                <div class="form-group"><label class="col-lg-12 control-label">Coat Check</label>
+                                    <div class="col-lg-12"><?php echo $this->Form->control('coat_check', ['class' => 'form-control', 'label' => false]); ?></div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group"><label class="col-lg-12 control-label">Engineer In Charge</label>
+                                    <div class="col-lg-12"><?php echo $this->Form->control('engineer_in_charge', ['options' => $users, 'class' => 'form-control', 'label' => false, 'empty' => 'Please Select']); ?></div>
+                                </div>
+                            </div>                    
+                        </div>
+
+                    <?php endif; ?>
+                    <div class="hr-line-dashed"></div>
+
+                    <div class="row">                  
+                        <div class="col-md-6">
+                            <div class="form-group"><label class="col-lg-12 control-label">Wafer Type</label>
+                                <div class="col-lg-12"><?php echo $this->Form->control('wafer_type', ['options' => $wafer_type, 'class' => 'form-control', 'label' => false, 'empty' => 'Please Select']); ?></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group"><label class="col-lg-12 control-label">Wafer Provided By</label>
+                                <div class="col-lg-12"><?php echo $this->Form->control('wafer_provided_by', ['options' => $bu, 'class' => 'form-control', 'label' => false]); ?></div>
+                            </div>
+                        </div>
+
+                        <!--                    <div class="col-md-6">
+                                                <div class="form-group">
+                                                <div class="col-lg-12 my-mar"><?php echo $this->Form->control('witness_wafer', ['type' => 'checkbox', 'label' => 'Witness Wafer']); ?></div>
+                                                </div>
+                                            </div>                    -->
+                    </div>
+
+                    <?php if ($user['user_role_id'] == 5): ?>
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="row">                  
+                            <div class="col-md-6">
+                                <div class="form-group"><label class="col-lg-12 control-label">Financial Asset Flag</label>
+                                    <div class="col-lg-12"><?php echo $this->Form->control('financial_asset_flag', ['options' => array(0 => 'NO', 1 => 'YES'), 'class' => 'form-control', 'label' => false]); ?></div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group"><label class="col-lg-12 control-label">Profit Asset Flag</label>
+                                    <div class="col-lg-12"><?php echo $this->Form->control('profit_asset_flag', ['options' => array(0 => 'NO', 1 => 'YES'), 'class' => 'form-control', 'label' => false]); ?></div>
+                                </div>
+                            </div> 
+
+
+                        </div>
+                    <?php endif; ?>
+                    <?php if ($user['user_role_id'] == 5): ?>
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="row">                  
+                            <div class="col-md-6">
+                                <div class="form-group"><label class="col-lg-12 control-label">Expidite Flag</label>
+                                    <div class="col-lg-12"><?php echo $this->Form->control('expidite_flag', ['options' => array(0 => 'NO', 1 => 'YES'), 'class' => 'form-control', 'label' => false]); ?></div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group"><label class="col-lg-12 control-label">Confidential Level</label>
+                                    <div class="col-lg-12"><?php echo $this->Form->control('confidential_level', ['options' => array('business_unit' => 'Business Unit', 'department' => 'Department', 'public' => 'Public', 'TEL' => 'TEL'), 'class' => 'form-control', 'label' => false]); ?></div>
+                                </div>
+                            </div>                    
+                        </div>
+
+                    <?php endif; ?>
+                    <div class="hr-line-dashed"></div>
+
+                    <div class="row">   
+
+                        <div class="col-md-6">
+                            <div class="form-group"><label class="col-lg-12 control-label">Upload Document</label>
+                                <div class="col-lg-12">
+                                    <?php echo $this->Form->control('file', ['type' => 'file', 'class' => 'form-control', 'label' => false]); ?>
+                                    <?php
+                                    if (!empty($order->document)) {
+                                        echo $this->Html->link('<i class="fa fa-download">' . h($order->document) . '</i>', ['controller' => 'Orders', 'action' => 'download', '?' => array('document' => $order->document)], ['escape' => false, 'title' => 'Download']);
+                                    }
+                                    ?>
+
+                                </div>
+
+                            </div>
+                        </div>   
+                        <div class="col-md-6">
+                            <div class="form-group"><label class="col-lg-12 control-label">Stakeholder Users</label>
+                                <div class="col-lg-12">
+<?php echo $this->Form->control('stakeholder_users', ['options' => $stakeholders, 'multiple' => 'multiple', 'class' => 'chosen-select', 'label' => false, 'required' => false, 'value' => $stake_users]); ?></div></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="hr-line-dashed"></div>
+
+                    <div class="row">                  
+                        <div class="col-md-6">
+                            <div class="form-group"><label class="col-lg-12 control-label">Stakeholders</label>
+                                <div class="col-lg-12">
+<?php echo $this->Form->control('stakeholders', ['type' => 'textarea', 'class' => 'form-control', 'label' => false]); ?></div>
+                            </div>
+                        </div>  
+
+                        <div class="col-md-6">
+                            <div class="form-group"><label class="col-lg-12 control-label"><?php if ($user['user_role_id'] == 5): ?> External <?php endif; ?> Priority</label>
+                                <div class="col-lg-12"><?php echo $this->Form->control('external_priority', ['options' => array(0 => 'Normal ', 1 => 'Medium', 2 => 'High'), 'class' => 'form-control', 'label' => false]); ?></div>
+                            </div>
+                        </div>    
+                    </div>
+                    <div class="hr-line-dashed"></div>
+
+                    <div class="row"> 
+<div class="col-md-6">
+<?php $originalDate = $order->desired_date;
+if($originalDate != "")
+{
+$newDate = date('Y-m-d', strtotime($originalDate));
+}
+else
+{
+$newDate = "";
+}
+
+?>
+                          <div class="form-group" id="data_1">
+                                <label class="col-lg-12 control-label">Desired Delivery Date</label>
+                                <div class="input-group date">
+                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span><input type="text" class="form-control" value="<?php echo $newDate; ?>"  placeholder="Please Select" name="desired_date">
+                                </div>
+                            </div>
+                             </div>  
+<?php if ($user['user_role_id'] == 5): ?>
+                            <div class="col-md-6">
+                                <div class="form-group"><label class="col-lg-12 control-label">Internal Priority</label>
+                                    <div class="col-lg-12"><?php echo $this->Form->control('internal_priority', ['options' => array(0 => 'Normal ', 1 => 'Medium', 2 => 'High'), 'class' => 'form-control', 'label' => false]); ?></div>
+                                </div>
+                            </div>
+
+<?php endif; ?>
+
+
+                    </div>
+
+                    <div id="order-placement">
+
+                        <div class="ibox-content no-border" id="orderGraphicsContainerDiv">
+
+<?= $this->element('edit_lot_html') ?>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+                        <div class="col-sm-12 text-right mar-top">
+<?php echo $this->Html->link('Cancel', array('controller' => 'orders', 'action' => 'index'), array('class' => 'btn btn-white')); ?>
+                    <?php echo $this->Form->button('Update Order', ['class' => 'btn btn-primary']); ?>
+                        </div>
+                    </div>
+<?= $this->Form->end() ?>
+
+
+                </div>
+            </div>
+        </div></div>
+</div>
+<?= $this->element('Modal/add_recipe') ?>

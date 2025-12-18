@@ -1,0 +1,5 @@
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('ORDER_FIELD_DUPLICATE_ORDER', '0', 'Previously Ordered ?', '以前に注文しましたか？', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SAVE_COST_BUTTON', '0', 'Save Estimate', '見積もりを保存', '', '');

@@ -1,0 +1,3 @@
+ALTER TABLE `bu` ADD `comments` VARCHAR(200) NULL DEFAULT NULL AFTER `prev_status`;
+
+

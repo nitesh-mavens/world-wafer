@@ -1,0 +1,1 @@
+ALTER TABLE `department_history` ADD `show_history` INT NOT NULL DEFAULT '0' AFTER `update_note`, ADD `history_note` VARCHAR(255) NULL AFTER `show_history`;

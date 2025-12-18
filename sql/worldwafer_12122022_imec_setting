@@ -1,0 +1,12 @@
+ALTER TABLE `orders` ADD `lot_turn_value` VARCHAR(100) NULL DEFAULT NULL AFTER `order_flag`;
+
+
+CREATE TABLE `imec_settings` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `site_id` int(11) DEFAULT NULL,
+ `cost_per_lot_turn` varchar(100) DEFAULT NULL,
+ `wafer_count_value` varchar(100) DEFAULT NULL,
+ `created_by` int(11) DEFAULT NULL,
+ `modified_by` int(11) DEFAULT NULL,
+ PRIMARY KEY (`id`)
+);

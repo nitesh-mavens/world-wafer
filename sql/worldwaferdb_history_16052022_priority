@@ -1,0 +1,1 @@
+ALTER TABLE `order_history` ADD `is_hidden` TINYINT NOT NULL DEFAULT '0' AFTER `tia_markup_cost`;

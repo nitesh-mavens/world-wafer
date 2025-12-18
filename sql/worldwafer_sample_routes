@@ -1,0 +1,45 @@
+CREATE TABLE `sw_sample_routes` (
+  `id` int(11) NOT NULL,
+  `sample_id` int(11) DEFAULT NULL,
+  `route_id` varchar(255) NOT NULL,
+  `project_name` varchar(255) NOT NULL,
+  `document` varchar(255) NOT NULL,
+  `status` varchar(255) NOT NULL,
+  `disqualify_comments` varchar(255) DEFAULT NULL,
+  `created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `created_by` int(11) NOT NULL,
+  `modified` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00' ON UPDATE CURRENT_TIMESTAMP,
+  `modified_by` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+
+DELIMITER $$
+CREATE TRIGGER `RoutesInsert` AFTER INSERT ON `sw_sample_routes` FOR EACH ROW BEGIN 
+INSERT INTO worldwaferdb_history.sw_sample_route_history (sample_route_id,project_name,sample_id,route_id,document,status,disqualify_comments,created_by,modified_by,created,modified) 
+
+VALUES (NEW.id,NEW.project_name,NEW.sample_id,NEW.route_id,NEW.document,NEW.status,NEW.disqualify_comments,NEW.created_by,NEW.modified_by,now(),now());
+
+END
+$$
+DELIMITER ;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `sw_sample_routes`
+--
+ALTER TABLE `sw_sample_routes`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `sw_sample_routes`
+--
+ALTER TABLE `sw_sample_routes`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+

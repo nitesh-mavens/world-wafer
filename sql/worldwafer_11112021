@@ -1,0 +1,36 @@
+
+
+CREATE TABLE `order_documents` (
+  `id` int(11) NOT NULL,
+  `document_name` varchar(100) NOT NULL,
+  `user_role` varchar(100) NOT NULL,
+  `status` int(1) NOT NULL DEFAULT '0' COMMENT '''0'' => ''active'',''2'' => ''deleted''',
+  `created` timestamp NULL DEFAULT NULL,
+  `created_by` int(11) NOT NULL,
+  `modified` timestamp NULL DEFAULT '0000-00-00 00:00:00' ON UPDATE CURRENT_TIMESTAMP,
+  `modified_by` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+
+
+INSERT INTO `order_documents` (`id`, `document_name`, `user_role`, `status`, `created`, `created_by`, `modified`, `modified_by`) VALUES
+(1, 'Pending PO', '1,2,4,5', 0, NULL, 0, '2021-11-11 05:14:31', 0),
+(2, 'Quotation', '1,2,4,5', 0, NULL, 0, '0000-00-00 00:00:00', 0),
+(3, 'Invoice', '1,2,4,5', 0, NULL, 0, '0000-00-00 00:00:00', 0),
+(4, 'Commercial Invoice', '1,2,4,5', 0, NULL, 0, '0000-00-00 00:00:00', 0),
+(5, 'Order Acknowledgement Document', '1,2,4,5', 0, NULL, 0, '0000-00-00 00:00:00', 0),
+(6, 'Fed Ex Label', '1,2,4,5', 0, NULL, 0, '2021-11-11 05:14:30', 0),
+(7, 'Packing List Summary', '1,2,4,5', 0, NULL, 0, '0000-00-00 00:00:00', 0),
+(8, 'Wafer Process History', '1,2,4,5', 0, NULL, 0, '0000-00-00 00:00:00', 0),
+(9, 'Tracking Number', '1,2,4,5', 0, NULL, 0, '0000-00-00 00:00:00', 0),
+(10, 'Sample Data', '1,2,4,5', 0, NULL, 0, '2021-11-11 05:14:27', 0);
+
+
+ALTER TABLE `order_documents`
+  ADD PRIMARY KEY (`id`);
+
+
+-- AUTO_INCREMENT for table `order_documents`
+--
+ALTER TABLE `order_documents`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;

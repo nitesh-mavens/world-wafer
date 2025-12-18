@@ -1,0 +1,23 @@
+ALTER TABLE `wafer_types` ADD `deleted_by_import_id` INT NULL AFTER `import_log_id`;
+ALTER TABLE `wafer_types` ADD `prev_status` INT NULL AFTER `deleted_by_import_id`;
+
+DROP TRIGGER `WaferTypeInsert`;
+DELIMITER ;;
+CREATE TRIGGER `WaferTypeInsert` AFTER INSERT ON `wafer_types` FOR EACH ROW
+BEGIN
+INSERT INTO worldwaferdb_history.wafer_type_history (wafer_type_id, site_id, wafer_type, description, cost, waferid, part_number, organization, status, created_by, modified_by, created, import_log_id,deleted_by_import_id,prev_status)
+
+VALUES (NEW.id, NEW.site_id, NEW.wafer_type, NEW.description, NEW.cost, NEW.waferid, NEW.part_number, NEW.organization, NEW.status, NEW.created_by, NEW.modified_by, now(), NEW.import_log_id,NEW.deleted_by_import_id,NEW.prev_status);
+END;;
+DELIMITER ;
+
+
+DROP TRIGGER `WaferTypeUpdate`;
+DELIMITER ;;
+CREATE TRIGGER `WaferTypeUpdate` AFTER UPDATE ON `wafer_types` FOR EACH ROW
+BEGIN
+INSERT INTO worldwaferdb_history.wafer_type_history (wafer_type_id, site_id, wafer_type, description, cost, waferid, part_number, organization, status, created_by, modified_by, created, import_log_id,deleted_by_import_id,prev_status)
+
+VALUES (NEW.id, NEW.site_id, NEW.wafer_type, NEW.description, NEW.cost, NEW.waferid, NEW.part_number, NEW.organization, NEW.status, NEW.created_by, NEW.modified_by, now(), NEW.import_log_id,NEW.deleted_by_import_id,NEW.prev_status);
+END;;
+DELIMITER ;

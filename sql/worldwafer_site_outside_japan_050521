@@ -1,0 +1,30 @@
+ALTER TABLE `sites` ADD `is_outside_japan_shipping` ENUM('0','1') NOT NULL DEFAULT "1" COMMENT '0 not allowed, 1 Allowed' AFTER `country`;
+
+
+DROP TRIGGER `SiteInsert`;
+DELIMITER ;;
+CREATE TRIGGER `SiteInsert` AFTER INSERT ON `sites` FOR EACH ROW
+BEGIN
+INSERT INTO worldwaferdb_history.site_history (sites_id,site_name,flag,currency,currency_symbol,country, is_outside_japan_shipping ,status,created_by,modified_by,created,modified)
+
+VALUES (NEW.id,NEW.site_name,NEW.flag,NEW.currency,NEW.currency_symbol,NEW.country,NEW.is_outside_japan_shipping, NEW.status,NEW.created_by,NEW.modified_by,now(),now());
+
+END;;
+DELIMITER ;
+
+
+
+DROP TRIGGER `SiteUpdate`;
+DELIMITER ;;
+CREATE TRIGGER `SiteUpdate` AFTER UPDATE ON `sites` FOR EACH ROW
+BEGIN
+INSERT INTO worldwaferdb_history.site_history (sites_id,site_name,flag,currency,currency_symbol,country,is_outside_japan_shipping, status,created_by,modified_by,created,modified)
+
+VALUES (NEW.id,NEW.site_name,NEW.flag,NEW.currency,NEW.currency_symbol,NEW.country,NEW.is_outside_japan_shipping, NEW.status,NEW.created_by,NEW.modified_by,now(),now());
+
+END;;
+DELIMITER ;
+
+
+
+ 

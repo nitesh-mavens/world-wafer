@@ -1,0 +1,5 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Process Qualification' WHERE language_variable = 'ORDER_FIELD_PROCESS_QUALIFICATION';
+
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('UPLOAD_FLOW', '0', 'Upload Flow', 'アップロードの流れ', '', '');

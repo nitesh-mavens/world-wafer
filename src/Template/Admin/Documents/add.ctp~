@@ -1,0 +1,60 @@
+<?php
+/**
+ * @var \App\View\AppView $this
+ * @var \App\Model\Entity\Document $document
+ */
+?>
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Add New Document <small></small></h5>
+                </div>
+                <div class="ibox-content">
+
+                    <?= $this->Form->create($document, ['type' => 'file','class' => 'form-horizontal']) ?>
+
+                    <form method="get" class="form-horizontal">
+                    
+                    <div class="row">
+                    <div class="col-md-6">
+                    <div class="form-group"><label class="col-lg-12 control-label">Document Name</label>
+                            <div class="col-lg-12"><?php echo $this->Form->control('film_type', ['options'=>array("1" => "Low-K","2" => "PECVD Films","3" => "Films and thicknesses","4" => "Standard mask patterns/CD",
+"5" => "Standard integration flows with cross-sections (cartoon and/or SEM/TEM)","6" => "Films type","7" => "Standard Patterning Capabilities",
+"8" => "Standard Integration Capabilities","9" => "Substrate wafers available, and their specification"),'class' => 'form-control', 'label' => false]); ?></div>
+                        
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                    <div class="form-group"><label class="col-lg-12 control-label">Upload Document</label>
+                            <div class="col-lg-12">
+                        <?php echo $this->Form->control('file', ['type'=>'file','class' => 'form-control', 'label' => false]); ?></div>
+                        </div>
+                    </div>
+                    </div>
+                        
+                  <div class="row">
+                    <div class="col-md-6">
+                    <div class="form-group"><label class="col-lg-12 control-label">Access Level</label>
+                            <div class="col-lg-12">
+                        <?php echo $this->Form->control('access_level', ['options'=>$bu_abbr,'class' => 'form-control', 'label' => false]); ?></div>
+                        </div>
+                    </div>
+                    </div>
+                    
+                         
+                        
+        
+                        <div class="form-group">
+                            <div class="col-sm-12 text-center mar-top">
+                                <?php echo $this->Html->link('Cancel', array('controller' => 'documents', 'action' => 'index'), array('class' => 'btn btn-white'));?>
+                                <?php echo $this->Form->button('Add Document', ['class' => 'btn btn-primary']); ?>
+                            </div>
+                        </div>
+                        <?= $this->Form->end() ?>
+                </div>
+            </div>
+        </div></div>
+</div>

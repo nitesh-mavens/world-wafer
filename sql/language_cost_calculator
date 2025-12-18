@@ -1,0 +1,23 @@
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('COST_CALCULATOR_TITLE', '0', 'Name', '名前', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('COST_CALCULATOR_ADD', '0', 'Add New Cost', '新しいコストを追加する', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('COST_CALCULATOR_EDIT', '0', 'Edit Cost', 'コストの編集', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('COST_CALCULATOR_LISTING_TITLE', '0', 'Cost Calculator Listing', 'コスト計算機のリスト', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SIDEBAR_MENU_COST_CALCULATOR', '0', 'Cost Calculator', 'コスト計算機', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SIDEBAR_MENU_COST_CALCULATOR_ADD', '0', 'Add New Cost Calculator', '新しいコスト計算ツールを追加する', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SIDEBAR_MENU_COST_CALCULATOR_MANAGE', '0', 'Manage Cost Calculator', 'コスト計算機の管理', '', '');
+
+
+

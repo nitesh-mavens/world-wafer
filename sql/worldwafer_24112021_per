@@ -1,0 +1,29 @@
+ALTER TABLE `change_permission` ADD `order_documents_access` VARCHAR(11) NULL DEFAULT '0' COMMENT '\"0\" => \'no\', \"1\" => \"yes\"' AFTER `order_drag_access`; 
+
+
+DROP TRIGGER IF EXISTS `ChangePermissionInsert`;
+DELIMITER ;;
+CREATE TRIGGER `ChangePermissionInsert` AFTER UPDATE ON `change_permission` FOR EACH ROW BEGIN
+INSERT INTO worldwaferdb_history.change_permission_history (change_permission_id,user_id,bu_access,departments_access,document_access,docs_category_access,export_menu_access,language_access,measurement_type_access,measurement_type_values_access,manage_permission_access,monthly_report_access,monthly_report_manage_access,add_news_announcement_access,bu_manage_access,order_manage_access,permission_manage_access,process_type_manage_access,process_flow_access,process_params_manage_access,process_values_manage_access,recipes_access,shipping_menu_access,sites_access,smtp_access,tools_access,tool_area_access,testserver_emails_access,user_manage_access,wafer_type_access,wafer_type_view_access,home_access,messages_access,stats_access,order_drag_access,order_documents_access,created,created_at,modified,modified_at)
+
+VALUES
+
+(NEW.id,NEW.user_id,NEW.bu_access,NEW.departments_access,NEW.document_access,NEW.docs_category_access,NEW.export_menu_access,NEW.language_access,NEW.measurement_type_access,NEW.measurement_type_values_access,NEW.manage_permission_access,NEW.monthly_report_access,NEW.monthly_report_manage_access,NEW.add_news_announcement_access,NEW.bu_manage_access,NEW.order_manage_access,NEW.permission_manage_access,NEW.process_type_manage_access,NEW.process_flow_access,NEW.process_params_manage_access,NEW.process_values_manage_access,NEW.recipes_access,NEW.shipping_menu_access,NEW.sites_access,NEW.smtp_access,NEW.tools_access,NEW.tool_area_access,NEW.testserver_emails_access,NEW.user_manage_access,NEW.wafer_type_access,NEW.wafer_type_view_access,NEW.home_access,NEW.messages_access,NEW.stats_access,NEW.order_drag_access,NEW.order_documents_access,NEW.created,now(),NEW.modified,now());
+
+
+END;;
+DELIMITER ;
+
+DROP TRIGGER IF EXISTS `ChangePermissionUpdate`;
+
+DELIMITER ;;
+CREATE TRIGGER `ChangePermissionUpdate` AFTER UPDATE ON `change_permission` FOR EACH ROW BEGIN
+INSERT INTO worldwaferdb_history.change_permission_history (change_permission_id,user_id,bu_access,departments_access,document_access,docs_category_access,export_menu_access,language_access,measurement_type_access,measurement_type_values_access,manage_permission_access,monthly_report_access,monthly_report_manage_access,add_news_announcement_access,bu_manage_access,order_manage_access,permission_manage_access,process_type_manage_access,process_flow_access,process_params_manage_access,process_values_manage_access,recipes_access,shipping_menu_access,sites_access,smtp_access,tools_access,tool_area_access,testserver_emails_access,user_manage_access,wafer_type_access,wafer_type_view_access,home_access,messages_access,stats_access,order_drag_access,order_documents_access,created,created_at,modified,modified_at)
+
+VALUES
+
+(NEW.id,NEW.user_id,NEW.bu_access,NEW.departments_access,NEW.document_access,NEW.docs_category_access,NEW.export_menu_access,NEW.language_access,NEW.measurement_type_access,NEW.measurement_type_values_access,NEW.manage_permission_access,NEW.monthly_report_access,NEW.monthly_report_manage_access,NEW.add_news_announcement_access,NEW.bu_manage_access,NEW.order_manage_access,NEW.permission_manage_access,NEW.process_type_manage_access,NEW.process_flow_access,NEW.process_params_manage_access,NEW.process_values_manage_access,NEW.recipes_access,NEW.shipping_menu_access,NEW.sites_access,NEW.smtp_access,NEW.tools_access,NEW.tool_area_access,NEW.testserver_emails_access,NEW.user_manage_access,NEW.wafer_type_access,NEW.wafer_type_view_access,NEW.home_access,NEW.messages_access,NEW.stats_access,NEW.order_drag_access,NEW.order_documents_access,NEW.created,now(),NEW.modified,now());
+
+
+END;;
+DELIMITER ;

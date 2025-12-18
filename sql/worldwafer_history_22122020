@@ -1,0 +1,3 @@
+
+ALTER TABLE `order_detail_history`
+DROP FOREIGN KEY `order_detail_history_ibfk_1`

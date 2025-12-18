@@ -1,0 +1,150 @@
+<?php
+
+namespace App\Controller;
+
+use App\Controller\AppController;
+
+/**
+ * ProcessParameters Controller
+ *
+ * @property \App\Model\Table\ProcessParametersTable $ProcessParameters
+ *
+ * @method \App\Model\Entity\ProcessParameter[] paginate($object = null, array $settings = [])
+ */
+class ProcessParametersController extends AppController {
+
+    /**
+     * Index method
+     *
+     * @return \Cake\Http\Response|void
+     */
+    public $components = array(
+        'Auth' => array(
+            'loginRedirect' => array(
+                'controller' => 'dashboard',
+                'action' => 'index'
+            ),
+            'logoutRedirect' => array(
+                'controller' => 'users',
+                'action' => 'login'
+            ),
+            'loginAction' => array(
+                'controller' => 'users',
+                'action' => 'login'
+            ),
+            'authenticate' => array(
+                'Form' => array(
+                    //'passwordHasher' => 'Blowfish',
+                    'fields' => array('username' => 'email',
+                        'password' => 'password'),
+                    'userModel' => 'Users'
+                )
+            ),
+            'storage' => 'Session'
+        ),
+        'Cookie',
+        'Custom'
+    );
+
+    public function index() {
+        $this->paginate = [
+            'contain' => ['ProcessType']
+        ];
+        $processParameters = $this->paginate($this->ProcessParameters);
+
+        $this->set(compact('processParameters'));
+        $this->set('_serialize', ['processParameters']);
+    }
+
+    /**
+     * View method
+     *
+     * @param string|null $id Process Parameter id.
+     * @return \Cake\Http\Response|void
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function view($id = null) {
+        $processParameter = $this->ProcessParameters->get($id, [
+            'contain' => ['ProcessTypes', 'ProcessParameterValues']
+        ]);
+
+        $this->set('processParameter', $processParameter);
+        $this->set('_serialize', ['processParameter']);
+    }
+
+    /**
+     * Add method
+     *
+     * @return \Cake\Http\Response|null Redirects on successful add, renders view otherwise.
+     */
+    public function add() {
+        $processParameter = $this->ProcessParameters->newEntity();
+        if ($this->request->is('post')) {
+            $processParameter = $this->ProcessParameters->patchEntity($processParameter, $this->request->getData());
+            if ($this->ProcessParameters->save($processParameter)) {
+                $this->Flash->success(__('The process parameter has been saved.'));
+
+                return $this->redirect(['action' => 'index']);
+            }
+            $this->Flash->error(__('The process parameter could not be saved. Please, try again.'));
+        }
+        $processTypes = $this->ProcessParameters->ProcessType->find('all');
+
+        $prcstype = array();
+        foreach ($processTypes as $key => $value) {
+            $prcstype[$value['id']] = $value['process_type'];
+        }
+        $this->set(compact('processParameter', 'prcstype'));
+        $this->set('_serialize', ['processParameter']);
+    }
+
+    /**
+     * Edit method
+     *
+     * @param string|null $id Process Parameter id.
+     * @return \Cake\Http\Response|null Redirects on successful edit, renders view otherwise.
+     * @throws \Cake\Network\Exception\NotFoundException When record not found.
+     */
+    public function edit($id = null) {
+        $processParameter = $this->ProcessParameters->get($id, [
+            'contain' => []
+        ]);
+        if ($this->request->is(['patch', 'post', 'put'])) {
+            $processParameter = $this->ProcessParameters->patchEntity($processParameter, $this->request->getData());
+            if ($this->ProcessParameters->save($processParameter)) {
+                $this->Flash->success(__('The process parameter has been saved.'));
+
+                return $this->redirect(['action' => 'index']);
+            }
+            $this->Flash->error(__('The process parameter could not be saved. Please, try again.'));
+        }
+        $processTypes = $this->ProcessParameters->ProcessType->find('all');
+
+        $prcstype = array();
+        foreach ($processTypes as $key => $value) {
+            $prcstype[$value['id']] = $value['process_type'];
+        }
+        $this->set(compact('processParameter', 'prcstype'));
+        $this->set('_serialize', ['processParameter']);
+    }
+
+    /**
+     * Delete method
+     *
+     * @param string|null $id Process Parameter id.
+     * @return \Cake\Http\Response|null Redirects to index.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function delete($id = null) {
+        $this->request->allowMethod(['post', 'delete']);
+        $processParameter = $this->ProcessParameters->get($id);
+        if ($this->ProcessParameters->delete($processParameter)) {
+            $this->Flash->success(__('The process parameter has been deleted.'));
+        } else {
+            $this->Flash->error(__('The process parameter could not be deleted. Please, try again.'));
+        }
+
+        return $this->redirect(['action' => 'index']);
+    }
+
+}

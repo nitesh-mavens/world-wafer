@@ -1,0 +1,1 @@
+ALTER TABLE `order_history` CHANGE `type_flag` `type_flag` TINYINT NOT NULL DEFAULT '0' COMMENT '\"0\" => add/edit order, \"1\" => reorder,\'2\' => redo';

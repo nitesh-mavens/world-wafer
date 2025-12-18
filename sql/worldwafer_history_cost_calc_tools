@@ -1,0 +1,1 @@
+ALTER TABLE `cost_calculator_history` ADD `html_type` INT(11) NOT NULL DEFAULT '0' COMMENT '\"0\"=>\"recipe\",\"1\"=>\"tool\"' AFTER `recipe_file` 

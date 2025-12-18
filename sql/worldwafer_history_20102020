@@ -1,0 +1,1 @@
+ALTER TABLE `department_history` ADD `import_log_id` INT NULL AFTER `modified`;

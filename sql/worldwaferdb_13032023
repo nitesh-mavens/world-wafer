@@ -1,0 +1,3 @@
+UPDATE `order_transport_status` SET `sequence` = '4' WHERE `order_transport_status`.`id` = 4;
+
+UPDATE `order_transport_status` SET `sequence` = '5' WHERE `order_transport_status`.`id` = 7;

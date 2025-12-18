@@ -1,0 +1,1 @@
+UPDATE `language_settings` SET `lang_eng` = 'Roll back to previous status' WHERE `language_settings`.`language_variable` = 'ROLLBACK_ORDER_BUTTON'

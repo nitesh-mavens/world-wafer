@@ -1,0 +1,2 @@
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SW_DISQUALIFIED_COMMENTS', '0', 'Disqualify Comments', 'コメントを失格にする', '', '');

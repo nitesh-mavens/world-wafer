@@ -1,0 +1,2 @@
+ALTER TABLE `recipes` ADD `tool_update_flag` TINYINT NOT NULL DEFAULT '0' AFTER `comments`;
+ALTER TABLE `tools` ADD `tool_update_flag` TINYINT NOT NULL DEFAULT '0' AFTER `comments`;

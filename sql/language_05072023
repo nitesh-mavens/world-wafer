@@ -1,0 +1,2 @@
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('LOT_REQUEST_LISTING', '0', 'Lot Requests', 'ロットリクエスト', '', '');

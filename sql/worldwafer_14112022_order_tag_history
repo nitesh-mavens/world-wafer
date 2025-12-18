@@ -1,0 +1,8 @@
+CREATE TABLE `order_tag_history` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `order_tag_id` int(11) DEFAULT NULL,
+ `order_id` int(11) DEFAULT NULL,
+ `tag_id` int(11) DEFAULT NULL,
+ `created` datetime DEFAULT NULL,
+ PRIMARY KEY (`id`)
+);

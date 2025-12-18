@@ -1,0 +1,35 @@
+CREATE TABLE `test_server_emails` (
+  `id` int(11) NOT NULL,
+  `email` varchar(255) DEFAULT NULL,
+  `created` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `created_by` int(11) DEFAULT NULL,
+  `modified` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  `modified_by` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+--
+-- Dumping data for table `test_server_emails`
+--
+
+INSERT INTO `test_server_emails` (`id`, `email`, `created`, `created_by`, `modified`, `modified_by`) VALUES
+(1, 'gsachin@teqmavens.com,superadmin@teqmavens.com', '2020-06-04 10:40:50', 0, '2020-07-28 09:20:56', 222);
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `test_server_emails`
+--
+ALTER TABLE `test_server_emails`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `test_server_emails`
+--
+ALTER TABLE `test_server_emails`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;

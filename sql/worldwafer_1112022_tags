@@ -1,0 +1,21 @@
+ALTER TABLE `tags` ADD `prev_status` INT(11) NULL DEFAULT NULL AFTER `status`, ADD `deleted_by_import_id` INT(11) NULL DEFAULT NULL AFTER `prev_status`, ADD `comments` VARCHAR(100) NULL DEFAULT NULL AFTER `deleted_by_import_id`;
+
+ALTER TABLE `tags` ADD `import_log_id` INT NOT NULL AFTER `comments`;
+
+
+
+DROP TRIGGER IF EXISTS `tagupdate`;
+
+
+DROP TRIGGER IF EXISTS `tagsInsert`;
+DELIMITER ;;
+CREATE  TRIGGER `tagsInsert` AFTER INSERT ON `tags` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.tag_history (tag_id,tag_name, site_id, description, status, prev_status, deleted_by_import_id,comments,import_log_id, created_by, modified_by, created_at) VALUES (NEW.id, NEW.tag_name, NEW.site_id, NEW.description, NEW.status, NEW.prev_status, NEW.deleted_by_import_id, NEW.comments,NEW.import_log_id, NEW.created_by, NEW.modified_by, now()); 
+END;;
+DELIMITER ;
+
+
+DROP TRIGGER IF EXISTS `tagupdate`;
+DELIMITER ;;
+CREATE TRIGGER `tagupdate` AFTER UPDATE ON `tags` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.tag_history (tag_id,tag_name, site_id, description, status, prev_status, deleted_by_import_id, comments, import_log_id, created_by, modified_by, created_at) VALUES (NEW.id, NEW.tag_name, NEW.site_id, NEW.description, NEW.status, NEW.prev_status, NEW.deleted_by_import_id, NEW.comments, NEW.import_log_id, NEW.created_by, NEW.modified_by, now());
+END;;
+DELIMITER ;

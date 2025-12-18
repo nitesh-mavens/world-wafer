@@ -1,0 +1,8 @@
+ALTER TABLE `user_history` ADD `can_change_active_directory` INT(11) NOT NULL DEFAULT '1' AFTER `update_on_verified`;
+
+ALTER TABLE user_history
+ADD COLUMN org_changed_manually TINYINT DEFAULT 0 AFTER can_change_active_directory;
+
+
+ALTER TABLE user_history
+ADD COLUMN org_changed_manually_date DATE DEFAULT NULL AFTER org_changed_manually;

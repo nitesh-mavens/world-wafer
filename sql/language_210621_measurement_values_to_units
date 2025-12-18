@@ -1,0 +1,18 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Measurement Type Units' , `lang_jap` = '測定タイプ単位' WHERE language_variable = 'SIDEBAR_MENU_MEASUREMENT_TYPE_VALUES';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Add New Measurement Type Unit' , `lang_jap` = '新しい測定タイプの単位を追加する' WHERE language_variable = 'SIDEBAR_MENU_MEASUREMENT_TYPE_VALUES_ADD';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Manage Measurement Type Units' , `lang_jap` = '測定タイプの単位を管理する' WHERE language_variable = 'SIDEBAR_MENU_MEASUREMENT_TYPE_VALUES_LISTING';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Add New Measurement Type Unit' , `lang_jap` = '新しい測定タイプの単位を追加する' WHERE language_variable = 'MEASUREMENT_TYPE_VALUE_CREATE_TITLE';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Measurement Type Unit' , `lang_jap` = '測定タイプ単位' WHERE language_variable = 'MEASUREMENT_TYPE_VALUE_HEADING';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Edit Measurement Type Unit' , `lang_jap` = '測定タイプ単位の編集' WHERE language_variable = 'MEASUREMENT_TYPE_VALUES_EDITING';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Measurement Type Units Export' , `lang_jap` = '測定タイプ単位エクスポート' WHERE language_variable = 'SIDEBAR_MENU_MEASUREMENT_TYPE_VALUE_EXPORT';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Measurement Type Units Listing' , `lang_jap` = '測定タイプの単位リスト' WHERE language_variable = 'MEASUREMENT_TYPE_UNITS_LISTING_TITLE';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Measurement Type Units Import' , `lang_jap` = '測定タイプ単位インポート' WHERE language_variable = 'IMPORT_MEASUREMENT_TYPE_VALUES';
+

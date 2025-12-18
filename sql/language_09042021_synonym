@@ -1,0 +1,11 @@
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SYNONYM_LISTING', '0', 'Synonyms Listing', '同義語リスト', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SIDEBAR_MENU_PROCESS_PARAMETER_VALUES_SYNONYMS_ADD', '0', 'Add Process Parameter Value Synonym', 'プロセスパラメータ値の同義語を追加', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SIDEBAR_MENU_PROCESS_PARAMETER_VALUES_SYNONYMS_MANAGE', '0', 'Manage Process Parameter Value Synonym', 'プロセスパラメータ値の同義語の管理', '', '');
+
+INSERT INTO `language_settings` (`language_variable`, `status`, `lang_eng`, `lang_jap`, `help_eng`, `help_japp`) VALUES
+('SIDEBAR_MENU_PARAMETER_VALUES_SYNONYMS', '0', 'Process Parameter Value Synonyms', 'プロセスパラメータ値の同義語', '', '');

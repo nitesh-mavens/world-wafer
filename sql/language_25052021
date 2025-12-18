@@ -1,0 +1,9 @@
+UPDATE `language_settings` SET  `lang_eng` = 'Check Order Cost' , `lang_jap` = '注文コストを確認する' WHERE language_variable = 'COST_CALCULATOR_ADD';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Edit Order Cost' , `lang_jap` = '注文コストの編集' WHERE language_variable = 'COST_CALCULATOR_EDIT';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Saved Cost Estimates' , `lang_jap` = '節約されたコスト見積もり' WHERE language_variable = 'COST_CALCULATOR_LISTING_TITLE';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Check Order Cost' , `lang_jap` = '注文コストを確認する' WHERE language_variable = 'SIDEBAR_MENU_COST_CALCULATOR_ADD';
+
+UPDATE `language_settings` SET  `lang_eng` = 'Saved Cost Estimates' , `lang_jap` = '節約されたコスト見積もり' WHERE language_variable = 'SIDEBAR_MENU_COST_CALCULATOR_MANAGE';

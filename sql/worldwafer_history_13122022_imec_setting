@@ -1,0 +1,13 @@
+CREATE TABLE `imec_setting_history` (
+ `id` int(11) NOT NULL AUTO_INCREMENT,
+ `imec_setting_id` int(11) DEFAULT NULL,
+ `site_id` int(11) DEFAULT NULL,
+ `cost_per_lot_turn` varchar(100) DEFAULT NULL,
+ `wafer_count_value` varchar(100) DEFAULT NULL,
+ `created_by` int(11) DEFAULT NULL,
+ `modified_by` int(11) DEFAULT NULL,
+ `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+ PRIMARY KEY (`id`)
+);
+
+

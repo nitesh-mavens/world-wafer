@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `send_email_on` INT(11) NOT NULL DEFAULT '0' AFTER `alternate_email`;

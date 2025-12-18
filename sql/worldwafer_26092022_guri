@@ -1,0 +1,15 @@
+ALTER TABLE `tools_area` ADD `prev_status` INT(11) NULL DEFAULT NULL AFTER `status`, ADD `deleted_by_import_id` INT(11) NULL DEFAULT NULL AFTER `prev_status`, ADD `comments` VARCHAR(100) NULL DEFAULT NULL AFTER `deleted_by_import_id`;
+
+
+DROP TRIGGER IF EXISTS `ToolsAreaInsert`;
+DELIMITER ;;
+CREATE TRIGGER ToolsAreaInsert AFTER INSERT ON `tools_area` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.tools_area_history (tools_area_id, site_id,area, description, business_unit, status, prev_status, deleted_by_import_id,comments,created_by, modified_by,created,import_log_id) VALUES (NEW.id, NEW.site_id,NEW.area, NEW.description, NEW.business_unit, NEW.status,New.prev_status, NEW.deleted_by_import_id,NEW.comments, NEW.created_by, NEW.modified_by, now(),NEW.import_log_id);
+END;;
+DELIMITER ;
+
+
+DROP TRIGGER IF EXISTS `ToolsAreaUpdate`;
+DELIMITER ;;
+CREATE TRIGGER `ToolsAreaUpdate` AFTER UPDATE ON `tools_area` FOR EACH ROW BEGIN INSERT INTO worldwaferdb_history.tools_area_history (tools_area_id, site_id,area, description, business_unit, status, prev_status, deleted_by_import_id,comments,created_by, modified_by, created, import_log_id) VALUES (NEW.id, NEW.site_id,NEW.area, NEW.description, NEW.business_unit, NEW.status, New.prev_status, NEW.deleted_by_import_id,NEW.comments,NEW.created_by, NEW.modified_by, now(), NEW.import_log_id);
+END;;
+DELIMITER ;
